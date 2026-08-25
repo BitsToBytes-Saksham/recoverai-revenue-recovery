@@ -45,6 +45,8 @@ export type ConsoleAction = {
   executedAt: string | null;
   failedAt: string | null;
   reconciliationRequiredAt: string | null;
+  source: string;
+  operatorReason: string | null;
   createdAt: string;
   updatedAt: string;
 };

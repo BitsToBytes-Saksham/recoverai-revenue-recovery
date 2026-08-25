@@ -30,6 +30,7 @@ export async function createApprovalRequestForAction(actionId: string) {
       merchantId: action.recoveryCase.merchantId,
       recoveryCaseId: action.recoveryCaseId,
       eventType: "APPROVAL_REQUESTED",
+      actorType: "OPERATOR",
       message: "Policy requires a human decision before provider execution.",
       metadata: { approvalRequestId: approval.id, actionId: action.id }
     });
@@ -66,6 +67,7 @@ export async function decideApprovalRequest(input: {
         merchantId: approval.recoveryCase.merchantId,
         recoveryCaseId: approval.recoveryCaseId,
         eventType: "APPROVAL_REJECTED",
+        actorType: "OPERATOR",
         message: input.reason ?? "Human rejected the proposed action.",
         metadata: { approvalRequestId: approval.id, actionId: action.id }
       });
@@ -75,13 +77,21 @@ export async function decideApprovalRequest(input: {
     const modifiedActionType = input.decision === "MODIFY" ? input.modifiedActionType : approval.recoveryAction.actionType;
     if (!modifiedActionType || !supportedActions.has(modifiedActionType)) throw new Error("UNSUPPORTED_MODIFIED_ACTION");
 
-    const policy = evaluatePolicy(buildPolicyInput(approval.recoveryCase, {
-      status: approval.agentDecision.status,
-      confidence: approval.agentDecision.confidence,
-      recommendedAction: modifiedActionType,
-      contactStrategy: approval.agentDecision.contactStrategy,
-      requiresHumanApproval: approval.agentDecision.requiresHumanApproval
-    }));
+    const policy = evaluatePolicy(buildPolicyInput(approval.recoveryCase, approval.recoveryAction.source === "OPERATOR"
+      ? {
+          status: approval.agentDecision.status,
+          confidence: approval.agentDecision.confidence,
+          recommendedAction: modifiedActionType,
+          contactStrategy: modifiedActionType === "CREATE_PAYMENT_LINK" ? "REMIND_ONCE" : "NONE",
+          requiresHumanApproval: true
+        }
+      : {
+          status: approval.agentDecision.status,
+          confidence: approval.agentDecision.confidence,
+          recommendedAction: modifiedActionType,
+          contactStrategy: approval.agentDecision.contactStrategy,
+          requiresHumanApproval: approval.agentDecision.requiresHumanApproval
+        }));
     if (["BLOCK", "SUPPRESS", "EXCEPTION"].includes(policy.outcome)) {
       const update = await tx.approvalRequest.updateMany({
         where: { id: approval.id, status: "PENDING" },
@@ -93,6 +103,7 @@ export async function decideApprovalRequest(input: {
         merchantId: approval.recoveryCase.merchantId,
         recoveryCaseId: approval.recoveryCaseId,
         eventType: "APPROVAL_REJECTED",
+        actorType: "OPERATOR",
         message: `Approval rejected because current policy returned ${policy.outcome}.`,
         metadata: { approvalRequestId: approval.id, actionId: action.id, triggeredRuleIds: policy.triggeredRuleIds }
       });
@@ -129,6 +140,7 @@ export async function decideApprovalRequest(input: {
       merchantId: approval.recoveryCase.merchantId,
       recoveryCaseId: approval.recoveryCaseId,
       eventType: input.decision === "MODIFY" ? "APPROVAL_MODIFIED" : "APPROVAL_APPROVED",
+      actorType: "OPERATOR",
       message: input.reason ?? `Human ${input.decision.toLowerCase()}d the action after policy recheck.`,
       metadata: { approvalRequestId: approval.id, actionId: action.id, policyOutcome: policy.outcome }
     });

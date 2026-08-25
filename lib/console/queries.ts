@@ -106,6 +106,8 @@ function mapAction(action: {
   executedAt: Date | null;
   failedAt: Date | null;
   reconciliationRequiredAt: Date | null;
+  source: string;
+  operatorReason: string | null;
   createdAt: Date;
   updatedAt: Date;
 }): ConsoleCase["action"] {
@@ -127,6 +129,8 @@ function mapAction(action: {
     executedAt: iso(action.executedAt),
     failedAt: iso(action.failedAt),
     reconciliationRequiredAt: iso(action.reconciliationRequiredAt),
+    source: action.source,
+    operatorReason: action.operatorReason,
     createdAt: action.createdAt.toISOString(),
     updatedAt: action.updatedAt.toISOString()
   };
@@ -168,7 +172,7 @@ function mapApproval(approval: {
 
 function safeMetadata(value: string | null): Record<string, unknown> {
   const parsed = parseRecord(value);
-  const allowed = ["category", "source", "confidence", "outcome", "status", "transition", "actionId", "providerPaymentLinkId", "providerReference", "approvalRequestId", "decisionId", "triggeredRuleIds", "recommendedAction"];
+  const allowed = ["category", "source", "confidence", "outcome", "status", "transition", "actionId", "providerPaymentLinkId", "providerReference", "approvalRequestId", "decisionId", "triggeredRuleIds", "recommendedAction", "requestedAction", "operatorReason"];
   return Object.fromEntries(allowed.filter((key) => key in parsed).map((key) => [key, parsed[key]]));
 }
 

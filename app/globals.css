@@ -242,6 +242,19 @@ input::placeholder { color: #9aabb0; }
 .notice-success { background: var(--green-soft); border-color: #bfe4cc; color: var(--green); }
 .notice-warning { background: var(--amber-soft); border-color: #edd59b; color: var(--amber); }
 .notice-error { background: var(--red-soft); border-color: #efc8c1; color: var(--red); }
+.operator-action-panel { border-left: 4px solid var(--blue); }
+.operator-action-grid { align-items: start; display: grid; gap: 18px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.operator-action-grid > div, .operator-action-grid > label { display: grid; gap: 6px; }
+.operator-action-grid strong { font-size: 14px; }
+.operator-action-grid small { color: var(--muted); font-size: 10px; line-height: 1.4; }
+.operator-action-grid label > span { color: var(--muted); font-size: 11px; font-weight: 700; }
+.operator-action-grid select, .operator-action-grid textarea { min-height: 38px; }
+.operator-action-grid textarea { min-height: 72px; resize: vertical; }
+.operator-action-submit { align-content: start; }
+.operator-action-submit .button { justify-self: start; }
+.operator-action-result { align-items: center; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 8px 14px; margin-top: 18px; padding-top: 15px; }
+.operator-action-result span { color: var(--muted); font-size: 10px; font-weight: 700; text-transform: uppercase; }
+.operator-action-result strong { font-size: 12px; }
 .policy-banner { background: var(--amber-soft); border: 1px solid #edd59b; display: flex; flex-direction: column; gap: 5px; margin-bottom: 18px; padding: 14px; }
 .policy-banner strong { color: var(--amber); font-size: 13px; }
 .policy-banner span { color: #80611d; font-size: 11px; }
@@ -387,7 +400,7 @@ input::placeholder { color: #9aabb0; }
   .mobile-case-body { align-items: center; border-bottom: 1px solid var(--line); border-top: 1px solid var(--line); color: var(--muted); font-size: 11px; margin: 12px 0 8px; padding: 9px 0; }
   .case-state-summary { display: flex; flex-wrap: wrap; gap: 4px; justify-content: flex-end; }
   .case-state-summary .status-badge { font-size: 9px; }
-  .context-columns, .policy-form-grid, .simulation-callout, .queue-summary { grid-template-columns: 1fr; }
+  .context-columns, .policy-form-grid, .simulation-callout, .queue-summary, .operator-action-grid { grid-template-columns: 1fr; }
   .decision-facts, .provider-facts { grid-template-columns: 1fr 1fr; }
   .simulation-controls { align-items: stretch; display: grid; grid-template-columns: 1fr auto; margin-top: 12px; }
   .simulation-controls label { min-width: 0; }

@@ -67,7 +67,7 @@ describe("M6 deterministic simulation", () => {
   it("builds dashboard aggregates from case and action state", () => {
     const overview = buildOverview([
       caseFixture({ amountPaise: 15000 }),
-      caseFixture({ id: "executed", amountPaise: 25000, action: { id: "action", actionType: "CREATE_PAYMENT_LINK", actionVersion: "m5", policyOutcome: "ALLOW_AUTO", status: "EXECUTED", provider: "RAZORPAY", providerReference: "RR-action", providerPaymentLinkId: "plink_test", providerShortUrl: "https://rzp.io/test", providerStatus: "created", lastProviderErrorCode: null, lastProviderErrorMessage: null, executionAttemptCount: 1, executionStartedAt: "2026-08-24T00:00:02.000Z", executedAt: "2026-08-24T00:00:03.000Z", failedAt: null, reconciliationRequiredAt: null, createdAt: "2026-08-24T00:00:02.000Z", updatedAt: "2026-08-24T00:00:03.000Z" } })
+      caseFixture({ id: "executed", amountPaise: 25000, action: { id: "action", actionType: "CREATE_PAYMENT_LINK", actionVersion: "m5", policyOutcome: "ALLOW_AUTO", status: "EXECUTED", provider: "RAZORPAY", providerReference: "RR-action", providerPaymentLinkId: "plink_test", providerShortUrl: "https://rzp.io/test", providerStatus: "created", lastProviderErrorCode: null, lastProviderErrorMessage: null, executionAttemptCount: 1, executionStartedAt: "2026-08-24T00:00:02.000Z", executedAt: "2026-08-24T00:00:03.000Z", failedAt: null, reconciliationRequiredAt: null, source: "AI_RECOMMENDATION", operatorReason: null, createdAt: "2026-08-24T00:00:02.000Z", updatedAt: "2026-08-24T00:00:03.000Z" } })
     ]);
     expect(overview.revenueAtRiskPaise).toBe(15000);
     expect(overview.executedTestActions).toBe(1);

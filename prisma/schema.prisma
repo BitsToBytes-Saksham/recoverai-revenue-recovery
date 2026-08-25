@@ -149,6 +149,8 @@ model RecoveryAction {
   reconciliationRequiredAt DateTime?
   policyOutcome  String
   status         String
+  source         String   @default("AI_RECOMMENDATION")
+  operatorReason String?
   createdAt      DateTime      @default(now())
   updatedAt      DateTime      @updatedAt
   recoveryCase   RecoveryCase  @relation(fields: [recoveryCaseId], references: [id], onDelete: Cascade)

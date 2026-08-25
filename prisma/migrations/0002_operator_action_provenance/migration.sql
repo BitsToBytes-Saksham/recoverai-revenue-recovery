@@ -1,0 +1,3 @@
+ALTER TABLE "RecoveryAction" ADD COLUMN "source" TEXT NOT NULL DEFAULT 'AI_RECOMMENDATION';
+
+ALTER TABLE "RecoveryAction" ADD COLUMN "operatorReason" TEXT;

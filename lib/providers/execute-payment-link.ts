@@ -11,6 +11,27 @@ function providerReference(actionId: string): string {
   return `RR-${actionId}`;
 }
 
+function policyDecisionForAction(action: {
+  source: string;
+  actionType: string;
+  agentDecision: {
+    status: string;
+    confidence: number;
+    recommendedAction: string;
+    contactStrategy: string;
+    requiresHumanApproval: boolean;
+  };
+}) {
+  if (action.source !== "OPERATOR") return action.agentDecision;
+  return {
+    status: action.agentDecision.status,
+    confidence: action.agentDecision.confidence,
+    recommendedAction: action.actionType,
+    contactStrategy: action.actionType === "CREATE_PAYMENT_LINK" ? "REMIND_ONCE" : "NONE",
+    requiresHumanApproval: true
+  };
+}
+
 async function finalizeSuccess(actionId: string, link: RazorpayPaymentLink, eventType: "PAYMENT_LINK_CREATED" | "PROVIDER_RECONCILED") {
   return db.$transaction(async (tx) => {
     const current = await tx.recoveryAction.findUnique({ where: { id: actionId } });
@@ -83,7 +104,7 @@ async function claimAction(actionId: string) {
     if (action.status === "APPROVED" && !action.approvalRequest) throw new Error("APPROVAL_RECORD_MISSING");
     if (action.status === "APPROVED" && !["APPROVED", "MODIFIED"].includes(action.approvalRequest?.status ?? "")) throw new Error("APPROVAL_NOT_CONSUMABLE");
 
-    const policy = evaluatePolicy(buildPolicyInput(action.recoveryCase, action.agentDecision));
+    const policy = evaluatePolicy(buildPolicyInput(action.recoveryCase, policyDecisionForAction(action)));
     if (["BLOCK", "SUPPRESS", "EXCEPTION"].includes(policy.outcome)) throw new Error(`POLICY_NOT_EXECUTABLE:${policy.outcome}`);
     if (action.status === "ELIGIBLE" && policy.outcome !== "ALLOW_AUTO") throw new Error(`STALE_POLICY:${policy.outcome}`);
     if (action.status === "APPROVED" && !["ALLOW_AUTO", "REQUIRE_APPROVAL"].includes(policy.outcome)) throw new Error(`STALE_POLICY:${policy.outcome}`);

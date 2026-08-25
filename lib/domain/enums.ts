@@ -60,6 +60,11 @@ export const SUPPORTED_ACTIONS = [
 
 export type SupportedAction = (typeof SUPPORTED_ACTIONS)[number];
 
+// M8 exposes only the provider-backed action for human selection. The policy
+// engine still remains the authority for whether that action may proceed.
+export const OPERATOR_ACTIONS = ["CREATE_PAYMENT_LINK"] as const;
+export type OperatorAction = (typeof OPERATOR_ACTIONS)[number];
+
 export const CONTACT_STRATEGIES = ["NONE", "REMIND_ONCE", "DEFERRED_REMINDER"] as const;
 export type ContactStrategy = (typeof CONTACT_STRATEGIES)[number];
 

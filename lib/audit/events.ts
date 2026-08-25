@@ -16,6 +16,8 @@ export const AUDIT_EVENT_TYPES = [
   "POLICY_EXCEPTION",
   "ACTION_PROPOSED",
   "DUPLICATE_ACTION_IGNORED",
+  "OPERATOR_ACTION_REQUESTED",
+  "DUPLICATE_OPERATOR_ACTION_IGNORED",
   "APPROVAL_REQUESTED",
   "APPROVAL_APPROVED",
   "APPROVAL_MODIFIED",
@@ -34,6 +36,7 @@ type AuditEventInput = {
   merchantId: string;
   recoveryCaseId: string;
   eventType: AuditEventType;
+  actorType?: string;
   message?: string;
   fromState?: string;
   toState?: string;
@@ -46,7 +49,7 @@ export async function writeAuditEvent(tx: Prisma.TransactionClient, input: Audit
       merchantId: input.merchantId,
       recoveryCaseId: input.recoveryCaseId,
       eventType: input.eventType,
-      actorType: "SYSTEM",
+      actorType: input.actorType ?? "SYSTEM",
       message: input.message,
       fromState: input.fromState,
       toState: input.toState,

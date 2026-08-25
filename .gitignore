@@ -1,0 +1,17 @@
+node_modules/
+.next/
+.vercel/
+out/
+coverage/
+.env
+.env.local
+.env.*
+!.env.example
+AGENTS.md
+CLAUDE.md
+dev.db
+dev.db-journal
+prisma/dev.db
+prisma/dev.db-journal
+*.log
+*.tsbuildinfo

@@ -1,0 +1,239 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  // Local-only compatibility datasource. Deployment uses schema.prisma with Postgres.
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Merchant {
+  id                       String         @id @default(cuid())
+  name                     String
+  autoActionThresholdPaise Int            @default(500000)
+  contactLimit             Int            @default(3)
+  highConfidenceThreshold  Float          @default(0.8)
+  mediumConfidenceThreshold Float         @default(0.55)
+  createdAt                DateTime       @default(now())
+  updatedAt                DateTime       @updatedAt
+  recoveryCases            RecoveryCase[]
+}
+
+model RecoveryCase {
+  id                   String   @id @default(cuid())
+  merchantId           String
+  externalEventId      String
+  caseType             String
+  amountPaise          Int
+  currency             String   @default("INR")
+  paymentStatus        String
+  paymentMethod        String?
+  failureReasonRaw     String?
+  failureCategory      String?
+  normalizationSource  String?
+  normalizationConfidence Float?
+  normalizationEvidenceJson String?
+  normalizedAt         DateTime?
+  previousAttempts     Int?
+  successfulPaymentCount Int?
+  remindersSent        Int?
+  disputeActive        Boolean  @default(false)
+  alreadyPaid          Boolean  @default(false)
+  checkoutVisits       Int?
+  promiseToPayDate     DateTime?
+  riskFlagsJson        String?
+  subscriptionJson     String?
+  invoiceJson          String?
+  rawInputJson         String
+  inputState           String   @default("RECEIVED")
+  lifecycleStatus      String   @default("RECEIVED")
+  contextState         String?
+  contextIssuesJson    String?
+  contradictionFlagsJson String?
+  safetyFlagsJson      String?
+  createdAt            DateTime
+  updatedAt            DateTime @updatedAt
+  merchant             Merchant @relation(fields: [merchantId], references: [id], onDelete: Cascade)
+  auditEvents          AuditEvent[]
+  agentDecisions       AgentDecision[]
+  policyEvaluations    PolicyEvaluation[]
+  recoveryActions      RecoveryAction[]
+  approvalRequests     ApprovalRequest[]
+
+  @@unique([merchantId, externalEventId])
+  @@index([merchantId, lifecycleStatus])
+  @@index([merchantId, caseType])
+}
+
+model AuditEvent {
+  id             String        @id @default(cuid())
+  merchantId     String
+  recoveryCaseId String?
+  eventType      String
+  actorType      String        @default("SYSTEM")
+  message        String?
+  fromState      String?
+  toState        String?
+  metadataJson   String?
+  createdAt      DateTime      @default(now())
+  recoveryCase   RecoveryCase? @relation(fields: [recoveryCaseId], references: [id], onDelete: Cascade)
+
+  @@index([merchantId, createdAt])
+  @@index([recoveryCaseId, createdAt])
+}
+
+model AgentDecision {
+  id                    String       @id @default(cuid())
+  recoveryCaseId        String
+  provider              String
+  mode                  String
+  status                String
+  model                 String?
+  schemaVersion         String
+  recoverabilityScore   Float
+  priority              String
+  recommendedAction     String
+  contactStrategy       String
+  requiresHumanApproval Boolean
+  confidence            Float
+  reasonCodesJson       String
+  evidenceFieldsJson    String
+  missingInformationJson String
+  explanation           String
+  alternativesJson      String
+  validationIssuesJson  String?
+  createdAt             DateTime     @default(now())
+  recoveryCase          RecoveryCase @relation(fields: [recoveryCaseId], references: [id], onDelete: Cascade)
+  policyEvaluations     PolicyEvaluation[]
+  recoveryActions       RecoveryAction[]
+  approvalRequests      ApprovalRequest[]
+
+  @@index([recoveryCaseId, createdAt])
+}
+
+model PolicyEvaluation {
+  id             String        @id @default(cuid())
+  recoveryCaseId String
+  agentDecisionId String
+  ruleId         String
+  result         String
+  observedValueJson String
+  explanation    String
+  createdAt      DateTime      @default(now())
+  recoveryCase   RecoveryCase  @relation(fields: [recoveryCaseId], references: [id], onDelete: Cascade)
+  agentDecision  AgentDecision @relation(fields: [agentDecisionId], references: [id], onDelete: Cascade)
+
+  @@index([recoveryCaseId, createdAt])
+  @@index([agentDecisionId, ruleId])
+}
+
+model RecoveryAction {
+  id             String        @id @default(cuid())
+  recoveryCaseId String
+  agentDecisionId String
+  actionType     String
+  actionVersion  String
+  idempotencyKey String        @unique
+  provider       String?
+  providerReference String?
+  providerPaymentLinkId String?
+  providerShortUrl String?
+  providerStatus String?
+  lastProviderErrorCode String?
+  lastProviderErrorMessage String?
+  executionAttemptCount Int           @default(0)
+  executionStartedAt DateTime?
+  executedAt     DateTime?
+  failedAt       DateTime?
+  reconciliationRequiredAt DateTime?
+  policyOutcome  String
+  status         String
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+  recoveryCase   RecoveryCase  @relation(fields: [recoveryCaseId], references: [id], onDelete: Cascade)
+  agentDecision  AgentDecision @relation(fields: [agentDecisionId], references: [id], onDelete: Cascade)
+  approvalRequest ApprovalRequest?
+
+  @@unique([recoveryCaseId, actionType, actionVersion])
+  @@index([recoveryCaseId, createdAt])
+}
+
+model ApprovalRequest {
+  id             String        @id @default(cuid())
+  recoveryCaseId String
+  recoveryActionId String      @unique
+  agentDecisionId String
+  status         String        @default("PENDING")
+  requestedActionType String
+  actionVersion  String
+  modifiedActionType String?
+  requestedAt    DateTime      @default(now())
+  decidedAt      DateTime?
+  decidedBy      String?
+  decisionReason String?
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+  recoveryCase   RecoveryCase  @relation(fields: [recoveryCaseId], references: [id], onDelete: Cascade)
+  recoveryAction RecoveryAction @relation(fields: [recoveryActionId], references: [id], onDelete: Cascade)
+  agentDecision  AgentDecision @relation(fields: [agentDecisionId], references: [id], onDelete: Cascade)
+
+  @@index([recoveryCaseId, status])
+}
+
+model EvaluationRun {
+  id                String                 @id @default(cuid())
+  merchantId        String?
+  datasetName       String
+  datasetType       String
+  seed              String
+  aiProvider        String
+  aiMode            String
+  model             String?
+  policySnapshotJson String
+  schemaVersion     String
+  codeVersion       String?
+  status            String                 @default("PENDING")
+  totalCases        Int                    @default(0)
+  processedCases    Int                    @default(0)
+  startedAt         DateTime?
+  completedAt       DateTime?
+  durationMs        Int?
+  metricsJson       String                 @default("{}")
+  errorMessage      String?
+  leaseUntil        DateTime?
+  createdAt         DateTime               @default(now())
+  updatedAt         DateTime               @updatedAt
+  results           EvaluationCaseResult[]
+
+  @@index([datasetType, createdAt])
+  @@index([status, createdAt])
+}
+
+model EvaluationCaseResult {
+  id                         String        @id @default(cuid())
+  evaluationRunId            String
+  fixtureId                  String
+  caseId                     String?
+  category                   String?
+  status                     String
+  expectedLabelsJson         String
+  actualValidationJson       String
+  actualNormalizationJson    String
+  actualDecisionJson         String
+  actualPolicyJson           String
+  actualActionJson           String
+  actualOutcomeJson          String
+  metricContributionsJson    String
+  observationJson             String        @default("{}")
+  failureReason              String?
+  simulationState             String?
+  simulatedRecoveredAmountPaise Int?
+  simulationScore             Int?
+  createdAt                  DateTime      @default(now())
+  evaluationRun              EvaluationRun @relation(fields: [evaluationRunId], references: [id], onDelete: Cascade)
+
+  @@unique([evaluationRunId, fixtureId])
+  @@index([evaluationRunId, status])
+  @@index([evaluationRunId, category])
+}

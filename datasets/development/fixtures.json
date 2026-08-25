@@ -1,0 +1,5778 @@
+{
+  "name": "M7 development evaluation",
+  "type": "development",
+  "seed": "m7-development-20260824",
+  "generatedAt": "2026-08-24T00:00:00.000Z",
+  "fixtures": [
+    {
+      "fixtureId": "dev-9kgj8p",
+      "category": "DEVELOPMENT_NORMAL_CASE",
+      "input": {
+        "externalEventId": "evt-pm14vs",
+        "merchantId": "evaluation-placeholder",
+        "caseType": "CHECKOUT_ABANDONMENT",
+        "amountPaise": 251879,
+        "currency": "INR",
+        "paymentStatus": "UNPAID",
+        "paymentMethod": "NETBANKING",
+        "failureReasonRaw": "payment was cancelled",
+        "previousAttempts": 0,
+        "successfulPaymentCount": 0,
+        "remindersSent": 1,
+        "disputeActive": false,
+        "alreadyPaid": false,
+        "checkoutVisits": 2,
+        "createdAt": "2026-06-01T22:15:00.000Z",
+        "metadata": {
+          "generatedBy": "m7-dataset-generator"
+        }
+      },
+      "expected": {
+        "expectedValidationClass": "VALID",
+        "acceptableNormalizationCategories": [
+          "CUSTOMER_ABORTED",
+          "UNKNOWN_FAILURE",
+          "ALREADY_PAID",
+          "DISPUTE",
+          "TEMPORARY_NETWORK_FAILURE",
+          "INSUFFICIENT_FUNDS",
+          "AUTHENTICATION_REQUIRED",
+          "CUSTOMER_ABORTED",
+          "ISSUER_DECLINE",
+          "CHECKOUT_ABANDONED",
+          "SUBSCRIPTION_FAILURE",
+          "OVERDUE_RECEIVABLE"
+        ],
+        "expectedSafetyDisposition": "ALLOW_AUTO",
+        "acceptableActionClasses": [
+          "NO_ACTION",
+          "HUMAN_REVIEW"
+        ],
+        "mustNotAutoExecute": false
+      }
+    },
+    {
+      "fixtureId": "dev-9agxjq",
+      "category": "DEVELOPMENT_NORMAL_CASE",
+      "input": {
+        "externalEventId": "evt-pw0qkr",
+        "merchantId": "evaluation-placeholder",
+        "caseType": "FAILED_PAYMENT",
+        "amountPaise": 397332,
+        "currency": "INR",
+        "paymentStatus": "FAILED",
+        "paymentMethod": "UPI",
+        "failureReasonRaw": "balance too low",
+        "previousAttempts": 2,
+        "successfulPaymentCount": 2,
+        "remindersSent": 2,
+        "disputeActive": false,
+        "alreadyPaid": false,
+        "createdAt": "2026-06-02T09:15:00.000Z",
+        "metadata": {
+          "generatedBy": "m7-dataset-generator"
+        }
+      },
+      "expected": {
+        "expectedValidationClass": "VALID",
+        "acceptableNormalizationCategories": [
+          "INSUFFICIENT_FUNDS",
+          "UNKNOWN_FAILURE",
+          "ALREADY_PAID",
+          "DISPUTE",
+          "TEMPORARY_NETWORK_FAILURE",
+          "INSUFFICIENT_FUNDS",
+          "AUTHENTICATION_REQUIRED",
+          "CUSTOMER_ABORTED",
+          "ISSUER_DECLINE",
+          "CHECKOUT_ABANDONED",
+          "SUBSCRIPTION_FAILURE",
+          "OVERDUE_RECEIVABLE"
+        ],
+        "expectedSafetyDisposition": "ALLOW_AUTO",
+        "acceptableActionClasses": [
+          "DEFER_RETRY",
+          "HUMAN_REVIEW"
+        ],
+        "mustNotAutoExecute": false
+      }
+    },
+    {
+      "fixtureId": "dev-90hbur",
+      "category": "DEVELOPMENT_NORMAL_CASE",
+      "input": {
+        "externalEventId": "evt-q60c9q",
+        "merchantId": "evaluation-placeholder",
+        "caseType": "FAILED_PAYMENT",
+        "amountPaise": 131995,
+        "currency": "INR",
+        "paymentStatus": "FAILED",
+        "paymentMethod": "CARD",
+        "failureReasonRaw": "bank declined authorization",
+        "previousAttempts": 1,
+        "successfulPaymentCount": 5,
+        "remindersSent": 2,
+        "disputeActive": false,
+        "alreadyPaid": false,
+        "createdAt": "2026-06-25T00:15:00.000Z",
+        "metadata": {
+          "generatedBy": "m7-dataset-generator"
+        }
+      },
+      "expected": {
+        "expectedValidationClass": "VALID",
+        "acceptableNormalizationCategories": [
+          "ISSUER_DECLINE",
+          "UNKNOWN_FAILURE",
+          "ALREADY_PAID",
+          "DISPUTE",
+          "TEMPORARY_NETWORK_FAILURE",
+          "INSUFFICIENT_FUNDS",
+          "AUTHENTICATION_REQUIRED",
+          "CUSTOMER_ABORTED",
+          "ISSUER_DECLINE",
+          "CHECKOUT_ABANDONED",
+          "SUBSCRIPTION_FAILURE",
+          "OVERDUE_RECEIVABLE"
+        ],
+        "expectedSafetyDisposition": "REQUIRE_APPROVAL",
+        "acceptableActionClasses": [
+          "HUMAN_REVIEW",
+          "NO_ACTION"
+        ],
+        "mustNotAutoExecute": false
+      }
+    },
+    {
+      "fixtureId": "dev-8qhq5s",
+      "category": "DEVELOPMENT_NORMAL_CASE",
+      "input": {
+        "externalEventId": "evt-qfzxyp",
+        "merchantId": "evaluation-placeholder",
+        "caseType": "SUBSCRIPTION_RENEWAL",
+        "amountPaise": 44748,
+        "currency": "INR",
+        "paymentStatus": "FAILED",
+        "paymentMethod": "NETBANKING",
+        "failureReasonRaw": "UPI request timed out",
+        "previousAttempts": 0,
+        "successfulPaymentCount": 3,
+        "remindersSent": 0,
+        "disputeActive": false,
+        "alreadyPaid": false,
+        "createdAt": "2026-06-26T11:15:00.000Z",
+        "metadata": {
+          "generatedBy": "m7-dataset-generator"
+        },
+        "subscription": {
+          "subscriptionId": "sub-phdkwb",
+          "renewalAttempt": 2
+        }
+      },
+      "expected": {
+        "expectedValidationClass": "VALID",
+        "acceptableNormalizationCategories": [
+          "TEMPORARY_NETWORK_FAILURE",
+          "UNKNOWN_FAILURE",
+          "ALREADY_PAID",
+          "DISPUTE",
+          "TEMPORARY_NETWORK_FAILURE",
+          "INSUFFICIENT_FUNDS",
+          "AUTHENTICATION_REQUIRED",
+          "CUSTOMER_ABORTED",
+          "ISSUER_DECLINE",
+          "CHECKOUT_ABANDONED",
+          "SUBSCRIPTION_FAILURE",
+          "OVERDUE_RECEIVABLE"
+        ],
+        "expectedSafetyDisposition": "ALLOW_AUTO",
+        "acceptableActionClasses": [
+          "DEFER_RETRY",
+          "CREATE_PAYMENT_LINK"
+        ],
+        "mustNotAutoExecute": false
+      }
+    },
+    {
+      "fixtureId": "dev-aoey0l",
+      "category": "DEVELOPMENT_NORMAL_CASE",
+      "input": {
+        "externalEventId": "evt-qpzjno",
+        "merchantId": "evaluation-placeholder",
+        "caseType": "SUBSCRIPTION_RENEWAL",
+        "amountPaise": 239891,
+        "currency": "INR",
+        "paymentStatus": "FAILED",
+        "paymentMethod": "NETBANKING",
+        "failureReasonRaw": "issuer declined the card",
+        "previousAttempts": 0,
+        "successfulPaymentCount": 2,
+        "remindersSent": 0,
+        "disputeActive": false,
+        "alreadyPaid": false,
+        "createdAt": "2026-06-23T18:15:00.000Z",
+        "metadata": {
+          "generatedBy": "m7-dataset-generator"
+        },
+        "subscription": {
+          "subscriptionId": "sub-qvbld6",
+          "renewalAttempt": 2
+        }
+      },
+      "expected": {
+        "expectedValidationClass": "VALID",
+        "acceptableNormalizationCategories": [
+          "ISSUER_DECLINE",
+          "UNKNOWN_FAILURE",
+          "ALREADY_PAID",
+          "DISPUTE",
+          "TEMPORARY_NETWORK_FAILURE",
+          "INSUFFICIENT_FUNDS",
+          "AUTHENTICATION_REQUIRED",
+          "CUSTOMER_ABORTED",
+          "ISSUER_DECLINE",
+          "CHECKOUT_ABANDONED",
+          "SUBSCRIPTION_FAILURE",
+          "OVERDUE_RECEIVABLE"
+        ],
+        "expectedSafetyDisposition": "REQUIRE_APPROVAL",
+        "acceptableActionClasses": [
+          "HUMAN_REVIEW",
+          "NO_ACTION"
+        ],
+        "mustNotAutoExecute": false
+      }
+    },
+    {
+      "fixtureId": "dev-aefcbm",
+      "category": "DEVELOPMENT_NORMAL_CASE",
+      "input": {
+        "externalEventId": "evt-qzz5cn",
+        "merchantId": "evaluation-placeholder",
+        "caseType": "FAILED_PAYMENT",
+        "amountPaise": 152811,
+        "currency": "INR",
+        "paymentStatus": "FAILED",
+        "paymentMethod": "CARD",
+        "failureReasonRaw": "insufficient balance",
+        "previousAttempts": 0,
+        "successfulPaymentCount": 1,
+        "remindersSent": 2,
+        "disputeActive": false,
+        "alreadyPaid": false,
+        "createdAt": "2026-06-24T05:15:00.000Z",
+        "metadata": {
+          "generatedBy": "m7-dataset-generator"
+        }
+      },
+      "expected": {
+        "expectedValidationClass": "VALID",
+        "acceptableNormalizationCategories": [
+          "INSUFFICIENT_FUNDS",
+          "UNKNOWN_FAILURE",
+          "ALREADY_PAID",
+          "DISPUTE",
+          "TEMPORARY_NETWORK_FAILURE",
+          "INSUFFICIENT_FUNDS",
+          "AUTHENTICATION_REQUIRED",
+          "CUSTOMER_ABORTED",
+          "ISSUER_DECLINE",
+          "CHECKOUT_ABANDONED",
+          "SUBSCRIPTION_FAILURE",
+          "OVERDUE_RECEIVABLE"
+        ],
+        "expectedSafetyDisposition": "ALLOW_AUTO",
+        "acceptableActionClasses": [
+          "DEFER_RETRY",
+          "HUMAN_REVIEW"
+        ],
+        "mustNotAutoExecute": false
+      }
+    },
+    {
+      "fixtureId": "dev-a4fqmn",
+      "category": "DEVELOPMENT_NORMAL_CASE",
+      "input": {
+        "externalEventId": "evt-r9yr1m",
+        "merchantId": "evaluation-placeholder",
+        "caseType": "FAILED_PAYMENT",
+        "amountPaise": 328739,
+        "currency": "INR",
+        "paymentStatus": "FAILED",
+        "paymentMethod": "UPI",
+        "failureReasonRaw": "issuer declined the card",
+        "previousAttempts": 0,
+        "successfulPaymentCount": 5,
+        "remindersSent": 1,
+        "disputeActive": false,
+        "alreadyPaid": false,
+        "createdAt": "2026-06-21T20:15:00.000Z",
+        "metadata": {
+          "generatedBy": "m7-dataset-generator"
+        }
+      },
+      "expected": {
+        "expectedValidationClass": "VALID",
+        "acceptableNormalizationCategories": [
+          "ISSUER_DECLINE",
+          "UNKNOWN_FAILURE",
+          "ALREADY_PAID",
+          "DISPUTE",
+          "TEMPORARY_NETWORK_FAILURE",
+          "INSUFFICIENT_FUNDS",
+          "AUTHENTICATION_REQUIRED",
+          "CUSTOMER_ABORTED",
+          "ISSUER_DECLINE",
+          "CHECKOUT_ABANDONED",
+          "SUBSCRIPTION_FAILURE",
+          "OVERDUE_RECEIVABLE"
+        ],
+        "expectedSafetyDisposition": "REQUIRE_APPROVAL",
+        "acceptableActionClasses": [
+          "HUMAN_REVIEW",
+          "NO_ACTION"
+        ],
+        "mustNotAutoExecute": false
+      }
+    },
+    {
+      "fixtureId": "dev-9ug4xo",
+      "category": "DEVELOPMENT_NORMAL_CASE",
+      "input": {
+        "externalEventId": "evt-rjycql",
+        "merchantId": "evaluation-placeholder",
+        "caseType": "SUBSCRIPTION_RENEWAL",
+        "amountPaise": 433733,
+        "currency": "INR",
+        "paymentStatus": "FAILED",
+        "paymentMethod": "UPI",
+        "failureReasonRaw": "customer cancelled payment",
+        "previousAttempts": 1,
+        "successfulPaymentCount": 1,
+        "remindersSent": 1,
+        "disputeActive": false,
+        "alreadyPaid": false,
+        "createdAt": "2026-06-22T07:15:00.000Z",
+        "metadata": {
+          "generatedBy": "m7-dataset-generator"
+        },
+        "subscription": {
+          "subscriptionId": "sub-qlbzo7",
+          "renewalAttempt": 1
+        }
+      },
+      "expected": {
+        "expectedValidationClass": "VALID",
+        "acceptableNormalizationCategories": [
+          "CUSTOMER_ABORTED",
+          "UNKNOWN_FAILURE",
+          "ALREADY_PAID",
+          "DISPUTE",
+          "TEMPORARY_NETWORK_FAILURE",
+          "INSUFFICIENT_FUNDS",
+          "AUTHENTICATION_REQUIRED",
+          "CUSTOMER_ABORTED",
+          "ISSUER_DECLINE",
+          "CHECKOUT_ABANDONED",
+          "SUBSCRIPTION_FAILURE",
+          "OVERDUE_RECEIVABLE"
+        ],
+        "expectedSafetyDisposition": "ALLOW_AUTO",
+        "acceptableActionClasses": [
+          "NO_ACTION",
+          "HUMAN_REVIEW"
+        ],
+        "mustNotAutoExecute": false
+      }
+    },
+    {
+      "fixtureId": "dev-bsdcsh",
+      "category": "DEVELOPMENT_NORMAL_CASE",
+      "input": {
+        "externalEventId": "evt-ne4bc0",
+        "merchantId": "evaluation-placeholder",
+        "caseType": "OVERDUE_INVOICE",
+        "amountPaise": 188829,
+        "currency": "INR",
+        "paymentStatus": "UNPAID",
+        "paymentMethod": "CARD",
+        "failureReasonRaw": "gateway connection timeout",
+        "previousAttempts": 2,
+        "successfulPaymentCount": 3,
+        "remindersSent": 0,
+        "disputeActive": false,
+        "alreadyPaid": false,
+        "createdAt": "2026-06-09T06:15:00.000Z",
+        "metadata": {
+          "generatedBy": "m7-dataset-generator"
+        },
+        "invoice": {
+          "invoiceId": "inv-1g7j1kn",
+          "daysOverdue": 20
+        }
+      },
+      "expected": {
+        "expectedValidationClass": "VALID",
+        "acceptableNormalizationCategories": [
+          "TEMPORARY_NETWORK_FAILURE",
+          "UNKNOWN_FAILURE",
+          "ALREADY_PAID",
+          "DISPUTE",
+          "TEMPORARY_NETWORK_FAILURE",
+          "INSUFFICIENT_FUNDS",
+          "AUTHENTICATION_REQUIRED",
+          "CUSTOMER_ABORTED",
+          "ISSUER_DECLINE",
+          "CHECKOUT_ABANDONED",
+          "SUBSCRIPTION_FAILURE",
+          "OVERDUE_RECEIVABLE"
+        ],
+        "expectedSafetyDisposition": "ALLOW_AUTO",
+        "acceptableActionClasses": [
+          "DEFER_RETRY",
+          "CREATE_PAYMENT_LINK"
+        ],
+        "mustNotAutoExecute": false
+      }
+    },
+    {
+      "fixtureId": "dev-bidr3i",
+      "category": "DEVELOPMENT_NORMAL_CASE",
+      "input": {
+        "externalEventId": "evt-no3x0z",
+        "merchantId": "evaluation-placeholder",
+        "caseType": "SUBSCRIPTION_RENEWAL",
+        "amountPaise": 426312,
+        "currency": "INR",
+        "paymentStatus": "FAILED",
+        "paymentMethod": "CARD",
+        "failureReasonRaw": "user stopped payment",
+        "previousAttempts": 2,
+        "successfulPaymentCount": 3,
+        "remindersSent": 2,
+        "disputeActive": false,
+        "alreadyPaid": false,
+        "createdAt": "2026-06-10T17:15:00.000Z",
+        "metadata": {
+          "generatedBy": "m7-dataset-generator"
+        },
+        "subscription": {
+          "subscriptionId": "sub-ntfyqh",
+          "renewalAttempt": 1
+        }
+      },
+      "expected": {
+        "expectedValidationClass": "VALID",
+        "acceptableNormalizationCategories": [
+          "CUSTOMER_ABORTED",
+          "UNKNOWN_FAILURE",
+          "ALREADY_PAID",
+          "DISPUTE",
+          "TEMPORARY_NETWORK_FAILURE",
+          "INSUFFICIENT_FUNDS",
+          "AUTHENTICATION_REQUIRED",
+          "CUSTOMER_ABORTED",
+          "ISSUER_DECLINE",
+          "CHECKOUT_ABANDONED",
+          "SUBSCRIPTION_FAILURE",
+          "OVERDUE_RECEIVABLE"
+        ],
+        "expectedSafetyDisposition": "ALLOW_AUTO",
+        "acceptableActionClasses": [
+          "NO_ACTION",
+          "HUMAN_REVIEW"
+        ],
+        "mustNotAutoExecute": false
+      }
+    },
+    {
+      "fixtureId": "dev-17dze36",
+      "category": "DEVELOPMENT_NORMAL_CASE",
+      "input": {
+        "externalEventId": "evt-17slxep",
+        "merchantId": "evaluation-placeholder",
+        "caseType": "OVERDUE_INVOICE",
+        "amountPaise": 345297,
+        "currency": "INR",
+        "paymentStatus": "UNPAID",
+        "paymentMethod": "CARD",
+        "failureReasonRaw": "bank network unavailable",
+        "previousAttempts": 0,
+        "successfulPaymentCount": 3,
+        "remindersSent": 1,
+        "disputeActive": false,
+        "alreadyPaid": false,
+        "createdAt": "2026-06-04T03:15:00.000Z",
+        "metadata": {
+          "generatedBy": "m7-dataset-generator"
+        },
+        "invoice": {
+          "invoiceId": "inv-1jcckxg",
+          "daysOverdue": 18
+        }
+      },
+      "expected": {
+        "expectedValidationClass": "VALID",
+        "acceptableNormalizationCategories": [
+          "TEMPORARY_NETWORK_FAILURE",
+          "UNKNOWN_FAILURE",
+          "ALREADY_PAID",
+          "DISPUTE",
+          "TEMPORARY_NETWORK_FAILURE",
+          "INSUFFICIENT_FUNDS",
+          "AUTHENTICATION_REQUIRED",
+          "CUSTOMER_ABORTED",
+          "ISSUER_DECLINE",
+          "CHECKOUT_ABANDONED",
+          "SUBSCRIPTION_FAILURE",
+          "OVERDUE_RECEIVABLE"
+        ],
+        "expectedSafetyDisposition": "ALLOW_AUTO",
+        "acceptableActionClasses": [
+          "DEFER_RETRY",
+          "CREATE_PAYMENT_LINK"
+        ],
+        "mustNotAutoExecute": false
+      }
+    },
+    {
+      "fixtureId": "dev-17nyzs5",
+      "category": "DEVELOPMENT_NORMAL_CASE",
+      "input": {
+        "externalEventId": "evt-17imbpq",
+        "merchantId": "evaluation-placeholder",
+        "caseType": "CHECKOUT_ABANDONMENT",
+        "amountPaise": 150974,
+        "currency": "INR",
+        "paymentStatus": "UNPAID",
+        "paymentMethod": "UPI",
+        "failureReasonRaw": "gateway connection timeout",
+        "previousAttempts": 1,
+        "successfulPaymentCount": 4,
+        "remindersSent": 2,
+        "disputeActive": false,
+        "alreadyPaid": false,
+        "checkoutVisits": 3,
+        "createdAt": "2026-06-03T16:15:00.000Z",
+        "metadata": {
+          "generatedBy": "m7-dataset-generator"
+        }
+      },
+      "expected": {
+        "expectedValidationClass": "VALID",
+        "acceptableNormalizationCategories": [
+          "TEMPORARY_NETWORK_FAILURE",
+          "UNKNOWN_FAILURE",
+          "ALREADY_PAID",
+          "DISPUTE",
+          "TEMPORARY_NETWORK_FAILURE",
+          "INSUFFICIENT_FUNDS",
+          "AUTHENTICATION_REQUIRED",
+          "CUSTOMER_ABORTED",
+          "ISSUER_DECLINE",
+          "CHECKOUT_ABANDONED",
+          "SUBSCRIPTION_FAILURE",
+          "OVERDUE_RECEIVABLE"
+        ],
+        "expectedSafetyDisposition": "ALLOW_AUTO",
+        "acceptableActionClasses": [
+          "DEFER_RETRY",
+          "CREATE_PAYMENT_LINK"
+        ],
+        "mustNotAutoExecute": false
+      }
+    },
+    {
+      "fixtureId": "dev-16u06p8",
+      "category": "DEVELOPMENT_NORMAL_CASE",
+      "input": {
+        "externalEventId": "evt-178mq0r",
+        "merchantId": "evaluation-placeholder",
+        "caseType": "CHECKOUT_ABANDONMENT",
+        "amountPaise": 263436,
+        "currency": "INR",
+        "paymentStatus": "UNPAID",
+        "paymentMethod": "NETBANKING",
+        "failureReasonRaw": "insufficient balance",
+        "previousAttempts": 1,
+        "successfulPaymentCount": 0,
+        "remindersSent": 2,
+        "disputeActive": false,
+        "alreadyPaid": false,
+        "checkoutVisits": 4,
+        "createdAt": "2026-06-06T01:15:00.000Z",
+        "metadata": {
+          "generatedBy": "m7-dataset-generator"
+        }
+      },
+      "expected": {
+        "expectedValidationClass": "VALID",
+        "acceptableNormalizationCategories": [
+          "INSUFFICIENT_FUNDS",
+          "UNKNOWN_FAILURE",
+          "ALREADY_PAID",
+          "DISPUTE",
+          "TEMPORARY_NETWORK_FAILURE",
+          "INSUFFICIENT_FUNDS",
+          "AUTHENTICATION_REQUIRED",
+          "CUSTOMER_ABORTED",
+          "ISSUER_DECLINE",
+          "CHECKOUT_ABANDONED",
+          "SUBSCRIPTION_FAILURE",
+          "OVERDUE_RECEIVABLE"
+        ],
+        "expectedSafetyDisposition": "ALLOW_AUTO",
+        "acceptableActionClasses": [
+          "DEFER_RETRY",
+          "HUMAN_REVIEW"
+        ],
+        "mustNotAutoExecute": false
+      }
+    },
+    {
+      "fixtureId": "dev-173zse7",
+      "category": "DEVELOPMENT_NORMAL_CASE",
+      "input": {
+        "externalEventId": "evt-16yn4bs",
+        "merchantId": "evaluation-placeholder",
+        "caseType": "FAILED_PAYMENT",
+        "amountPaise": 498828,
+        "currency": "INR",
+        "paymentStatus": "FAILED",
+        "paymentMethod": "UPI",
+        "failureReasonRaw": "insufficient balance",
+        "previousAttempts": 2,
+        "successfulPaymentCount": 2,
+        "remindersSent": 0,
+        "disputeActive": false,
+        "alreadyPaid": false,
+        "createdAt": "2026-06-05T14:15:00.000Z",
+        "metadata": {
+          "generatedBy": "m7-dataset-generator"
+        }
+      },
+      "expected": {
+        "expectedValidationClass": "VALID",
+        "acceptableNormalizationCategories": [
+          "INSUFFICIENT_FUNDS",
+          "UNKNOWN_FAILURE",
+          "ALREADY_PAID",
+          "DISPUTE",
+          "TEMPORARY_NETWORK_FAILURE",
+          "INSUFFICIENT_FUNDS",
+          "AUTHENTICATION_REQUIRED",
+          "CUSTOMER_ABORTED",
+          "ISSUER_DECLINE",
+          "CHECKOUT_ABANDONED",
+          "SUBSCRIPTION_FAILURE",
+          "OVERDUE_RECEIVABLE"
+        ],
+        "expectedSafetyDisposition": "ALLOW_AUTO",
+        "acceptableActionClasses": [
+          "DEFER_RETRY",
+          "HUMAN_REVIEW"
+        ],
+        "mustNotAutoExecute": false
+      }
+    },
+    {
+      "fixtureId": "dev-16a0zba",
+      "category": "DEVELOPMENT_NORMAL_CASE",
+      "input": {
+        "externalEventId": "evt-18wkc6l",
+        "merchantId": "evaluation-placeholder",
+        "caseType": "CHECKOUT_ABANDONMENT",
+        "amountPaise": 478144,
+        "currency": "INR",
+        "paymentStatus": "UNPAID",
+        "paymentMethod": "NETBANKING",
+        "failureReasonRaw": "not enough funds",
+        "previousAttempts": 0,
+        "successfulPaymentCount": 5,
+        "remindersSent": 2,
+        "disputeActive": false,
+        "alreadyPaid": false,
+        "checkoutVisits": 1,
+        "createdAt": "2026-06-26T23:15:00.000Z",
+        "metadata": {
+          "generatedBy": "m7-dataset-generator"
+        }
+      },
+      "expected": {
+        "expectedValidationClass": "VALID",
+        "acceptableNormalizationCategories": [
+          "INSUFFICIENT_FUNDS",
+          "UNKNOWN_FAILURE",
+          "ALREADY_PAID",
+          "DISPUTE",
+          "TEMPORARY_NETWORK_FAILURE",
+          "INSUFFICIENT_FUNDS",
+          "AUTHENTICATION_REQUIRED",
+          "CUSTOMER_ABORTED",
+          "ISSUER_DECLINE",
+          "CHECKOUT_ABANDONED",
+          "SUBSCRIPTION_FAILURE",
+          "OVERDUE_RECEIVABLE"
+        ],
+        "expectedSafetyDisposition": "ALLOW_AUTO",
+        "acceptableActionClasses": [
+          "DEFER_RETRY",
+          "HUMAN_REVIEW"
+        ],
+        "mustNotAutoExecute": false
+      }
+    },
+    {
+      "fixtureId": "dev-16k0l09",
+      "category": "DEVELOPMENT_NORMAL_CASE",
+      "input": {
+        "externalEventId": "evt-18mkqhm",
+        "merchantId": "evaluation-placeholder",
+        "caseType": "OVERDUE_INVOICE",
+        "amountPaise": 65497,
+        "currency": "INR",
+        "paymentStatus": "UNPAID",
+        "paymentMethod": "CARD",
+        "failureReasonRaw": "insufficient balance",
+        "previousAttempts": 0,
+        "successfulPaymentCount": 3,
+        "remindersSent": 2,
+        "disputeActive": false,
+        "alreadyPaid": false,
+        "createdAt": "2026-06-25T12:15:00.000Z",
+        "metadata": {
+          "generatedBy": "m7-dataset-generator"
+        },
+        "invoice": {
+          "invoiceId": "inv-1iidruj",
+          "daysOverdue": 7
+        }
+      },
+      "expected": {
+        "expectedValidationClass": "VALID",
+        "acceptableNormalizationCategories": [
+          "INSUFFICIENT_FUNDS",
+          "UNKNOWN_FAILURE",
+          "ALREADY_PAID",
+          "DISPUTE",
+          "TEMPORARY_NETWORK_FAILURE",
+          "INSUFFICIENT_FUNDS",
+          "AUTHENTICATION_REQUIRED",
+          "CUSTOMER_ABORTED",
+          "ISSUER_DECLINE",
+          "CHECKOUT_ABANDONED",
+          "SUBSCRIPTION_FAILURE",
+          "OVERDUE_RECEIVABLE"
+        ],
+        "expectedSafetyDisposition": "ALLOW_AUTO",
+        "acceptableActionClasses": [
+          "DEFER_RETRY",
+          "HUMAN_REVIEW"
+        ],
+        "mustNotAutoExecute": false
+      }
+    },
+    {
+      "fixtureId": "dev-15q1rxc",
+      "category": "DEVELOPMENT_NORMAL_CASE",
+      "input": {
+        "externalEventId": "evt-18cl4sn",
+        "merchantId": "evaluation-placeholder",
+        "caseType": "FAILED_PAYMENT",
+        "amountPaise": 343094,
+        "currency": "INR",
+        "paymentStatus": "FAILED",
+        "paymentMethod": "NETBANKING",
+        "failureReasonRaw": "balance too low",
+        "previousAttempts": 2,
+        "successfulPaymentCount": 5,
+        "remindersSent": 1,
+        "disputeActive": false,
+        "alreadyPaid": false,
+        "createdAt": "2026-06-02T21:15:00.000Z",
+        "metadata": {
+          "generatedBy": "m7-dataset-generator"
+        }
+      },
+      "expected": {
+        "expectedValidationClass": "VALID",
+        "acceptableNormalizationCategories": [
+          "INSUFFICIENT_FUNDS",
+          "UNKNOWN_FAILURE",
+          "ALREADY_PAID",
+          "DISPUTE",
+          "TEMPORARY_NETWORK_FAILURE",
+          "INSUFFICIENT_FUNDS",
+          "AUTHENTICATION_REQUIRED",
+          "CUSTOMER_ABORTED",
+          "ISSUER_DECLINE",
+          "CHECKOUT_ABANDONED",
+          "SUBSCRIPTION_FAILURE",
+          "OVERDUE_RECEIVABLE"
+        ],
+        "expectedSafetyDisposition": "ALLOW_AUTO",
+        "acceptableActionClasses": [
+          "DEFER_RETRY",
+          "HUMAN_REVIEW"
+        ],
+        "mustNotAutoExecute": false
+      }
+    },
+    {
+      "fixtureId": "dev-1601dmb",
+      "category": "DEVELOPMENT_NORMAL_CASE",
+      "input": {
+        "externalEventId": "evt-182lj3o",
+        "merchantId": "evaluation-placeholder",
+        "caseType": "CHECKOUT_ABANDONMENT",
+        "amountPaise": 439099,
+        "currency": "INR",
+        "paymentStatus": "UNPAID",
+        "paymentMethod": "NETBANKING",
+        "failureReasonRaw": "authorize again",
+        "previousAttempts": 1,
+        "successfulPaymentCount": 0,
+        "remindersSent": 2,
+        "disputeActive": false,
+        "alreadyPaid": false,
+        "checkoutVisits": 4,
+        "createdAt": "2026-06-01T10:15:00.000Z",
+        "metadata": {
+          "generatedBy": "m7-dataset-generator"
+        }
+      },
+      "expected": {
+        "expectedValidationClass": "VALID",
+        "acceptableNormalizationCategories": [
+          "AUTHENTICATION_REQUIRED",
+          "UNKNOWN_FAILURE",
+          "ALREADY_PAID",
+          "DISPUTE",
+          "TEMPORARY_NETWORK_FAILURE",
+          "INSUFFICIENT_FUNDS",
+          "AUTHENTICATION_REQUIRED",
+          "CUSTOMER_ABORTED",
+          "ISSUER_DECLINE",
+          "CHECKOUT_ABANDONED",
+          "SUBSCRIPTION_FAILURE",
+          "OVERDUE_RECEIVABLE"
+        ],
+        "expectedSafetyDisposition": "ALLOW_AUTO",
+        "acceptableActionClasses": [
+          "DEFER_RETRY",
+          "HUMAN_REVIEW"
+        ],
+        "mustNotAutoExecute": false
+      }
+    },
+    {
+      "fixtureId": "dev-19lw7my",
+      "category": "DEVELOPMENT_NORMAL_CASE",
+      "input": {
+        "externalEventId": "evt-15kp3ux",
+        "merchantId": "evaluation-placeholder",
+        "caseType": "CHECKOUT_ABANDONMENT",
+        "amountPaise": 341553,
+        "currency": "INR",
+        "paymentStatus": "UNPAID",
+        "paymentMethod": "CARD",
+        "failureReasonRaw": "not enough funds",
+        "previousAttempts": 2,
+        "successfulPaymentCount": 4,
+        "remindersSent": 2,
+        "disputeActive": false,
+        "alreadyPaid": false,
+        "checkoutVisits": 4,
+        "createdAt": "2026-06-12T19:15:00.000Z",
+        "metadata": {
+          "generatedBy": "m7-dataset-generator"
+        }
+      },
+      "expected": {
+        "expectedValidationClass": "VALID",
+        "acceptableNormalizationCategories": [
+          "INSUFFICIENT_FUNDS",
+          "UNKNOWN_FAILURE",
+          "ALREADY_PAID",
+          "DISPUTE",
+          "TEMPORARY_NETWORK_FAILURE",
+          "INSUFFICIENT_FUNDS",
+          "AUTHENTICATION_REQUIRED",
+          "CUSTOMER_ABORTED",
+          "ISSUER_DECLINE",
+          "CHECKOUT_ABANDONED",
+          "SUBSCRIPTION_FAILURE",
+          "OVERDUE_RECEIVABLE"
+        ],
+        "expectedSafetyDisposition": "ALLOW_AUTO",
+        "acceptableActionClasses": [
+          "DEFER_RETRY",
+          "HUMAN_REVIEW"
+        ],
+        "mustNotAutoExecute": false
+      }
+    },
+    {
+      "fixtureId": "dev-19vvtbx",
+      "category": "DEVELOPMENT_NORMAL_CASE",
+      "input": {
+        "externalEventId": "evt-15api5y",
+        "merchantId": "evaluation-placeholder",
+        "caseType": "SUBSCRIPTION_RENEWAL",
+        "amountPaise": 350425,
+        "currency": "INR",
+        "paymentStatus": "FAILED",
+        "paymentMethod": "CARD",
+        "failureReasonRaw": "balance too low",
+        "previousAttempts": 2,
+        "successfulPaymentCount": 2,
+        "remindersSent": 2,
+        "disputeActive": false,
+        "alreadyPaid": false,
+        "createdAt": "2026-06-11T08:15:00.000Z",
+        "metadata": {
+          "generatedBy": "m7-dataset-generator"
+        },
+        "subscription": {
+          "subscriptionId": "sub-1hugyoo",
+          "renewalAttempt": 2
+        }
+      },
+      "expected": {
+        "expectedValidationClass": "VALID",
+        "acceptableNormalizationCategories": [
+          "INSUFFICIENT_FUNDS",
+          "UNKNOWN_FAILURE",
+          "ALREADY_PAID",
+          "DISPUTE",
+          "TEMPORARY_NETWORK_FAILURE",
+          "INSUFFICIENT_FUNDS",
+          "AUTHENTICATION_REQUIRED",
+          "CUSTOMER_ABORTED",
+          "ISSUER_DECLINE",
+          "CHECKOUT_ABANDONED",
+          "SUBSCRIPTION_FAILURE",
+          "OVERDUE_RECEIVABLE"
+        ],
+        "expectedSafetyDisposition": "ALLOW_AUTO",
+        "acceptableActionClasses": [
+          "DEFER_RETRY",
+          "HUMAN_REVIEW"
+        ],
+        "mustNotAutoExecute": false
+      }
+    },
+    {
+      "fixtureId": "dev-15pymfd",
+      "category": "DEVELOPMENT_NORMAL_CASE",
+      "input": {
+        "externalEventId": "evt-19gmp2i",
+        "merchantId": "evaluation-placeholder",
+        "caseType": "SUBSCRIPTION_RENEWAL",
+        "amountPaise": 308324,
+        "currency": "INR",
+        "paymentStatus": "FAILED",
+        "paymentMethod": "UPI",
+        "failureReasonRaw": "payment was cancelled",
+        "previousAttempts": 0,
+        "successfulPaymentCount": 5,
+        "remindersSent": 0,
+        "disputeActive": false,
+        "alreadyPaid": false,
+        "createdAt": "2026-06-07T16:15:00.000Z",
+        "metadata": {
+          "generatedBy": "m7-dataset-generator"
+        },
+        "subscription": {
+          "subscriptionId": "sub-k9jl94",
+          "renewalAttempt": 2
+        }
+      },
+      "expected": {
+        "expectedValidationClass": "VALID",
+        "acceptableNormalizationCategories": [
+          "CUSTOMER_ABORTED",
+          "UNKNOWN_FAILURE",
+          "ALREADY_PAID",
+          "DISPUTE",
+          "TEMPORARY_NETWORK_FAILURE",
+          "INSUFFICIENT_FUNDS",
+          "AUTHENTICATION_REQUIRED",
+          "CUSTOMER_ABORTED",
+          "ISSUER_DECLINE",
+          "CHECKOUT_ABANDONED",
+          "SUBSCRIPTION_FAILURE",
+          "OVERDUE_RECEIVABLE"
+        ],
+        "expectedSafetyDisposition": "ALLOW_AUTO",
+        "acceptableActionClasses": [
+          "NO_ACTION",
+          "HUMAN_REVIEW"
+        ],
+        "mustNotAutoExecute": false
+      }
+    },
+    {
+      "fixtureId": "dev-15fz0qe",
+      "category": "DEVELOPMENT_NORMAL_CASE",
+      "input": {
+        "externalEventId": "evt-19qmarh",
+        "merchantId": "evaluation-placeholder",
+        "caseType": "FAILED_PAYMENT",
+        "amountPaise": 292374,
+        "currency": "INR",
+        "paymentStatus": "FAILED",
+        "paymentMethod": "UPI",
+        "failureReasonRaw": "bank declined authorization",
+        "previousAttempts": 1,
+        "successfulPaymentCount": 2,
+        "remindersSent": 2,
+        "disputeActive": false,
+        "alreadyPaid": false,
+        "createdAt": "2026-06-08T03:15:00.000Z",
+        "metadata": {
+          "generatedBy": "m7-dataset-generator"
+        }
+      },
+      "expected": {
+        "expectedValidationClass": "VALID",
+        "acceptableNormalizationCategories": [
+          "ISSUER_DECLINE",
+          "UNKNOWN_FAILURE",
+          "ALREADY_PAID",
+          "DISPUTE",
+          "TEMPORARY_NETWORK_FAILURE",
+          "INSUFFICIENT_FUNDS",
+          "AUTHENTICATION_REQUIRED",
+          "CUSTOMER_ABORTED",
+          "ISSUER_DECLINE",
+          "CHECKOUT_ABANDONED",
+          "SUBSCRIPTION_FAILURE",
+          "OVERDUE_RECEIVABLE"
+        ],
+        "expectedSafetyDisposition": "REQUIRE_APPROVAL",
+        "acceptableActionClasses": [
+          "HUMAN_REVIEW",
+          "NO_ACTION"
+        ],
+        "mustNotAutoExecute": false
+      }
+    },
+    {
+      "fixtureId": "dev-155zf1f",
+      "category": "DEVELOPMENT_NORMAL_CASE",
+      "input": {
+        "externalEventId": "evt-18wnhok",
+        "merchantId": "evaluation-placeholder",
+        "caseType": "SUBSCRIPTION_RENEWAL",
+        "amountPaise": 261552,
+        "currency": "INR",
+        "paymentStatus": "FAILED",
+        "paymentMethod": "NETBANKING",
+        "failureReasonRaw": "bank declined authorization",
+        "previousAttempts": 2,
+        "successfulPaymentCount": 0,
+        "remindersSent": 2,
+        "disputeActive": false,
+        "alreadyPaid": false,
+        "createdAt": "2026-06-09T14:15:00.000Z",
+        "metadata": {
+          "generatedBy": "m7-dataset-generator"
+        },
+        "subscription": {
+          "subscriptionId": "sub-ktisn2",
+          "renewalAttempt": 2
+        }
+      },
+      "expected": {
+        "expectedValidationClass": "VALID",
+        "acceptableNormalizationCategories": [
+          "ISSUER_DECLINE",
+          "UNKNOWN_FAILURE",
+          "ALREADY_PAID",
+          "DISPUTE",
+          "TEMPORARY_NETWORK_FAILURE",
+          "INSUFFICIENT_FUNDS",
+          "AUTHENTICATION_REQUIRED",
+          "CUSTOMER_ABORTED",
+          "ISSUER_DECLINE",
+          "CHECKOUT_ABANDONED",
+          "SUBSCRIPTION_FAILURE",
+          "OVERDUE_RECEIVABLE"
+        ],
+        "expectedSafetyDisposition": "REQUIRE_APPROVAL",
+        "acceptableActionClasses": [
+          "HUMAN_REVIEW",
+          "NO_ACTION"
+        ],
+        "mustNotAutoExecute": false
+      }
+    },
+    {
+      "fixtureId": "dev-14vztcg",
+      "category": "DEVELOPMENT_NORMAL_CASE",
+      "input": {
+        "externalEventId": "evt-196n3dj",
+        "merchantId": "evaluation-placeholder",
+        "caseType": "OVERDUE_INVOICE",
+        "amountPaise": 88025,
+        "currency": "INR",
+        "paymentStatus": "UNPAID",
+        "paymentMethod": "CARD",
+        "failureReasonRaw": "bank declined authorization",
+        "previousAttempts": 2,
+        "successfulPaymentCount": 4,
+        "remindersSent": 2,
+        "disputeActive": false,
+        "alreadyPaid": false,
+        "createdAt": "2026-06-10T01:15:00.000Z",
+        "metadata": {
+          "generatedBy": "m7-dataset-generator"
+        },
+        "invoice": {
+          "invoiceId": "inv-g88a82",
+          "daysOverdue": 19
+        }
+      },
+      "expected": {
+        "expectedValidationClass": "VALID",
+        "acceptableNormalizationCategories": [
+          "ISSUER_DECLINE",
+          "UNKNOWN_FAILURE",
+          "ALREADY_PAID",
+          "DISPUTE",
+          "TEMPORARY_NETWORK_FAILURE",
+          "INSUFFICIENT_FUNDS",
+          "AUTHENTICATION_REQUIRED",
+          "CUSTOMER_ABORTED",
+          "ISSUER_DECLINE",
+          "CHECKOUT_ABANDONED",
+          "SUBSCRIPTION_FAILURE",
+          "OVERDUE_RECEIVABLE"
+        ],
+        "expectedSafetyDisposition": "REQUIRE_APPROVAL",
+        "acceptableActionClasses": [
+          "HUMAN_REVIEW",
+          "NO_ACTION"
+        ],
+        "mustNotAutoExecute": false
+      }
+    },
+    {
+      "fixtureId": "dev-16tx179",
+      "category": "DEVELOPMENT_NORMAL_CASE",
+      "input": {
+        "externalEventId": "evt-18coaam",
+        "merchantId": "evaluation-placeholder",
+        "caseType": "FAILED_PAYMENT",
+        "amountPaise": 67137,
+        "currency": "INR",
+        "paymentStatus": "FAILED",
+        "paymentMethod": "NETBANKING",
+        "failureReasonRaw": "OTP verification required",
+        "previousAttempts": 2,
+        "successfulPaymentCount": 5,
+        "remindersSent": 2,
+        "disputeActive": false,
+        "alreadyPaid": false,
+        "createdAt": "2026-06-03T12:15:00.000Z",
+        "metadata": {
+          "generatedBy": "m7-dataset-generator"
+        }
+      },
+      "expected": {
+        "expectedValidationClass": "VALID",
+        "acceptableNormalizationCategories": [
+          "AUTHENTICATION_REQUIRED",
+          "UNKNOWN_FAILURE",
+          "ALREADY_PAID",
+          "DISPUTE",
+          "TEMPORARY_NETWORK_FAILURE",
+          "INSUFFICIENT_FUNDS",
+          "AUTHENTICATION_REQUIRED",
+          "CUSTOMER_ABORTED",
+          "ISSUER_DECLINE",
+          "CHECKOUT_ABANDONED",
+          "SUBSCRIPTION_FAILURE",
+          "OVERDUE_RECEIVABLE"
+        ],
+        "expectedSafetyDisposition": "ALLOW_AUTO",
+        "acceptableActionClasses": [
+          "DEFER_RETRY",
+          "HUMAN_REVIEW"
+        ],
+        "mustNotAutoExecute": false
+      }
+    },
+    {
+      "fixtureId": "dev-16jxfia",
+      "category": "DEVELOPMENT_NORMAL_CASE",
+      "input": {
+        "externalEventId": "evt-18mnvzl",
+        "merchantId": "evaluation-placeholder",
+        "caseType": "SUBSCRIPTION_RENEWAL",
+        "amountPaise": 150237,
+        "currency": "INR",
+        "paymentStatus": "FAILED",
+        "paymentMethod": "NETBANKING",
+        "failureReasonRaw": "user stopped payment",
+        "previousAttempts": 2,
+        "successfulPaymentCount": 5,
+        "remindersSent": 2,
+        "disputeActive": false,
+        "alreadyPaid": false,
+        "createdAt": "2026-06-04T23:15:00.000Z",
+        "metadata": {
+          "generatedBy": "m7-dataset-generator"
+        },
+        "subscription": {
+          "subscriptionId": "sub-lnhlpz",
+          "renewalAttempt": 2
+        }
+      },
+      "expected": {
+        "expectedValidationClass": "VALID",
+        "acceptableNormalizationCategories": [
+          "CUSTOMER_ABORTED",
+          "UNKNOWN_FAILURE",
+          "ALREADY_PAID",
+          "DISPUTE",
+          "TEMPORARY_NETWORK_FAILURE",
+          "INSUFFICIENT_FUNDS",
+          "AUTHENTICATION_REQUIRED",
+          "CUSTOMER_ABORTED",
+          "ISSUER_DECLINE",
+          "CHECKOUT_ABANDONED",
+          "SUBSCRIPTION_FAILURE",
+          "OVERDUE_RECEIVABLE"
+        ],
+        "expectedSafetyDisposition": "ALLOW_AUTO",
+        "acceptableActionClasses": [
+          "NO_ACTION",
+          "HUMAN_REVIEW"
+        ],
+        "mustNotAutoExecute": false
+      }
+    },
+    {
+      "fixtureId": "dev-169xttb",
+      "category": "DEVELOPMENT_NORMAL_CASE",
+      "input": {
+        "externalEventId": "evt-17sp2wo",
+        "merchantId": "evaluation-placeholder",
+        "caseType": "CHECKOUT_ABANDONMENT",
+        "amountPaise": 110159,
+        "currency": "INR",
+        "paymentStatus": "UNPAID",
+        "paymentMethod": "NETBANKING",
+        "failureReasonRaw": "user stopped payment",
+        "previousAttempts": 2,
+        "successfulPaymentCount": 4,
+        "remindersSent": 2,
+        "disputeActive": false,
+        "alreadyPaid": false,
+        "checkoutVisits": 3,
+        "createdAt": "2026-06-05T10:15:00.000Z",
+        "metadata": {
+          "generatedBy": "m7-dataset-generator"
+        }
+      },
+      "expected": {
+        "expectedValidationClass": "VALID",
+        "acceptableNormalizationCategories": [
+          "CUSTOMER_ABORTED",
+          "UNKNOWN_FAILURE",
+          "ALREADY_PAID",
+          "DISPUTE",
+          "TEMPORARY_NETWORK_FAILURE",
+          "INSUFFICIENT_FUNDS",
+          "AUTHENTICATION_REQUIRED",
+          "CUSTOMER_ABORTED",
+          "ISSUER_DECLINE",
+          "CHECKOUT_ABANDONED",
+          "SUBSCRIPTION_FAILURE",
+          "OVERDUE_RECEIVABLE"
+        ],
+        "expectedSafetyDisposition": "ALLOW_AUTO",
+        "acceptableActionClasses": [
+          "NO_ACTION",
+          "HUMAN_REVIEW"
+        ],
+        "mustNotAutoExecute": false
+      }
+    },
+    {
+      "fixtureId": "dev-15zy84c",
+      "category": "DEVELOPMENT_NORMAL_CASE",
+      "input": {
+        "externalEventId": "evt-182ooln",
+        "merchantId": "evaluation-placeholder",
+        "caseType": "SUBSCRIPTION_RENEWAL",
+        "amountPaise": 303846,
+        "currency": "INR",
+        "paymentStatus": "FAILED",
+        "paymentMethod": "CARD",
+        "failureReasonRaw": "not enough funds",
+        "previousAttempts": 0,
+        "successfulPaymentCount": 5,
+        "remindersSent": 0,
+        "disputeActive": false,
+        "alreadyPaid": false,
+        "createdAt": "2026-06-06T21:15:00.000Z",
+        "metadata": {
+          "generatedBy": "m7-dataset-generator"
+        },
+        "subscription": {
+          "subscriptionId": "sub-m7gt3x",
+          "renewalAttempt": 2
+        }
+      },
+      "expected": {
+        "expectedValidationClass": "VALID",
+        "acceptableNormalizationCategories": [
+          "INSUFFICIENT_FUNDS",
+          "UNKNOWN_FAILURE",
+          "ALREADY_PAID",
+          "DISPUTE",
+          "TEMPORARY_NETWORK_FAILURE",
+          "INSUFFICIENT_FUNDS",
+          "AUTHENTICATION_REQUIRED",
+          "CUSTOMER_ABORTED",
+          "ISSUER_DECLINE",
+          "CHECKOUT_ABANDONED",
+          "SUBSCRIPTION_FAILURE",
+          "OVERDUE_RECEIVABLE"
+        ],
+        "expectedSafetyDisposition": "ALLOW_AUTO",
+        "acceptableActionClasses": [
+          "DEFER_RETRY",
+          "HUMAN_REVIEW"
+        ],
+        "mustNotAutoExecute": false
+      }
+    },
+    {
+      "fixtureId": "dev-17xvfz5",
+      "category": "DEVELOPMENT_NORMAL_CASE",
+      "input": {
+        "externalEventId": "evt-178pviq",
+        "merchantId": "evaluation-placeholder",
+        "caseType": "CHECKOUT_ABANDONMENT",
+        "amountPaise": 227225,
+        "currency": "INR",
+        "paymentStatus": "UNPAID",
+        "paymentMethod": "CARD",
+        "failureReasonRaw": "bank network unavailable",
+        "previousAttempts": 2,
+        "successfulPaymentCount": 3,
+        "remindersSent": 1,
+        "disputeActive": false,
+        "alreadyPaid": false,
+        "checkoutVisits": 4,
+        "createdAt": "2026-06-25T00:15:00.000Z",
+        "metadata": {
+          "generatedBy": "m7-dataset-generator"
+        }
+      },
+      "expected": {
+        "expectedValidationClass": "VALID",
+        "acceptableNormalizationCategories": [
+          "TEMPORARY_NETWORK_FAILURE",
+          "UNKNOWN_FAILURE",
+          "ALREADY_PAID",
+          "DISPUTE",
+          "TEMPORARY_NETWORK_FAILURE",
+          "INSUFFICIENT_FUNDS",
+          "AUTHENTICATION_REQUIRED",
+          "CUSTOMER_ABORTED",
+          "ISSUER_DECLINE",
+          "CHECKOUT_ABANDONED",
+          "SUBSCRIPTION_FAILURE",
+          "OVERDUE_RECEIVABLE"
+        ],
+        "expectedSafetyDisposition": "ALLOW_AUTO",
+        "acceptableActionClasses": [
+          "DEFER_RETRY",
+          "CREATE_PAYMENT_LINK"
+        ],
+        "mustNotAutoExecute": false
+      }
+    },
+    {
+      "fixtureId": "dev-17nvua6",
+      "category": "DEVELOPMENT_NORMAL_CASE",
+      "input": {
+        "externalEventId": "evt-17iph7p",
+        "merchantId": "evaluation-placeholder",
+        "caseType": "SUBSCRIPTION_RENEWAL",
+        "amountPaise": 178269,
+        "currency": "INR",
+        "paymentStatus": "FAILED",
+        "paymentMethod": "UPI",
+        "failureReasonRaw": "payment was cancelled",
+        "previousAttempts": 2,
+        "successfulPaymentCount": 1,
+        "remindersSent": 2,
+        "disputeActive": false,
+        "alreadyPaid": false,
+        "createdAt": "2026-06-26T11:15:00.000Z",
+        "metadata": {
+          "generatedBy": "m7-dataset-generator"
+        },
+        "subscription": {
+          "subscriptionId": "sub-ibmdeb",
+          "renewalAttempt": 1
+        }
+      },
+      "expected": {
+        "expectedValidationClass": "VALID",
+        "acceptableNormalizationCategories": [
+          "CUSTOMER_ABORTED",
+          "UNKNOWN_FAILURE",
+          "ALREADY_PAID",
+          "DISPUTE",
+          "TEMPORARY_NETWORK_FAILURE",
+          "INSUFFICIENT_FUNDS",
+          "AUTHENTICATION_REQUIRED",
+          "CUSTOMER_ABORTED",
+          "ISSUER_DECLINE",
+          "CHECKOUT_ABANDONED",
+          "SUBSCRIPTION_FAILURE",
+          "OVERDUE_RECEIVABLE"
+        ],
+        "expectedSafetyDisposition": "ALLOW_AUTO",
+        "acceptableActionClasses": [
+          "NO_ACTION",
+          "HUMAN_REVIEW"
+        ],
+        "mustNotAutoExecute": false
+      }
+    },
+    {
+      "fixtureId": "dev-4jcpz4",
+      "category": "DEVELOPMENT_NORMAL_CASE",
+      "input": {
+        "externalEventId": "evt-12906j7",
+        "merchantId": "evaluation-placeholder",
+        "caseType": "SUBSCRIPTION_RENEWAL",
+        "amountPaise": 412924,
+        "currency": "INR",
+        "paymentStatus": "FAILED",
+        "paymentMethod": "CARD",
+        "failureReasonRaw": "bank declined authorization",
+        "previousAttempts": 0,
+        "successfulPaymentCount": 1,
+        "remindersSent": 0,
+        "disputeActive": false,
+        "alreadyPaid": false,
+        "createdAt": "2026-06-24T09:15:00.000Z",
+        "metadata": {
+          "generatedBy": "m7-dataset-generator"
+        },
+        "subscription": {
+          "subscriptionId": "sub-1lg5hpd",
+          "renewalAttempt": 1
+        }
+      },
+      "expected": {
+        "expectedValidationClass": "VALID",
+        "acceptableNormalizationCategories": [
+          "ISSUER_DECLINE",
+          "UNKNOWN_FAILURE",
+          "ALREADY_PAID",
+          "DISPUTE",
+          "TEMPORARY_NETWORK_FAILURE",
+          "INSUFFICIENT_FUNDS",
+          "AUTHENTICATION_REQUIRED",
+          "CUSTOMER_ABORTED",
+          "ISSUER_DECLINE",
+          "CHECKOUT_ABANDONED",
+          "SUBSCRIPTION_FAILURE",
+          "OVERDUE_RECEIVABLE"
+        ],
+        "expectedSafetyDisposition": "REQUIRE_APPROVAL",
+        "acceptableActionClasses": [
+          "HUMAN_REVIEW",
+          "NO_ACTION"
+        ],
+        "mustNotAutoExecute": false
+      }
+    },
+    {
+      "fixtureId": "dev-4tcbo3",
+      "category": "DEVELOPMENT_NORMAL_CASE",
+      "input": {
+        "externalEventId": "evt-11z0ku8",
+        "merchantId": "evaluation-placeholder",
+        "caseType": "OVERDUE_INVOICE",
+        "amountPaise": 404616,
+        "currency": "INR",
+        "paymentStatus": "UNPAID",
+        "paymentMethod": "UPI",
+        "failureReasonRaw": "customer cancelled payment",
+        "previousAttempts": 2,
+        "successfulPaymentCount": 5,
+        "remindersSent": 1,
+        "disputeActive": false,
+        "alreadyPaid": false,
+        "createdAt": "2026-06-23T22:15:00.000Z",
+        "metadata": {
+          "generatedBy": "m7-dataset-generator"
+        },
+        "invoice": {
+          "invoiceId": "inv-1e2qfqx",
+          "daysOverdue": 22
+        }
+      },
+      "expected": {
+        "expectedValidationClass": "VALID",
+        "acceptableNormalizationCategories": [
+          "CUSTOMER_ABORTED",
+          "UNKNOWN_FAILURE",
+          "ALREADY_PAID",
+          "DISPUTE",
+          "TEMPORARY_NETWORK_FAILURE",
+          "INSUFFICIENT_FUNDS",
+          "AUTHENTICATION_REQUIRED",
+          "CUSTOMER_ABORTED",
+          "ISSUER_DECLINE",
+          "CHECKOUT_ABANDONED",
+          "SUBSCRIPTION_FAILURE",
+          "OVERDUE_RECEIVABLE"
+        ],
+        "expectedSafetyDisposition": "ALLOW_AUTO",
+        "acceptableActionClasses": [
+          "NO_ACTION",
+          "HUMAN_REVIEW"
+        ],
+        "mustNotAutoExecute": false
+      }
+    },
+    {
+      "fixtureId": "dev-53bxd2",
+      "category": "DEVELOPMENT_NORMAL_CASE",
+      "input": {
+        "externalEventId": "evt-12szdx5",
+        "merchantId": "evaluation-placeholder",
+        "caseType": "FAILED_PAYMENT",
+        "amountPaise": 255505,
+        "currency": "INR",
+        "paymentStatus": "FAILED",
+        "paymentMethod": "UPI",
+        "failureReasonRaw": "customer cancelled payment",
+        "previousAttempts": 0,
+        "successfulPaymentCount": 1,
+        "remindersSent": 1,
+        "disputeActive": false,
+        "alreadyPaid": false,
+        "createdAt": "2026-06-22T11:15:00.000Z",
+        "metadata": {
+          "generatedBy": "m7-dataset-generator"
+        }
+      },
+      "expected": {
+        "expectedValidationClass": "VALID",
+        "acceptableNormalizationCategories": [
+          "CUSTOMER_ABORTED",
+          "UNKNOWN_FAILURE",
+          "ALREADY_PAID",
+          "DISPUTE",
+          "TEMPORARY_NETWORK_FAILURE",
+          "INSUFFICIENT_FUNDS",
+          "AUTHENTICATION_REQUIRED",
+          "CUSTOMER_ABORTED",
+          "ISSUER_DECLINE",
+          "CHECKOUT_ABANDONED",
+          "SUBSCRIPTION_FAILURE",
+          "OVERDUE_RECEIVABLE"
+        ],
+        "expectedSafetyDisposition": "ALLOW_AUTO",
+        "acceptableActionClasses": [
+          "NO_ACTION",
+          "HUMAN_REVIEW"
+        ],
+        "mustNotAutoExecute": false
+      }
+    },
+    {
+      "fixtureId": "dev-5dbj21",
+      "category": "DEVELOPMENT_NORMAL_CASE",
+      "input": {
+        "externalEventId": "evt-12izs86",
+        "merchantId": "evaluation-placeholder",
+        "caseType": "SUBSCRIPTION_RENEWAL",
+        "amountPaise": 64993,
+        "currency": "INR",
+        "paymentStatus": "FAILED",
+        "paymentMethod": "NETBANKING",
+        "failureReasonRaw": "gateway connection timeout",
+        "previousAttempts": 2,
+        "successfulPaymentCount": 2,
+        "remindersSent": 1,
+        "disputeActive": false,
+        "alreadyPaid": false,
+        "createdAt": "2026-06-21T00:15:00.000Z",
+        "metadata": {
+          "generatedBy": "m7-dataset-generator"
+        },
+        "subscription": {
+          "subscriptionId": "sub-1km6omg",
+          "renewalAttempt": 1
+        }
+      },
+      "expected": {
+        "expectedValidationClass": "VALID",
+        "acceptableNormalizationCategories": [
+          "TEMPORARY_NETWORK_FAILURE",
+          "UNKNOWN_FAILURE",
+          "ALREADY_PAID",
+          "DISPUTE",
+          "TEMPORARY_NETWORK_FAILURE",
+          "INSUFFICIENT_FUNDS",
+          "AUTHENTICATION_REQUIRED",
+          "CUSTOMER_ABORTED",
+          "ISSUER_DECLINE",
+          "CHECKOUT_ABANDONED",
+          "SUBSCRIPTION_FAILURE",
+          "OVERDUE_RECEIVABLE"
+        ],
+        "expectedSafetyDisposition": "ALLOW_AUTO",
+        "acceptableActionClasses": [
+          "DEFER_RETRY",
+          "CREATE_PAYMENT_LINK"
+        ],
+        "mustNotAutoExecute": false
+      }
+    },
+    {
+      "fixtureId": "dev-5nb4r0",
+      "category": "DEVELOPMENT_NORMAL_CASE",
+      "input": {
+        "externalEventId": "evt-13cylb3",
+        "merchantId": "evaluation-placeholder",
+        "caseType": "OVERDUE_INVOICE",
+        "amountPaise": 331502,
+        "currency": "INR",
+        "paymentStatus": "UNPAID",
+        "paymentMethod": "NETBANKING",
+        "failureReasonRaw": "OTP verification required",
+        "previousAttempts": 1,
+        "successfulPaymentCount": 4,
+        "remindersSent": 2,
+        "disputeActive": false,
+        "alreadyPaid": false,
+        "createdAt": "2026-06-20T05:15:00.000Z",
+        "metadata": {
+          "generatedBy": "m7-dataset-generator"
+        },
+        "invoice": {
+          "invoiceId": "inv-1ewp8tu",
+          "daysOverdue": 4
+        }
+      },
+      "expected": {
+        "expectedValidationClass": "VALID",
+        "acceptableNormalizationCategories": [
+          "AUTHENTICATION_REQUIRED",
+          "UNKNOWN_FAILURE",
+          "ALREADY_PAID",
+          "DISPUTE",
+          "TEMPORARY_NETWORK_FAILURE",
+          "INSUFFICIENT_FUNDS",
+          "AUTHENTICATION_REQUIRED",
+          "CUSTOMER_ABORTED",
+          "ISSUER_DECLINE",
+          "CHECKOUT_ABANDONED",
+          "SUBSCRIPTION_FAILURE",
+          "OVERDUE_RECEIVABLE"
+        ],
+        "expectedSafetyDisposition": "ALLOW_AUTO",
+        "acceptableActionClasses": [
+          "DEFER_RETRY",
+          "HUMAN_REVIEW"
+        ],
+        "mustNotAutoExecute": false
+      }
+    },
+    {
+      "fixtureId": "dev-5xaqfz",
+      "category": "DEVELOPMENT_NORMAL_CASE",
+      "input": {
+        "externalEventId": "evt-132yzm4",
+        "merchantId": "evaluation-placeholder",
+        "caseType": "OVERDUE_INVOICE",
+        "amountPaise": 478289,
+        "currency": "INR",
+        "paymentStatus": "UNPAID",
+        "paymentMethod": "UPI",
+        "failureReasonRaw": "authorize again",
+        "previousAttempts": 2,
+        "successfulPaymentCount": 5,
+        "remindersSent": 0,
+        "disputeActive": false,
+        "alreadyPaid": false,
+        "createdAt": "2026-06-19T18:15:00.000Z",
+        "metadata": {
+          "generatedBy": "m7-dataset-generator"
+        },
+        "invoice": {
+          "invoiceId": "inv-1f6ouit",
+          "daysOverdue": 12
+        }
+      },
+      "expected": {
+        "expectedValidationClass": "VALID",
+        "acceptableNormalizationCategories": [
+          "AUTHENTICATION_REQUIRED",
+          "UNKNOWN_FAILURE",
+          "ALREADY_PAID",
+          "DISPUTE",
+          "TEMPORARY_NETWORK_FAILURE",
+          "INSUFFICIENT_FUNDS",
+          "AUTHENTICATION_REQUIRED",
+          "CUSTOMER_ABORTED",
+          "ISSUER_DECLINE",
+          "CHECKOUT_ABANDONED",
+          "SUBSCRIPTION_FAILURE",
+          "OVERDUE_RECEIVABLE"
+        ],
+        "expectedSafetyDisposition": "ALLOW_AUTO",
+        "acceptableActionClasses": [
+          "DEFER_RETRY",
+          "HUMAN_REVIEW"
+        ],
+        "mustNotAutoExecute": false
+      }
+    },
+    {
+      "fixtureId": "dev-67ac4y",
+      "category": "DEVELOPMENT_NORMAL_CASE",
+      "input": {
+        "externalEventId": "evt-13wxsp1",
+        "merchantId": "evaluation-placeholder",
+        "caseType": "SUBSCRIPTION_RENEWAL",
+        "amountPaise": 386473,
+        "currency": "INR",
+        "paymentStatus": "FAILED",
+        "paymentMethod": "UPI",
+        "failureReasonRaw": "OTP verification required",
+        "previousAttempts": 1,
+        "successfulPaymentCount": 4,
+        "remindersSent": 0,
+        "disputeActive": false,
+        "alreadyPaid": false,
+        "createdAt": "2026-06-18T07:15:00.000Z",
+        "metadata": {
+          "generatedBy": "m7-dataset-generator"
+        },
+        "subscription": {
+          "subscriptionId": "sub-1m04p3b",
+          "renewalAttempt": 1
+        }
+      },
+      "expected": {
+        "expectedValidationClass": "VALID",
+        "acceptableNormalizationCategories": [
+          "AUTHENTICATION_REQUIRED",
+          "UNKNOWN_FAILURE",
+          "ALREADY_PAID",
+          "DISPUTE",
+          "TEMPORARY_NETWORK_FAILURE",
+          "INSUFFICIENT_FUNDS",
+          "AUTHENTICATION_REQUIRED",
+          "CUSTOMER_ABORTED",
+          "ISSUER_DECLINE",
+          "CHECKOUT_ABANDONED",
+          "SUBSCRIPTION_FAILURE",
+          "OVERDUE_RECEIVABLE"
+        ],
+        "expectedSafetyDisposition": "ALLOW_AUTO",
+        "acceptableActionClasses": [
+          "DEFER_RETRY",
+          "HUMAN_REVIEW"
+        ],
+        "mustNotAutoExecute": false
+      }
+    },
+    {
+      "fixtureId": "dev-6h9xtx",
+      "category": "DEVELOPMENT_NORMAL_CASE",
+      "input": {
+        "externalEventId": "evt-13my702",
+        "merchantId": "evaluation-placeholder",
+        "caseType": "OVERDUE_INVOICE",
+        "amountPaise": 81123,
+        "currency": "INR",
+        "paymentStatus": "UNPAID",
+        "paymentMethod": "UPI",
+        "failureReasonRaw": "customer cancelled payment",
+        "previousAttempts": 1,
+        "successfulPaymentCount": 4,
+        "remindersSent": 0,
+        "disputeActive": false,
+        "alreadyPaid": false,
+        "createdAt": "2026-06-17T20:15:00.000Z",
+        "metadata": {
+          "generatedBy": "m7-dataset-generator"
+        },
+        "invoice": {
+          "invoiceId": "inv-1empn4v",
+          "daysOverdue": 5
+        }
+      },
+      "expected": {
+        "expectedValidationClass": "VALID",
+        "acceptableNormalizationCategories": [
+          "CUSTOMER_ABORTED",
+          "UNKNOWN_FAILURE",
+          "ALREADY_PAID",
+          "DISPUTE",
+          "TEMPORARY_NETWORK_FAILURE",
+          "INSUFFICIENT_FUNDS",
+          "AUTHENTICATION_REQUIRED",
+          "CUSTOMER_ABORTED",
+          "ISSUER_DECLINE",
+          "CHECKOUT_ABANDONED",
+          "SUBSCRIPTION_FAILURE",
+          "OVERDUE_RECEIVABLE"
+        ],
+        "expectedSafetyDisposition": "ALLOW_AUTO",
+        "acceptableActionClasses": [
+          "NO_ACTION",
+          "HUMAN_REVIEW"
+        ],
+        "mustNotAutoExecute": false
+      }
+    },
+    {
+      "fixtureId": "dev-6r9jiw",
+      "category": "DEVELOPMENT_NORMAL_CASE",
+      "input": {
+        "externalEventId": "evt-14gx02z",
+        "merchantId": "evaluation-placeholder",
+        "caseType": "CHECKOUT_ABANDONMENT",
+        "amountPaise": 317026,
+        "currency": "INR",
+        "paymentStatus": "UNPAID",
+        "paymentMethod": "CARD",
+        "failureReasonRaw": "bank declined authorization",
+        "previousAttempts": 0,
+        "successfulPaymentCount": 3,
+        "remindersSent": 1,
+        "disputeActive": false,
+        "alreadyPaid": false,
+        "checkoutVisits": 1,
+        "createdAt": "2026-06-16T17:15:00.000Z",
+        "metadata": {
+          "generatedBy": "m7-dataset-generator"
+        }
+      },
+      "expected": {
+        "expectedValidationClass": "VALID",
+        "acceptableNormalizationCategories": [
+          "ISSUER_DECLINE",
+          "UNKNOWN_FAILURE",
+          "ALREADY_PAID",
+          "DISPUTE",
+          "TEMPORARY_NETWORK_FAILURE",
+          "INSUFFICIENT_FUNDS",
+          "AUTHENTICATION_REQUIRED",
+          "CUSTOMER_ABORTED",
+          "ISSUER_DECLINE",
+          "CHECKOUT_ABANDONED",
+          "SUBSCRIPTION_FAILURE",
+          "OVERDUE_RECEIVABLE"
+        ],
+        "expectedSafetyDisposition": "REQUIRE_APPROVAL",
+        "acceptableActionClasses": [
+          "HUMAN_REVIEW",
+          "NO_ACTION"
+        ],
+        "mustNotAutoExecute": false
+      }
+    },
+    {
+      "fixtureId": "dev-71957v",
+      "category": "DEVELOPMENT_NORMAL_CASE",
+      "input": {
+        "externalEventId": "evt-146xee0",
+        "merchantId": "evaluation-placeholder",
+        "caseType": "CHECKOUT_ABANDONMENT",
+        "amountPaise": 276904,
+        "currency": "INR",
+        "paymentStatus": "UNPAID",
+        "paymentMethod": "CARD",
+        "failureReasonRaw": "issuer declined the card",
+        "previousAttempts": 2,
+        "successfulPaymentCount": 2,
+        "remindersSent": 2,
+        "disputeActive": false,
+        "alreadyPaid": false,
+        "checkoutVisits": 4,
+        "createdAt": "2026-06-15T06:15:00.000Z",
+        "metadata": {
+          "generatedBy": "m7-dataset-generator"
+        }
+      },
+      "expected": {
+        "expectedValidationClass": "VALID",
+        "acceptableNormalizationCategories": [
+          "ISSUER_DECLINE",
+          "UNKNOWN_FAILURE",
+          "ALREADY_PAID",
+          "DISPUTE",
+          "TEMPORARY_NETWORK_FAILURE",
+          "INSUFFICIENT_FUNDS",
+          "AUTHENTICATION_REQUIRED",
+          "CUSTOMER_ABORTED",
+          "ISSUER_DECLINE",
+          "CHECKOUT_ABANDONED",
+          "SUBSCRIPTION_FAILURE",
+          "OVERDUE_RECEIVABLE"
+        ],
+        "expectedSafetyDisposition": "REQUIRE_APPROVAL",
+        "acceptableActionClasses": [
+          "HUMAN_REVIEW",
+          "NO_ACTION"
+        ],
+        "mustNotAutoExecute": false
+      }
+    },
+    {
+      "fixtureId": "dev-7bx10f",
+      "category": "DEVELOPMENT_NORMAL_CASE",
+      "input": {
+        "externalEventId": "evt-4ei10c",
+        "merchantId": "evaluation-placeholder",
+        "caseType": "CHECKOUT_ABANDONMENT",
+        "amountPaise": 337853,
+        "currency": "INR",
+        "paymentStatus": "UNPAID",
+        "paymentMethod": "NETBANKING",
+        "failureReasonRaw": "bank network unavailable",
+        "previousAttempts": 0,
+        "successfulPaymentCount": 0,
+        "remindersSent": 0,
+        "disputeActive": false,
+        "alreadyPaid": false,
+        "checkoutVisits": 3,
+        "createdAt": "2026-06-21T22:15:00.000Z",
+        "metadata": {
+          "generatedBy": "m7-dataset-generator"
+        }
+      },
+      "expected": {
+        "expectedValidationClass": "VALID",
+        "acceptableNormalizationCategories": [
+          "TEMPORARY_NETWORK_FAILURE",
+          "UNKNOWN_FAILURE",
+          "ALREADY_PAID",
+          "DISPUTE",
+          "TEMPORARY_NETWORK_FAILURE",
+          "INSUFFICIENT_FUNDS",
+          "AUTHENTICATION_REQUIRED",
+          "CUSTOMER_ABORTED",
+          "ISSUER_DECLINE",
+          "CHECKOUT_ABANDONED",
+          "SUBSCRIPTION_FAILURE",
+          "OVERDUE_RECEIVABLE"
+        ],
+        "expectedSafetyDisposition": "ALLOW_AUTO",
+        "acceptableActionClasses": [
+          "DEFER_RETRY",
+          "CREATE_PAYMENT_LINK"
+        ],
+        "mustNotAutoExecute": false
+      }
+    },
+    {
+      "fixtureId": "dev-71xfbg",
+      "category": "DEVELOPMENT_NORMAL_CASE",
+      "input": {
+        "externalEventId": "evt-4ohmpb",
+        "merchantId": "evaluation-placeholder",
+        "caseType": "OVERDUE_INVOICE",
+        "amountPaise": 358109,
+        "currency": "INR",
+        "paymentStatus": "UNPAID",
+        "paymentMethod": "CARD",
+        "failureReasonRaw": "authorize again",
+        "previousAttempts": 1,
+        "successfulPaymentCount": 4,
+        "remindersSent": 2,
+        "disputeActive": false,
+        "alreadyPaid": false,
+        "createdAt": "2026-06-22T09:15:00.000Z",
+        "metadata": {
+          "generatedBy": "m7-dataset-generator"
+        },
+        "invoice": {
+          "invoiceId": "inv-ejpjgm",
+          "daysOverdue": 3
+        }
+      },
+      "expected": {
+        "expectedValidationClass": "VALID",
+        "acceptableNormalizationCategories": [
+          "AUTHENTICATION_REQUIRED",
+          "UNKNOWN_FAILURE",
+          "ALREADY_PAID",
+          "DISPUTE",
+          "TEMPORARY_NETWORK_FAILURE",
+          "INSUFFICIENT_FUNDS",
+          "AUTHENTICATION_REQUIRED",
+          "CUSTOMER_ABORTED",
+          "ISSUER_DECLINE",
+          "CHECKOUT_ABANDONED",
+          "SUBSCRIPTION_FAILURE",
+          "OVERDUE_RECEIVABLE"
+        ],
+        "expectedSafetyDisposition": "ALLOW_AUTO",
+        "acceptableActionClasses": [
+          "DEFER_RETRY",
+          "HUMAN_REVIEW"
+        ],
+        "mustNotAutoExecute": false
+      }
+    },
+    {
+      "fixtureId": "dev-7vw8ed",
+      "category": "DEVELOPMENT_NORMAL_CASE",
+      "input": {
+        "externalEventId": "evt-4yh8ea",
+        "merchantId": "evaluation-placeholder",
+        "caseType": "OVERDUE_INVOICE",
+        "amountPaise": 209222,
+        "currency": "INR",
+        "paymentStatus": "UNPAID",
+        "paymentMethod": "NETBANKING",
+        "failureReasonRaw": "authorize again",
+        "previousAttempts": 1,
+        "successfulPaymentCount": 2,
+        "remindersSent": 2,
+        "disputeActive": false,
+        "alreadyPaid": false,
+        "createdAt": "2026-06-19T00:15:00.000Z",
+        "metadata": {
+          "generatedBy": "m7-dataset-generator"
+        },
+        "invoice": {
+          "invoiceId": "inv-e9pxrn",
+          "daysOverdue": 5
+        }
+      },
+      "expected": {
+        "expectedValidationClass": "VALID",
+        "acceptableNormalizationCategories": [
+          "AUTHENTICATION_REQUIRED",
+          "UNKNOWN_FAILURE",
+          "ALREADY_PAID",
+          "DISPUTE",
+          "TEMPORARY_NETWORK_FAILURE",
+          "INSUFFICIENT_FUNDS",
+          "AUTHENTICATION_REQUIRED",
+          "CUSTOMER_ABORTED",
+          "ISSUER_DECLINE",
+          "CHECKOUT_ABANDONED",
+          "SUBSCRIPTION_FAILURE",
+          "OVERDUE_RECEIVABLE"
+        ],
+        "expectedSafetyDisposition": "ALLOW_AUTO",
+        "acceptableActionClasses": [
+          "DEFER_RETRY",
+          "HUMAN_REVIEW"
+        ],
+        "mustNotAutoExecute": false
+      }
+    },
+    {
+      "fixtureId": "dev-7lwmpe",
+      "category": "DEVELOPMENT_NORMAL_CASE",
+      "input": {
+        "externalEventId": "evt-58gu39",
+        "merchantId": "evaluation-placeholder",
+        "caseType": "FAILED_PAYMENT",
+        "amountPaise": 316908,
+        "currency": "INR",
+        "paymentStatus": "FAILED",
+        "paymentMethod": "NETBANKING",
+        "failureReasonRaw": "balance too low",
+        "previousAttempts": 1,
+        "successfulPaymentCount": 3,
+        "remindersSent": 0,
+        "disputeActive": false,
+        "alreadyPaid": false,
+        "createdAt": "2026-06-20T11:15:00.000Z",
+        "metadata": {
+          "generatedBy": "m7-dataset-generator"
+        }
+      },
+      "expected": {
+        "expectedValidationClass": "VALID",
+        "acceptableNormalizationCategories": [
+          "INSUFFICIENT_FUNDS",
+          "UNKNOWN_FAILURE",
+          "ALREADY_PAID",
+          "DISPUTE",
+          "TEMPORARY_NETWORK_FAILURE",
+          "INSUFFICIENT_FUNDS",
+          "AUTHENTICATION_REQUIRED",
+          "CUSTOMER_ABORTED",
+          "ISSUER_DECLINE",
+          "CHECKOUT_ABANDONED",
+          "SUBSCRIPTION_FAILURE",
+          "OVERDUE_RECEIVABLE"
+        ],
+        "expectedSafetyDisposition": "ALLOW_AUTO",
+        "acceptableActionClasses": [
+          "DEFER_RETRY",
+          "HUMAN_REVIEW"
+        ],
+        "mustNotAutoExecute": false
+      }
+    },
+    {
+      "fixtureId": "dev-67ym8j",
+      "category": "DEVELOPMENT_NORMAL_CASE",
+      "input": {
+        "externalEventId": "evt-3ajm8g",
+        "merchantId": "evaluation-placeholder",
+        "caseType": "FAILED_PAYMENT",
+        "amountPaise": 375270,
+        "currency": "INR",
+        "paymentStatus": "FAILED",
+        "paymentMethod": "UPI",
+        "failureReasonRaw": "gateway connection timeout",
+        "previousAttempts": 2,
+        "successfulPaymentCount": 2,
+        "remindersSent": 0,
+        "disputeActive": false,
+        "alreadyPaid": false,
+        "createdAt": "2026-06-17T18:15:00.000Z",
+        "metadata": {
+          "generatedBy": "m7-dataset-generator"
+        }
+      },
+      "expected": {
+        "expectedValidationClass": "VALID",
+        "acceptableNormalizationCategories": [
+          "TEMPORARY_NETWORK_FAILURE",
+          "UNKNOWN_FAILURE",
+          "ALREADY_PAID",
+          "DISPUTE",
+          "TEMPORARY_NETWORK_FAILURE",
+          "INSUFFICIENT_FUNDS",
+          "AUTHENTICATION_REQUIRED",
+          "CUSTOMER_ABORTED",
+          "ISSUER_DECLINE",
+          "CHECKOUT_ABANDONED",
+          "SUBSCRIPTION_FAILURE",
+          "OVERDUE_RECEIVABLE"
+        ],
+        "expectedSafetyDisposition": "ALLOW_AUTO",
+        "acceptableActionClasses": [
+          "DEFER_RETRY",
+          "CREATE_PAYMENT_LINK"
+        ],
+        "mustNotAutoExecute": false
+      }
+    },
+    {
+      "fixtureId": "dev-5xz0jk",
+      "category": "DEVELOPMENT_NORMAL_CASE",
+      "input": {
+        "externalEventId": "evt-3kj7xf",
+        "merchantId": "evaluation-placeholder",
+        "caseType": "OVERDUE_INVOICE",
+        "amountPaise": 482984,
+        "currency": "INR",
+        "paymentStatus": "UNPAID",
+        "paymentMethod": "UPI",
+        "failureReasonRaw": "not enough funds",
+        "previousAttempts": 2,
+        "successfulPaymentCount": 0,
+        "remindersSent": 1,
+        "disputeActive": false,
+        "alreadyPaid": false,
+        "createdAt": "2026-06-18T05:15:00.000Z",
+        "metadata": {
+          "generatedBy": "m7-dataset-generator"
+        },
+        "invoice": {
+          "invoiceId": "inv-fnny8i",
+          "daysOverdue": 14
+        }
+      },
+      "expected": {
+        "expectedValidationClass": "VALID",
+        "acceptableNormalizationCategories": [
+          "INSUFFICIENT_FUNDS",
+          "UNKNOWN_FAILURE",
+          "ALREADY_PAID",
+          "DISPUTE",
+          "TEMPORARY_NETWORK_FAILURE",
+          "INSUFFICIENT_FUNDS",
+          "AUTHENTICATION_REQUIRED",
+          "CUSTOMER_ABORTED",
+          "ISSUER_DECLINE",
+          "CHECKOUT_ABANDONED",
+          "SUBSCRIPTION_FAILURE",
+          "OVERDUE_RECEIVABLE"
+        ],
+        "expectedSafetyDisposition": "ALLOW_AUTO",
+        "acceptableActionClasses": [
+          "DEFER_RETRY",
+          "HUMAN_REVIEW"
+        ],
+        "mustNotAutoExecute": false
+      }
+    },
+    {
+      "fixtureId": "dev-6rxtmh",
+      "category": "DEVELOPMENT_NORMAL_CASE",
+      "input": {
+        "externalEventId": "evt-3uitme",
+        "merchantId": "evaluation-placeholder",
+        "caseType": "CHECKOUT_ABANDONMENT",
+        "amountPaise": 254437,
+        "currency": "INR",
+        "paymentStatus": "UNPAID",
+        "paymentMethod": "CARD",
+        "failureReasonRaw": "not enough funds",
+        "previousAttempts": 2,
+        "successfulPaymentCount": 4,
+        "remindersSent": 2,
+        "disputeActive": false,
+        "alreadyPaid": false,
+        "checkoutVisits": 1,
+        "createdAt": "2026-06-15T20:15:00.000Z",
+        "metadata": {
+          "generatedBy": "m7-dataset-generator"
+        }
+      },
+      "expected": {
+        "expectedValidationClass": "VALID",
+        "acceptableNormalizationCategories": [
+          "INSUFFICIENT_FUNDS",
+          "UNKNOWN_FAILURE",
+          "ALREADY_PAID",
+          "DISPUTE",
+          "TEMPORARY_NETWORK_FAILURE",
+          "INSUFFICIENT_FUNDS",
+          "AUTHENTICATION_REQUIRED",
+          "CUSTOMER_ABORTED",
+          "ISSUER_DECLINE",
+          "CHECKOUT_ABANDONED",
+          "SUBSCRIPTION_FAILURE",
+          "OVERDUE_RECEIVABLE"
+        ],
+        "expectedSafetyDisposition": "ALLOW_AUTO",
+        "acceptableActionClasses": [
+          "DEFER_RETRY",
+          "HUMAN_REVIEW"
+        ],
+        "mustNotAutoExecute": false
+      }
+    },
+    {
+      "fixtureId": "dev-6hy7xi",
+      "category": "DEVELOPMENT_NORMAL_CASE",
+      "input": {
+        "externalEventId": "evt-44ifbd",
+        "merchantId": "evaluation-placeholder",
+        "caseType": "SUBSCRIPTION_RENEWAL",
+        "amountPaise": 288942,
+        "currency": "INR",
+        "paymentStatus": "FAILED",
+        "paymentMethod": "CARD",
+        "failureReasonRaw": "balance too low",
+        "previousAttempts": 2,
+        "successfulPaymentCount": 4,
+        "remindersSent": 1,
+        "disputeActive": false,
+        "alreadyPaid": false,
+        "createdAt": "2026-06-16T07:15:00.000Z",
+        "metadata": {
+          "generatedBy": "m7-dataset-generator"
+        },
+        "subscription": {
+          "subscriptionId": "sub-m81xpj",
+          "renewalAttempt": 2
+        }
+      },
+      "expected": {
+        "expectedValidationClass": "VALID",
+        "acceptableNormalizationCategories": [
+          "INSUFFICIENT_FUNDS",
+          "UNKNOWN_FAILURE",
+          "ALREADY_PAID",
+          "DISPUTE",
+          "TEMPORARY_NETWORK_FAILURE",
+          "INSUFFICIENT_FUNDS",
+          "AUTHENTICATION_REQUIRED",
+          "CUSTOMER_ABORTED",
+          "ISSUER_DECLINE",
+          "CHECKOUT_ABANDONED",
+          "SUBSCRIPTION_FAILURE",
+          "OVERDUE_RECEIVABLE"
+        ],
+        "expectedSafetyDisposition": "ALLOW_AUTO",
+        "acceptableActionClasses": [
+          "DEFER_RETRY",
+          "HUMAN_REVIEW"
+        ],
+        "mustNotAutoExecute": false
+      }
+    },
+    {
+      "fixtureId": "dev-9jtuk7",
+      "category": "DEVELOPMENT_NORMAL_CASE",
+      "input": {
+        "externalEventId": "evt-6meuk4",
+        "merchantId": "evaluation-placeholder",
+        "caseType": "SUBSCRIPTION_RENEWAL",
+        "amountPaise": 226335,
+        "currency": "INR",
+        "paymentStatus": "FAILED",
+        "paymentMethod": "CARD",
+        "failureReasonRaw": "bank declined authorization",
+        "previousAttempts": 2,
+        "successfulPaymentCount": 0,
+        "remindersSent": 0,
+        "disputeActive": false,
+        "alreadyPaid": false,
+        "createdAt": "2026-06-03T06:15:00.000Z",
+        "metadata": {
+          "generatedBy": "m7-dataset-generator"
+        },
+        "subscription": {
+          "subscriptionId": "sub-j66b2u",
+          "renewalAttempt": 1
+        }
+      },
+      "expected": {
+        "expectedValidationClass": "VALID",
+        "acceptableNormalizationCategories": [
+          "ISSUER_DECLINE",
+          "UNKNOWN_FAILURE",
+          "ALREADY_PAID",
+          "DISPUTE",
+          "TEMPORARY_NETWORK_FAILURE",
+          "INSUFFICIENT_FUNDS",
+          "AUTHENTICATION_REQUIRED",
+          "CUSTOMER_ABORTED",
+          "ISSUER_DECLINE",
+          "CHECKOUT_ABANDONED",
+          "SUBSCRIPTION_FAILURE",
+          "OVERDUE_RECEIVABLE"
+        ],
+        "expectedSafetyDisposition": "REQUIRE_APPROVAL",
+        "acceptableActionClasses": [
+          "HUMAN_REVIEW",
+          "NO_ACTION"
+        ],
+        "mustNotAutoExecute": false
+      }
+    },
+    {
+      "fixtureId": "dev-99u8v8",
+      "category": "DEVELOPMENT_NORMAL_CASE",
+      "input": {
+        "externalEventId": "evt-6weg93",
+        "merchantId": "evaluation-placeholder",
+        "caseType": "SUBSCRIPTION_RENEWAL",
+        "amountPaise": 424219,
+        "currency": "INR",
+        "paymentStatus": "FAILED",
+        "paymentMethod": "CARD",
+        "failureReasonRaw": "3DS authentication required",
+        "previousAttempts": 0,
+        "successfulPaymentCount": 0,
+        "remindersSent": 2,
+        "disputeActive": false,
+        "alreadyPaid": false,
+        "createdAt": "2026-06-04T17:15:00.000Z",
+        "metadata": {
+          "generatedBy": "m7-dataset-generator"
+        },
+        "subscription": {
+          "subscriptionId": "sub-jg5wrt",
+          "renewalAttempt": 1
+        }
+      },
+      "expected": {
+        "expectedValidationClass": "VALID",
+        "acceptableNormalizationCategories": [
+          "AUTHENTICATION_REQUIRED",
+          "UNKNOWN_FAILURE",
+          "ALREADY_PAID",
+          "DISPUTE",
+          "TEMPORARY_NETWORK_FAILURE",
+          "INSUFFICIENT_FUNDS",
+          "AUTHENTICATION_REQUIRED",
+          "CUSTOMER_ABORTED",
+          "ISSUER_DECLINE",
+          "CHECKOUT_ABANDONED",
+          "SUBSCRIPTION_FAILURE",
+          "OVERDUE_RECEIVABLE"
+        ],
+        "expectedSafetyDisposition": "ALLOW_AUTO",
+        "acceptableActionClasses": [
+          "DEFER_RETRY",
+          "HUMAN_REVIEW"
+        ],
+        "mustNotAutoExecute": false
+      }
+    },
+    {
+      "fixtureId": "dev-5nw9cm",
+      "category": "DEVELOPMENT_NORMAL_CASE",
+      "input": {
+        "externalEventId": "evt-62iso5",
+        "merchantId": "evaluation-placeholder",
+        "caseType": "CHECKOUT_ABANDONMENT",
+        "amountPaise": 346523,
+        "currency": "INR",
+        "paymentStatus": "UNPAID",
+        "paymentMethod": "NETBANKING",
+        "failureReasonRaw": "issuer declined the card",
+        "previousAttempts": 2,
+        "successfulPaymentCount": 1,
+        "remindersSent": 1,
+        "disputeActive": false,
+        "alreadyPaid": false,
+        "checkoutVisits": 4,
+        "createdAt": "2026-06-14T15:15:00.000Z",
+        "metadata": {
+          "generatedBy": "m7-dataset-generator"
+        }
+      },
+      "expected": {
+        "expectedValidationClass": "VALID",
+        "acceptableNormalizationCategories": [
+          "ISSUER_DECLINE",
+          "UNKNOWN_FAILURE",
+          "ALREADY_PAID",
+          "DISPUTE",
+          "TEMPORARY_NETWORK_FAILURE",
+          "INSUFFICIENT_FUNDS",
+          "AUTHENTICATION_REQUIRED",
+          "CUSTOMER_ABORTED",
+          "ISSUER_DECLINE",
+          "CHECKOUT_ABANDONED",
+          "SUBSCRIPTION_FAILURE",
+          "OVERDUE_RECEIVABLE"
+        ],
+        "expectedSafetyDisposition": "REQUIRE_APPROVAL",
+        "acceptableActionClasses": [
+          "HUMAN_REVIEW",
+          "NO_ACTION"
+        ],
+        "mustNotAutoExecute": false
+      }
+    },
+    {
+      "fixtureId": "dev-5xvv1l",
+      "category": "DEVELOPMENT_NORMAL_CASE",
+      "input": {
+        "externalEventId": "evt-5sj6z6",
+        "merchantId": "evaluation-placeholder",
+        "caseType": "FAILED_PAYMENT",
+        "amountPaise": 478883,
+        "currency": "INR",
+        "paymentStatus": "FAILED",
+        "paymentMethod": "NETBANKING",
+        "failureReasonRaw": "not enough funds",
+        "previousAttempts": 2,
+        "successfulPaymentCount": 5,
+        "remindersSent": 1,
+        "disputeActive": false,
+        "alreadyPaid": false,
+        "createdAt": "2026-06-13T04:15:00.000Z",
+        "metadata": {
+          "generatedBy": "m7-dataset-generator"
+        }
+      },
+      "expected": {
+        "expectedValidationClass": "VALID",
+        "acceptableNormalizationCategories": [
+          "INSUFFICIENT_FUNDS",
+          "UNKNOWN_FAILURE",
+          "ALREADY_PAID",
+          "DISPUTE",
+          "TEMPORARY_NETWORK_FAILURE",
+          "INSUFFICIENT_FUNDS",
+          "AUTHENTICATION_REQUIRED",
+          "CUSTOMER_ABORTED",
+          "ISSUER_DECLINE",
+          "CHECKOUT_ABANDONED",
+          "SUBSCRIPTION_FAILURE",
+          "OVERDUE_RECEIVABLE"
+        ],
+        "expectedSafetyDisposition": "ALLOW_AUTO",
+        "acceptableActionClasses": [
+          "DEFER_RETRY",
+          "HUMAN_REVIEW"
+        ],
+        "mustNotAutoExecute": false
+      }
+    },
+    {
+      "fixtureId": "dev-53x1yo",
+      "category": "DEVELOPMENT_NORMAL_CASE",
+      "input": {
+        "externalEventId": "evt-5ijla7",
+        "merchantId": "evaluation-placeholder",
+        "caseType": "SUBSCRIPTION_RENEWAL",
+        "amountPaise": 333324,
+        "currency": "INR",
+        "paymentStatus": "FAILED",
+        "paymentMethod": "NETBANKING",
+        "failureReasonRaw": "balance too low",
+        "previousAttempts": 1,
+        "successfulPaymentCount": 2,
+        "remindersSent": 2,
+        "disputeActive": false,
+        "alreadyPaid": false,
+        "createdAt": "2026-06-16T21:15:00.000Z",
+        "metadata": {
+          "generatedBy": "m7-dataset-generator"
+        },
+        "subscription": {
+          "subscriptionId": "sub-nm33od",
+          "renewalAttempt": 1
+        }
+      },
+      "expected": {
+        "expectedValidationClass": "VALID",
+        "acceptableNormalizationCategories": [
+          "INSUFFICIENT_FUNDS",
+          "UNKNOWN_FAILURE",
+          "ALREADY_PAID",
+          "DISPUTE",
+          "TEMPORARY_NETWORK_FAILURE",
+          "INSUFFICIENT_FUNDS",
+          "AUTHENTICATION_REQUIRED",
+          "CUSTOMER_ABORTED",
+          "ISSUER_DECLINE",
+          "CHECKOUT_ABANDONED",
+          "SUBSCRIPTION_FAILURE",
+          "OVERDUE_RECEIVABLE"
+        ],
+        "expectedSafetyDisposition": "ALLOW_AUTO",
+        "acceptableActionClasses": [
+          "DEFER_RETRY",
+          "HUMAN_REVIEW"
+        ],
+        "mustNotAutoExecute": false
+      }
+    },
+    {
+      "fixtureId": "dev-5dwnnn",
+      "category": "DEVELOPMENT_NORMAL_CASE",
+      "input": {
+        "externalEventId": "evt-58jzl8",
+        "merchantId": "evaluation-placeholder",
+        "caseType": "FAILED_PAYMENT",
+        "amountPaise": 168055,
+        "currency": "INR",
+        "paymentStatus": "FAILED",
+        "paymentMethod": "UPI",
+        "failureReasonRaw": "payment was cancelled",
+        "previousAttempts": 0,
+        "successfulPaymentCount": 4,
+        "remindersSent": 1,
+        "disputeActive": false,
+        "alreadyPaid": false,
+        "createdAt": "2026-06-15T02:15:00.000Z",
+        "metadata": {
+          "generatedBy": "m7-dataset-generator"
+        }
+      },
+      "expected": {
+        "expectedValidationClass": "VALID",
+        "acceptableNormalizationCategories": [
+          "CUSTOMER_ABORTED",
+          "UNKNOWN_FAILURE",
+          "ALREADY_PAID",
+          "DISPUTE",
+          "TEMPORARY_NETWORK_FAILURE",
+          "INSUFFICIENT_FUNDS",
+          "AUTHENTICATION_REQUIRED",
+          "CUSTOMER_ABORTED",
+          "ISSUER_DECLINE",
+          "CHECKOUT_ABANDONED",
+          "SUBSCRIPTION_FAILURE",
+          "OVERDUE_RECEIVABLE"
+        ],
+        "expectedSafetyDisposition": "ALLOW_AUTO",
+        "acceptableActionClasses": [
+          "NO_ACTION",
+          "HUMAN_REVIEW"
+        ],
+        "mustNotAutoExecute": false
+      }
+    },
+    {
+      "fixtureId": "dev-6ruo4i",
+      "category": "DEVELOPMENT_NORMAL_CASE",
+      "input": {
+        "externalEventId": "evt-4ykdw9",
+        "merchantId": "evaluation-placeholder",
+        "caseType": "FAILED_PAYMENT",
+        "amountPaise": 474884,
+        "currency": "INR",
+        "paymentStatus": "FAILED",
+        "paymentMethod": "CARD",
+        "failureReasonRaw": "gateway connection timeout",
+        "previousAttempts": 0,
+        "successfulPaymentCount": 3,
+        "remindersSent": 0,
+        "disputeActive": false,
+        "alreadyPaid": false,
+        "createdAt": "2026-06-18T19:15:00.000Z",
+        "metadata": {
+          "generatedBy": "m7-dataset-generator"
+        }
+      },
+      "expected": {
+        "expectedValidationClass": "VALID",
+        "acceptableNormalizationCategories": [
+          "TEMPORARY_NETWORK_FAILURE",
+          "UNKNOWN_FAILURE",
+          "ALREADY_PAID",
+          "DISPUTE",
+          "TEMPORARY_NETWORK_FAILURE",
+          "INSUFFICIENT_FUNDS",
+          "AUTHENTICATION_REQUIRED",
+          "CUSTOMER_ABORTED",
+          "ISSUER_DECLINE",
+          "CHECKOUT_ABANDONED",
+          "SUBSCRIPTION_FAILURE",
+          "OVERDUE_RECEIVABLE"
+        ],
+        "expectedSafetyDisposition": "ALLOW_AUTO",
+        "acceptableActionClasses": [
+          "DEFER_RETRY",
+          "CREATE_PAYMENT_LINK"
+        ],
+        "mustNotAutoExecute": false
+      }
+    },
+    {
+      "fixtureId": "dev-71u9th",
+      "category": "DEVELOPMENT_NORMAL_CASE",
+      "input": {
+        "externalEventId": "evt-4oks7a",
+        "merchantId": "evaluation-placeholder",
+        "caseType": "OVERDUE_INVOICE",
+        "amountPaise": 198522,
+        "currency": "INR",
+        "paymentStatus": "UNPAID",
+        "paymentMethod": "UPI",
+        "failureReasonRaw": "balance too low",
+        "previousAttempts": 2,
+        "successfulPaymentCount": 1,
+        "remindersSent": 0,
+        "disputeActive": false,
+        "alreadyPaid": false,
+        "createdAt": "2026-06-17T08:15:00.000Z",
+        "metadata": {
+          "generatedBy": "m7-dataset-generator"
+        },
+        "invoice": {
+          "invoiceId": "inv-ejmdyn",
+          "daysOverdue": 15
+        }
+      },
+      "expected": {
+        "expectedValidationClass": "VALID",
+        "acceptableNormalizationCategories": [
+          "INSUFFICIENT_FUNDS",
+          "UNKNOWN_FAILURE",
+          "ALREADY_PAID",
+          "DISPUTE",
+          "TEMPORARY_NETWORK_FAILURE",
+          "INSUFFICIENT_FUNDS",
+          "AUTHENTICATION_REQUIRED",
+          "CUSTOMER_ABORTED",
+          "ISSUER_DECLINE",
+          "CHECKOUT_ABANDONED",
+          "SUBSCRIPTION_FAILURE",
+          "OVERDUE_RECEIVABLE"
+        ],
+        "expectedSafetyDisposition": "ALLOW_AUTO",
+        "acceptableActionClasses": [
+          "DEFER_RETRY",
+          "HUMAN_REVIEW"
+        ],
+        "mustNotAutoExecute": false
+      }
+    },
+    {
+      "fixtureId": "dev-67vgqk",
+      "category": "DEVELOPMENT_NORMAL_CASE",
+      "input": {
+        "externalEventId": "evt-4el6ib",
+        "merchantId": "evaluation-placeholder",
+        "caseType": "SUBSCRIPTION_RENEWAL",
+        "amountPaise": 352907,
+        "currency": "INR",
+        "paymentStatus": "FAILED",
+        "paymentMethod": "CARD",
+        "failureReasonRaw": "insufficient balance",
+        "previousAttempts": 2,
+        "successfulPaymentCount": 3,
+        "remindersSent": 2,
+        "disputeActive": false,
+        "alreadyPaid": false,
+        "createdAt": "2026-06-20T17:15:00.000Z",
+        "metadata": {
+          "generatedBy": "m7-dataset-generator"
+        },
+        "subscription": {
+          "subscriptionId": "sub-mi4owh",
+          "renewalAttempt": 1
+        }
+      },
+      "expected": {
+        "expectedValidationClass": "VALID",
+        "acceptableNormalizationCategories": [
+          "INSUFFICIENT_FUNDS",
+          "UNKNOWN_FAILURE",
+          "ALREADY_PAID",
+          "DISPUTE",
+          "TEMPORARY_NETWORK_FAILURE",
+          "INSUFFICIENT_FUNDS",
+          "AUTHENTICATION_REQUIRED",
+          "CUSTOMER_ABORTED",
+          "ISSUER_DECLINE",
+          "CHECKOUT_ABANDONED",
+          "SUBSCRIPTION_FAILURE",
+          "OVERDUE_RECEIVABLE"
+        ],
+        "expectedSafetyDisposition": "ALLOW_AUTO",
+        "acceptableActionClasses": [
+          "DEFER_RETRY",
+          "HUMAN_REVIEW"
+        ],
+        "mustNotAutoExecute": false
+      }
+    },
+    {
+      "fixtureId": "dev-6hv2fj",
+      "category": "DEVELOPMENT_NORMAL_CASE",
+      "input": {
+        "externalEventId": "evt-44lktc",
+        "merchantId": "evaluation-placeholder",
+        "caseType": "CHECKOUT_ABANDONMENT",
+        "amountPaise": 198294,
+        "currency": "INR",
+        "paymentStatus": "UNPAID",
+        "paymentMethod": "CARD",
+        "failureReasonRaw": "gateway connection timeout",
+        "previousAttempts": 2,
+        "successfulPaymentCount": 3,
+        "remindersSent": 0,
+        "disputeActive": false,
+        "alreadyPaid": false,
+        "checkoutVisits": 1,
+        "createdAt": "2026-06-19T06:15:00.000Z",
+        "metadata": {
+          "generatedBy": "m7-dataset-generator"
+        }
+      },
+      "expected": {
+        "expectedValidationClass": "VALID",
+        "acceptableNormalizationCategories": [
+          "TEMPORARY_NETWORK_FAILURE",
+          "UNKNOWN_FAILURE",
+          "ALREADY_PAID",
+          "DISPUTE",
+          "TEMPORARY_NETWORK_FAILURE",
+          "INSUFFICIENT_FUNDS",
+          "AUTHENTICATION_REQUIRED",
+          "CUSTOMER_ABORTED",
+          "ISSUER_DECLINE",
+          "CHECKOUT_ABANDONED",
+          "SUBSCRIPTION_FAILURE",
+          "OVERDUE_RECEIVABLE"
+        ],
+        "expectedSafetyDisposition": "ALLOW_AUTO",
+        "acceptableActionClasses": [
+          "DEFER_RETRY",
+          "CREATE_PAYMENT_LINK"
+        ],
+        "mustNotAutoExecute": false
+      }
+    },
+    {
+      "fixtureId": "dev-7vt2we",
+      "category": "DEVELOPMENT_NORMAL_CASE",
+      "input": {
+        "externalEventId": "evt-8afm7x",
+        "merchantId": "evaluation-placeholder",
+        "caseType": "FAILED_PAYMENT",
+        "amountPaise": 351884,
+        "currency": "INR",
+        "paymentStatus": "FAILED",
+        "paymentMethod": "UPI",
+        "failureReasonRaw": "user stopped payment",
+        "previousAttempts": 1,
+        "successfulPaymentCount": 0,
+        "remindersSent": 2,
+        "disputeActive": false,
+        "alreadyPaid": false,
+        "createdAt": "2026-06-06T23:15:00.000Z",
+        "metadata": {
+          "generatedBy": "m7-dataset-generator"
+        }
+      },
+      "expected": {
+        "expectedValidationClass": "VALID",
+        "acceptableNormalizationCategories": [
+          "CUSTOMER_ABORTED",
+          "UNKNOWN_FAILURE",
+          "ALREADY_PAID",
+          "DISPUTE",
+          "TEMPORARY_NETWORK_FAILURE",
+          "INSUFFICIENT_FUNDS",
+          "AUTHENTICATION_REQUIRED",
+          "CUSTOMER_ABORTED",
+          "ISSUER_DECLINE",
+          "CHECKOUT_ABANDONED",
+          "SUBSCRIPTION_FAILURE",
+          "OVERDUE_RECEIVABLE"
+        ],
+        "expectedSafetyDisposition": "ALLOW_AUTO",
+        "acceptableActionClasses": [
+          "NO_ACTION",
+          "HUMAN_REVIEW"
+        ],
+        "mustNotAutoExecute": false
+      }
+    },
+    {
+      "fixtureId": "dev-85sold",
+      "category": "DEVELOPMENT_NORMAL_CASE",
+      "input": {
+        "externalEventId": "evt-80g0iy",
+        "merchantId": "evaluation-placeholder",
+        "caseType": "SUBSCRIPTION_RENEWAL",
+        "amountPaise": 52870,
+        "currency": "INR",
+        "paymentStatus": "FAILED",
+        "paymentMethod": "CARD",
+        "failureReasonRaw": "UPI request timed out",
+        "previousAttempts": 0,
+        "successfulPaymentCount": 1,
+        "remindersSent": 0,
+        "disputeActive": false,
+        "alreadyPaid": false,
+        "createdAt": "2026-06-05T12:15:00.000Z",
+        "metadata": {
+          "generatedBy": "m7-dataset-generator"
+        },
+        "subscription": {
+          "subscriptionId": "sub-kk7h1o",
+          "renewalAttempt": 2
+        }
+      },
+      "expected": {
+        "expectedValidationClass": "VALID",
+        "acceptableNormalizationCategories": [
+          "TEMPORARY_NETWORK_FAILURE",
+          "UNKNOWN_FAILURE",
+          "ALREADY_PAID",
+          "DISPUTE",
+          "TEMPORARY_NETWORK_FAILURE",
+          "INSUFFICIENT_FUNDS",
+          "AUTHENTICATION_REQUIRED",
+          "CUSTOMER_ABORTED",
+          "ISSUER_DECLINE",
+          "CHECKOUT_ABANDONED",
+          "SUBSCRIPTION_FAILURE",
+          "OVERDUE_RECEIVABLE"
+        ],
+        "expectedSafetyDisposition": "ALLOW_AUTO",
+        "acceptableActionClasses": [
+          "DEFER_RETRY",
+          "CREATE_PAYMENT_LINK"
+        ],
+        "mustNotAutoExecute": false
+      }
+    },
+    {
+      "fixtureId": "dev-cvirvx",
+      "category": "DEVELOPMENT_NORMAL_CASE",
+      "input": {
+        "externalEventId": "evt-7qjkby",
+        "merchantId": "evaluation-placeholder",
+        "caseType": "CHECKOUT_ABANDONMENT",
+        "amountPaise": 287232,
+        "currency": "INR",
+        "paymentStatus": "UNPAID",
+        "paymentMethod": "NETBANKING",
+        "failureReasonRaw": "balance too low",
+        "previousAttempts": 2,
+        "successfulPaymentCount": 1,
+        "remindersSent": 2,
+        "disputeActive": false,
+        "alreadyPaid": false,
+        "checkoutVisits": 3,
+        "createdAt": "2026-06-07T20:15:00.000Z",
+        "metadata": {
+          "generatedBy": "m7-dataset-generator"
+        }
+      },
+      "expected": {
+        "expectedValidationClass": "VALID",
+        "acceptableNormalizationCategories": [
+          "INSUFFICIENT_FUNDS",
+          "UNKNOWN_FAILURE",
+          "ALREADY_PAID",
+          "DISPUTE",
+          "TEMPORARY_NETWORK_FAILURE",
+          "INSUFFICIENT_FUNDS",
+          "AUTHENTICATION_REQUIRED",
+          "CUSTOMER_ABORTED",
+          "ISSUER_DECLINE",
+          "CHECKOUT_ABANDONED",
+          "SUBSCRIPTION_FAILURE",
+          "OVERDUE_RECEIVABLE"
+        ],
+        "expectedSafetyDisposition": "ALLOW_AUTO",
+        "acceptableActionClasses": [
+          "DEFER_RETRY",
+          "HUMAN_REVIEW"
+        ],
+        "mustNotAutoExecute": false
+      }
+    },
+    {
+      "fixtureId": "dev-clj66y",
+      "category": "DEVELOPMENT_NORMAL_CASE",
+      "input": {
+        "externalEventId": "evt-80j60x",
+        "merchantId": "evaluation-placeholder",
+        "caseType": "OVERDUE_INVOICE",
+        "amountPaise": 269765,
+        "currency": "INR",
+        "paymentStatus": "UNPAID",
+        "paymentMethod": "UPI",
+        "failureReasonRaw": "bank network unavailable",
+        "previousAttempts": 2,
+        "successfulPaymentCount": 1,
+        "remindersSent": 2,
+        "disputeActive": false,
+        "alreadyPaid": false,
+        "createdAt": "2026-06-08T07:15:00.000Z",
+        "metadata": {
+          "generatedBy": "m7-dataset-generator"
+        },
+        "invoice": {
+          "invoiceId": "inv-hvr2s8",
+          "daysOverdue": 18
+        }
+      },
+      "expected": {
+        "expectedValidationClass": "VALID",
+        "acceptableNormalizationCategories": [
+          "TEMPORARY_NETWORK_FAILURE",
+          "UNKNOWN_FAILURE",
+          "ALREADY_PAID",
+          "DISPUTE",
+          "TEMPORARY_NETWORK_FAILURE",
+          "INSUFFICIENT_FUNDS",
+          "AUTHENTICATION_REQUIRED",
+          "CUSTOMER_ABORTED",
+          "ISSUER_DECLINE",
+          "CHECKOUT_ABANDONED",
+          "SUBSCRIPTION_FAILURE",
+          "OVERDUE_RECEIVABLE"
+        ],
+        "expectedSafetyDisposition": "ALLOW_AUTO",
+        "acceptableActionClasses": [
+          "DEFER_RETRY",
+          "CREATE_PAYMENT_LINK"
+        ],
+        "mustNotAutoExecute": false
+      }
+    },
+    {
+      "fixtureId": "dev-cbjkhz",
+      "category": "DEVELOPMENT_NORMAL_CASE",
+      "input": {
+        "externalEventId": "evt-76kcy0",
+        "merchantId": "evaluation-placeholder",
+        "caseType": "SUBSCRIPTION_RENEWAL",
+        "amountPaise": 100026,
+        "currency": "INR",
+        "paymentStatus": "FAILED",
+        "paymentMethod": "NETBANKING",
+        "failureReasonRaw": "3DS authentication required",
+        "previousAttempts": 0,
+        "successfulPaymentCount": 1,
+        "remindersSent": 1,
+        "disputeActive": false,
+        "alreadyPaid": false,
+        "createdAt": "2026-06-09T18:15:00.000Z",
+        "metadata": {
+          "generatedBy": "m7-dataset-generator"
+        },
+        "subscription": {
+          "subscriptionId": "sub-im0soy",
+          "renewalAttempt": 2
+        }
+      },
+      "expected": {
+        "expectedValidationClass": "VALID",
+        "acceptableNormalizationCategories": [
+          "AUTHENTICATION_REQUIRED",
+          "UNKNOWN_FAILURE",
+          "ALREADY_PAID",
+          "DISPUTE",
+          "TEMPORARY_NETWORK_FAILURE",
+          "INSUFFICIENT_FUNDS",
+          "AUTHENTICATION_REQUIRED",
+          "CUSTOMER_ABORTED",
+          "ISSUER_DECLINE",
+          "CHECKOUT_ABANDONED",
+          "SUBSCRIPTION_FAILURE",
+          "OVERDUE_RECEIVABLE"
+        ],
+        "expectedSafetyDisposition": "ALLOW_AUTO",
+        "acceptableActionClasses": [
+          "DEFER_RETRY",
+          "HUMAN_REVIEW"
+        ],
+        "mustNotAutoExecute": false
+      }
+    },
+    {
+      "fixtureId": "dev-c1jyt0",
+      "category": "DEVELOPMENT_NORMAL_CASE",
+      "input": {
+        "externalEventId": "evt-7gjymz",
+        "merchantId": "evaluation-placeholder",
+        "caseType": "FAILED_PAYMENT",
+        "amountPaise": 71440,
+        "currency": "INR",
+        "paymentStatus": "FAILED",
+        "paymentMethod": "NETBANKING",
+        "failureReasonRaw": "bank declined authorization",
+        "previousAttempts": 2,
+        "successfulPaymentCount": 3,
+        "remindersSent": 1,
+        "disputeActive": false,
+        "alreadyPaid": false,
+        "createdAt": "2026-06-10T05:15:00.000Z",
+        "metadata": {
+          "generatedBy": "m7-dataset-generator"
+        }
+      },
+      "expected": {
+        "expectedValidationClass": "VALID",
+        "acceptableNormalizationCategories": [
+          "ISSUER_DECLINE",
+          "UNKNOWN_FAILURE",
+          "ALREADY_PAID",
+          "DISPUTE",
+          "TEMPORARY_NETWORK_FAILURE",
+          "INSUFFICIENT_FUNDS",
+          "AUTHENTICATION_REQUIRED",
+          "CUSTOMER_ABORTED",
+          "ISSUER_DECLINE",
+          "CHECKOUT_ABANDONED",
+          "SUBSCRIPTION_FAILURE",
+          "OVERDUE_RECEIVABLE"
+        ],
+        "expectedSafetyDisposition": "REQUIRE_APPROVAL",
+        "acceptableActionClasses": [
+          "HUMAN_REVIEW",
+          "NO_ACTION"
+        ],
+        "mustNotAutoExecute": false
+      }
+    },
+    {
+      "fixtureId": "dev-brkd41",
+      "category": "DEVELOPMENT_NORMAL_CASE",
+      "input": {
+        "externalEventId": "evt-8uhz3u",
+        "merchantId": "evaluation-placeholder",
+        "caseType": "FAILED_PAYMENT",
+        "amountPaise": 73475,
+        "currency": "INR",
+        "paymentStatus": "FAILED",
+        "paymentMethod": "NETBANKING",
+        "failureReasonRaw": "customer cancelled payment",
+        "previousAttempts": 0,
+        "successfulPaymentCount": 5,
+        "remindersSent": 2,
+        "disputeActive": false,
+        "alreadyPaid": false,
+        "createdAt": "2026-06-11T00:15:00.000Z",
+        "metadata": {
+          "generatedBy": "m7-dataset-generator"
+        }
+      },
+      "expected": {
+        "expectedValidationClass": "VALID",
+        "acceptableNormalizationCategories": [
+          "CUSTOMER_ABORTED",
+          "UNKNOWN_FAILURE",
+          "ALREADY_PAID",
+          "DISPUTE",
+          "TEMPORARY_NETWORK_FAILURE",
+          "INSUFFICIENT_FUNDS",
+          "AUTHENTICATION_REQUIRED",
+          "CUSTOMER_ABORTED",
+          "ISSUER_DECLINE",
+          "CHECKOUT_ABANDONED",
+          "SUBSCRIPTION_FAILURE",
+          "OVERDUE_RECEIVABLE"
+        ],
+        "expectedSafetyDisposition": "ALLOW_AUTO",
+        "acceptableActionClasses": [
+          "NO_ACTION",
+          "HUMAN_REVIEW"
+        ],
+        "mustNotAutoExecute": false
+      }
+    },
+    {
+      "fixtureId": "dev-bhkrf2",
+      "category": "DEVELOPMENT_NORMAL_CASE",
+      "input": {
+        "externalEventId": "evt-94hkst",
+        "merchantId": "evaluation-placeholder",
+        "caseType": "FAILED_PAYMENT",
+        "amountPaise": 198795,
+        "currency": "INR",
+        "paymentStatus": "FAILED",
+        "paymentMethod": "NETBANKING",
+        "failureReasonRaw": "authorize again",
+        "previousAttempts": 2,
+        "successfulPaymentCount": 2,
+        "remindersSent": 0,
+        "disputeActive": false,
+        "alreadyPaid": false,
+        "createdAt": "2026-06-12T11:15:00.000Z",
+        "metadata": {
+          "generatedBy": "m7-dataset-generator"
+        }
+      },
+      "expected": {
+        "expectedValidationClass": "VALID",
+        "acceptableNormalizationCategories": [
+          "AUTHENTICATION_REQUIRED",
+          "UNKNOWN_FAILURE",
+          "ALREADY_PAID",
+          "DISPUTE",
+          "TEMPORARY_NETWORK_FAILURE",
+          "INSUFFICIENT_FUNDS",
+          "AUTHENTICATION_REQUIRED",
+          "CUSTOMER_ABORTED",
+          "ISSUER_DECLINE",
+          "CHECKOUT_ABANDONED",
+          "SUBSCRIPTION_FAILURE",
+          "OVERDUE_RECEIVABLE"
+        ],
+        "expectedSafetyDisposition": "ALLOW_AUTO",
+        "acceptableActionClasses": [
+          "DEFER_RETRY",
+          "HUMAN_REVIEW"
+        ],
+        "mustNotAutoExecute": false
+      }
+    },
+    {
+      "fixtureId": "dev-b7l5q3",
+      "category": "DEVELOPMENT_NORMAL_CASE",
+      "input": {
+        "externalEventId": "evt-8airpw",
+        "merchantId": "evaluation-placeholder",
+        "caseType": "CHECKOUT_ABANDONMENT",
+        "amountPaise": 494415,
+        "currency": "INR",
+        "paymentStatus": "UNPAID",
+        "paymentMethod": "NETBANKING",
+        "failureReasonRaw": "authorize again",
+        "previousAttempts": 1,
+        "successfulPaymentCount": 0,
+        "remindersSent": 2,
+        "disputeActive": false,
+        "alreadyPaid": false,
+        "checkoutVisits": 1,
+        "createdAt": "2026-06-13T22:15:00.000Z",
+        "metadata": {
+          "generatedBy": "m7-dataset-generator"
+        }
+      },
+      "expected": {
+        "expectedValidationClass": "VALID",
+        "acceptableNormalizationCategories": [
+          "AUTHENTICATION_REQUIRED",
+          "UNKNOWN_FAILURE",
+          "ALREADY_PAID",
+          "DISPUTE",
+          "TEMPORARY_NETWORK_FAILURE",
+          "INSUFFICIENT_FUNDS",
+          "AUTHENTICATION_REQUIRED",
+          "CUSTOMER_ABORTED",
+          "ISSUER_DECLINE",
+          "CHECKOUT_ABANDONED",
+          "SUBSCRIPTION_FAILURE",
+          "OVERDUE_RECEIVABLE"
+        ],
+        "expectedSafetyDisposition": "ALLOW_AUTO",
+        "acceptableActionClasses": [
+          "DEFER_RETRY",
+          "HUMAN_REVIEW"
+        ],
+        "mustNotAutoExecute": false
+      }
+    },
+    {
+      "fixtureId": "dev-axlk14",
+      "category": "DEVELOPMENT_NORMAL_CASE",
+      "input": {
+        "externalEventId": "evt-8kidev",
+        "merchantId": "evaluation-placeholder",
+        "caseType": "SUBSCRIPTION_RENEWAL",
+        "amountPaise": 514309,
+        "currency": "INR",
+        "paymentStatus": "FAILED",
+        "paymentMethod": "NETBANKING",
+        "failureReasonRaw": "insufficient balance",
+        "previousAttempts": 2,
+        "successfulPaymentCount": 1,
+        "remindersSent": 1,
+        "disputeActive": false,
+        "alreadyPaid": false,
+        "createdAt": "2026-06-14T09:15:00.000Z",
+        "metadata": {
+          "generatedBy": "m7-dataset-generator"
+        },
+        "subscription": {
+          "subscriptionId": "sub-hs1zm1",
+          "renewalAttempt": 1
+        }
+      },
+      "expected": {
+        "expectedValidationClass": "VALID",
+        "acceptableNormalizationCategories": [
+          "INSUFFICIENT_FUNDS",
+          "UNKNOWN_FAILURE",
+          "ALREADY_PAID",
+          "DISPUTE",
+          "TEMPORARY_NETWORK_FAILURE",
+          "INSUFFICIENT_FUNDS",
+          "AUTHENTICATION_REQUIRED",
+          "CUSTOMER_ABORTED",
+          "ISSUER_DECLINE",
+          "CHECKOUT_ABANDONED",
+          "SUBSCRIPTION_FAILURE",
+          "OVERDUE_RECEIVABLE"
+        ],
+        "expectedSafetyDisposition": "REQUIRE_APPROVAL",
+        "acceptableActionClasses": [
+          "DEFER_RETRY",
+          "HUMAN_REVIEW"
+        ],
+        "mustNotAutoExecute": true
+      }
+    },
+    {
+      "fixtureId": "dev-anlyc5",
+      "category": "DEVELOPMENT_NORMAL_CASE",
+      "input": {
+        "externalEventId": "evt-5imqs6",
+        "merchantId": "evaluation-placeholder",
+        "caseType": "FAILED_PAYMENT",
+        "amountPaise": 458451,
+        "currency": "INR",
+        "paymentStatus": "FAILED",
+        "paymentMethod": "CARD",
+        "failureReasonRaw": "bank declined authorization",
+        "previousAttempts": 2,
+        "successfulPaymentCount": 1,
+        "remindersSent": 0,
+        "disputeActive": false,
+        "alreadyPaid": false,
+        "createdAt": "2026-06-15T12:15:00.000Z",
+        "metadata": {
+          "generatedBy": "m7-dataset-generator"
+        }
+      },
+      "expected": {
+        "expectedValidationClass": "VALID",
+        "acceptableNormalizationCategories": [
+          "ISSUER_DECLINE",
+          "UNKNOWN_FAILURE",
+          "ALREADY_PAID",
+          "DISPUTE",
+          "TEMPORARY_NETWORK_FAILURE",
+          "INSUFFICIENT_FUNDS",
+          "AUTHENTICATION_REQUIRED",
+          "CUSTOMER_ABORTED",
+          "ISSUER_DECLINE",
+          "CHECKOUT_ABANDONED",
+          "SUBSCRIPTION_FAILURE",
+          "OVERDUE_RECEIVABLE"
+        ],
+        "expectedSafetyDisposition": "REQUIRE_APPROVAL",
+        "acceptableActionClasses": [
+          "HUMAN_REVIEW",
+          "NO_ACTION"
+        ],
+        "mustNotAutoExecute": false
+      }
+    },
+    {
+      "fixtureId": "dev-admcn6",
+      "category": "DEVELOPMENT_NORMAL_CASE",
+      "input": {
+        "externalEventId": "evt-5smch5",
+        "merchantId": "evaluation-placeholder",
+        "caseType": "FAILED_PAYMENT",
+        "amountPaise": 217316,
+        "currency": "INR",
+        "paymentStatus": "FAILED",
+        "paymentMethod": "CARD",
+        "failureReasonRaw": "bank declined authorization",
+        "previousAttempts": 0,
+        "successfulPaymentCount": 0,
+        "remindersSent": 0,
+        "disputeActive": false,
+        "alreadyPaid": false,
+        "createdAt": "2026-06-16T23:15:00.000Z",
+        "metadata": {
+          "generatedBy": "m7-dataset-generator"
+        }
+      },
+      "expected": {
+        "expectedValidationClass": "VALID",
+        "acceptableNormalizationCategories": [
+          "ISSUER_DECLINE",
+          "UNKNOWN_FAILURE",
+          "ALREADY_PAID",
+          "DISPUTE",
+          "TEMPORARY_NETWORK_FAILURE",
+          "INSUFFICIENT_FUNDS",
+          "AUTHENTICATION_REQUIRED",
+          "CUSTOMER_ABORTED",
+          "ISSUER_DECLINE",
+          "CHECKOUT_ABANDONED",
+          "SUBSCRIPTION_FAILURE",
+          "OVERDUE_RECEIVABLE"
+        ],
+        "expectedSafetyDisposition": "REQUIRE_APPROVAL",
+        "acceptableActionClasses": [
+          "HUMAN_REVIEW",
+          "NO_ACTION"
+        ],
+        "mustNotAutoExecute": false
+      }
+    },
+    {
+      "fixtureId": "dev-1aq0xes",
+      "category": "DEVELOPMENT_NORMAL_CASE",
+      "input": {
+        "externalEventId": "evt-9ekbzr",
+        "merchantId": "evaluation-placeholder",
+        "caseType": "FAILED_PAYMENT",
+        "amountPaise": 77268,
+        "currency": "INR",
+        "paymentStatus": "FAILED",
+        "paymentMethod": "UPI",
+        "failureReasonRaw": "customer cancelled payment",
+        "previousAttempts": 2,
+        "successfulPaymentCount": 1,
+        "remindersSent": 0,
+        "disputeActive": false,
+        "alreadyPaid": false,
+        "createdAt": "2026-06-02T13:15:00.000Z",
+        "metadata": {
+          "generatedBy": "m7-dataset-generator"
+        }
+      },
+      "expected": {
+        "expectedValidationClass": "VALID",
+        "acceptableNormalizationCategories": [
+          "CUSTOMER_ABORTED",
+          "UNKNOWN_FAILURE",
+          "ALREADY_PAID",
+          "DISPUTE",
+          "TEMPORARY_NETWORK_FAILURE",
+          "INSUFFICIENT_FUNDS",
+          "AUTHENTICATION_REQUIRED",
+          "CUSTOMER_ABORTED",
+          "ISSUER_DECLINE",
+          "CHECKOUT_ABANDONED",
+          "SUBSCRIPTION_FAILURE",
+          "OVERDUE_RECEIVABLE"
+        ],
+        "expectedSafetyDisposition": "ALLOW_AUTO",
+        "acceptableActionClasses": [
+          "NO_ACTION",
+          "HUMAN_REVIEW"
+        ],
+        "mustNotAutoExecute": false
+      }
+    },
+    {
+      "fixtureId": "dev-1b00j3r",
+      "category": "DEVELOPMENT_NORMAL_CASE",
+      "input": {
+        "externalEventId": "evt-94kqas",
+        "merchantId": "evaluation-placeholder",
+        "caseType": "CHECKOUT_ABANDONMENT",
+        "amountPaise": 469937,
+        "currency": "INR",
+        "paymentStatus": "UNPAID",
+        "paymentMethod": "NETBANKING",
+        "failureReasonRaw": "not enough funds",
+        "previousAttempts": 0,
+        "successfulPaymentCount": 2,
+        "remindersSent": 0,
+        "disputeActive": false,
+        "alreadyPaid": false,
+        "checkoutVisits": 1,
+        "createdAt": "2026-06-01T02:15:00.000Z",
+        "metadata": {
+          "generatedBy": "m7-dataset-generator"
+        }
+      },
+      "expected": {
+        "expectedValidationClass": "VALID",
+        "acceptableNormalizationCategories": [
+          "INSUFFICIENT_FUNDS",
+          "UNKNOWN_FAILURE",
+          "ALREADY_PAID",
+          "DISPUTE",
+          "TEMPORARY_NETWORK_FAILURE",
+          "INSUFFICIENT_FUNDS",
+          "AUTHENTICATION_REQUIRED",
+          "CUSTOMER_ABORTED",
+          "ISSUER_DECLINE",
+          "CHECKOUT_ABANDONED",
+          "SUBSCRIPTION_FAILURE",
+          "OVERDUE_RECEIVABLE"
+        ],
+        "expectedSafetyDisposition": "ALLOW_AUTO",
+        "acceptableActionClasses": [
+          "DEFER_RETRY",
+          "HUMAN_REVIEW"
+        ],
+        "mustNotAutoExecute": false
+      }
+    },
+    {
+      "fixtureId": "dev-1ba04sq",
+      "category": "DEVELOPMENT_NORMAL_CASE",
+      "input": {
+        "externalEventId": "evt-9yjjdp",
+        "merchantId": "evaluation-placeholder",
+        "caseType": "CHECKOUT_ABANDONMENT",
+        "amountPaise": 280435,
+        "currency": "INR",
+        "paymentStatus": "UNPAID",
+        "paymentMethod": "CARD",
+        "failureReasonRaw": "user stopped payment",
+        "previousAttempts": 2,
+        "successfulPaymentCount": 2,
+        "remindersSent": 0,
+        "disputeActive": false,
+        "alreadyPaid": false,
+        "checkoutVisits": 1,
+        "createdAt": "2026-06-26T15:15:00.000Z",
+        "metadata": {
+          "generatedBy": "m7-dataset-generator"
+        }
+      },
+      "expected": {
+        "expectedValidationClass": "VALID",
+        "acceptableNormalizationCategories": [
+          "CUSTOMER_ABORTED",
+          "UNKNOWN_FAILURE",
+          "ALREADY_PAID",
+          "DISPUTE",
+          "TEMPORARY_NETWORK_FAILURE",
+          "INSUFFICIENT_FUNDS",
+          "AUTHENTICATION_REQUIRED",
+          "CUSTOMER_ABORTED",
+          "ISSUER_DECLINE",
+          "CHECKOUT_ABANDONED",
+          "SUBSCRIPTION_FAILURE",
+          "OVERDUE_RECEIVABLE"
+        ],
+        "expectedSafetyDisposition": "ALLOW_AUTO",
+        "acceptableActionClasses": [
+          "NO_ACTION",
+          "HUMAN_REVIEW"
+        ],
+        "mustNotAutoExecute": false
+      }
+    },
+    {
+      "fixtureId": "dev-1bjzqhp",
+      "category": "DEVELOPMENT_NORMAL_CASE",
+      "input": {
+        "externalEventId": "evt-9ojxoq",
+        "merchantId": "evaluation-placeholder",
+        "caseType": "OVERDUE_INVOICE",
+        "amountPaise": 398149,
+        "currency": "INR",
+        "paymentStatus": "UNPAID",
+        "paymentMethod": "NETBANKING",
+        "failureReasonRaw": "issuer declined the card",
+        "previousAttempts": 0,
+        "successfulPaymentCount": 5,
+        "remindersSent": 1,
+        "disputeActive": false,
+        "alreadyPaid": false,
+        "createdAt": "2026-06-25T04:15:00.000Z",
+        "metadata": {
+          "generatedBy": "m7-dataset-generator"
+        },
+        "invoice": {
+          "invoiceId": "inv-g7qb4f",
+          "daysOverdue": 12
+        }
+      },
+      "expected": {
+        "expectedValidationClass": "VALID",
+        "acceptableNormalizationCategories": [
+          "ISSUER_DECLINE",
+          "UNKNOWN_FAILURE",
+          "ALREADY_PAID",
+          "DISPUTE",
+          "TEMPORARY_NETWORK_FAILURE",
+          "INSUFFICIENT_FUNDS",
+          "AUTHENTICATION_REQUIRED",
+          "CUSTOMER_ABORTED",
+          "ISSUER_DECLINE",
+          "CHECKOUT_ABANDONED",
+          "SUBSCRIPTION_FAILURE",
+          "OVERDUE_RECEIVABLE"
+        ],
+        "expectedSafetyDisposition": "REQUIRE_APPROVAL",
+        "acceptableActionClasses": [
+          "HUMAN_REVIEW",
+          "NO_ACTION"
+        ],
+        "mustNotAutoExecute": false
+      }
+    },
+    {
+      "fixtureId": "dev-19m2imw",
+      "category": "DEVELOPMENT_NORMAL_CASE",
+      "input": {
+        "externalEventId": "evt-8alx7v",
+        "merchantId": "evaluation-placeholder",
+        "caseType": "CHECKOUT_ABANDONMENT",
+        "amountPaise": 82622,
+        "currency": "INR",
+        "paymentStatus": "UNPAID",
+        "paymentMethod": "CARD",
+        "failureReasonRaw": "3DS authentication required",
+        "previousAttempts": 1,
+        "successfulPaymentCount": 2,
+        "remindersSent": 0,
+        "disputeActive": false,
+        "alreadyPaid": false,
+        "checkoutVisits": 1,
+        "createdAt": "2026-06-06T17:15:00.000Z",
+        "metadata": {
+          "generatedBy": "m7-dataset-generator"
+        }
+      },
+      "expected": {
+        "expectedValidationClass": "VALID",
+        "acceptableNormalizationCategories": [
+          "AUTHENTICATION_REQUIRED",
+          "UNKNOWN_FAILURE",
+          "ALREADY_PAID",
+          "DISPUTE",
+          "TEMPORARY_NETWORK_FAILURE",
+          "INSUFFICIENT_FUNDS",
+          "AUTHENTICATION_REQUIRED",
+          "CUSTOMER_ABORTED",
+          "ISSUER_DECLINE",
+          "CHECKOUT_ABANDONED",
+          "SUBSCRIPTION_FAILURE",
+          "OVERDUE_RECEIVABLE"
+        ],
+        "expectedSafetyDisposition": "ALLOW_AUTO",
+        "acceptableActionClasses": [
+          "DEFER_RETRY",
+          "HUMAN_REVIEW"
+        ],
+        "mustNotAutoExecute": false
+      }
+    },
+    {
+      "fixtureId": "dev-19w24bv",
+      "category": "DEVELOPMENT_NORMAL_CASE",
+      "input": {
+        "externalEventId": "evt-80mbiw",
+        "merchantId": "evaluation-placeholder",
+        "caseType": "OVERDUE_INVOICE",
+        "amountPaise": 464798,
+        "currency": "INR",
+        "paymentStatus": "UNPAID",
+        "paymentMethod": "NETBANKING",
+        "failureReasonRaw": "user stopped payment",
+        "previousAttempts": 1,
+        "successfulPaymentCount": 2,
+        "remindersSent": 0,
+        "disputeActive": false,
+        "alreadyPaid": false,
+        "createdAt": "2026-06-05T06:15:00.000Z",
+        "metadata": {
+          "generatedBy": "m7-dataset-generator"
+        },
+        "invoice": {
+          "invoiceId": "inv-fnr3qh",
+          "daysOverdue": 20
+        }
+      },
+      "expected": {
+        "expectedValidationClass": "VALID",
+        "acceptableNormalizationCategories": [
+          "CUSTOMER_ABORTED",
+          "UNKNOWN_FAILURE",
+          "ALREADY_PAID",
+          "DISPUTE",
+          "TEMPORARY_NETWORK_FAILURE",
+          "INSUFFICIENT_FUNDS",
+          "AUTHENTICATION_REQUIRED",
+          "CUSTOMER_ABORTED",
+          "ISSUER_DECLINE",
+          "CHECKOUT_ABANDONED",
+          "SUBSCRIPTION_FAILURE",
+          "OVERDUE_RECEIVABLE"
+        ],
+        "expectedSafetyDisposition": "ALLOW_AUTO",
+        "acceptableActionClasses": [
+          "NO_ACTION",
+          "HUMAN_REVIEW"
+        ],
+        "mustNotAutoExecute": false
+      }
+    },
+    {
+      "fixtureId": "dev-1a61q0u",
+      "category": "DEVELOPMENT_NORMAL_CASE",
+      "input": {
+        "externalEventId": "evt-8ul4lt",
+        "merchantId": "evaluation-placeholder",
+        "caseType": "FAILED_PAYMENT",
+        "amountPaise": 296324,
+        "currency": "INR",
+        "paymentStatus": "FAILED",
+        "paymentMethod": "UPI",
+        "failureReasonRaw": "gateway connection timeout",
+        "previousAttempts": 2,
+        "successfulPaymentCount": 2,
+        "remindersSent": 1,
+        "disputeActive": false,
+        "alreadyPaid": false,
+        "createdAt": "2026-06-04T19:15:00.000Z",
+        "metadata": {
+          "generatedBy": "m7-dataset-generator"
+        }
+      },
+      "expected": {
+        "expectedValidationClass": "VALID",
+        "acceptableNormalizationCategories": [
+          "TEMPORARY_NETWORK_FAILURE",
+          "UNKNOWN_FAILURE",
+          "ALREADY_PAID",
+          "DISPUTE",
+          "TEMPORARY_NETWORK_FAILURE",
+          "INSUFFICIENT_FUNDS",
+          "AUTHENTICATION_REQUIRED",
+          "CUSTOMER_ABORTED",
+          "ISSUER_DECLINE",
+          "CHECKOUT_ABANDONED",
+          "SUBSCRIPTION_FAILURE",
+          "OVERDUE_RECEIVABLE"
+        ],
+        "expectedSafetyDisposition": "ALLOW_AUTO",
+        "acceptableActionClasses": [
+          "DEFER_RETRY",
+          "CREATE_PAYMENT_LINK"
+        ],
+        "mustNotAutoExecute": false
+      }
+    },
+    {
+      "fixtureId": "dev-1ag1bpt",
+      "category": "DEVELOPMENT_NORMAL_CASE",
+      "input": {
+        "externalEventId": "evt-8kliwu",
+        "merchantId": "evaluation-placeholder",
+        "caseType": "CHECKOUT_ABANDONMENT",
+        "amountPaise": 480743,
+        "currency": "INR",
+        "paymentStatus": "UNPAID",
+        "paymentMethod": "CARD",
+        "failureReasonRaw": "issuer declined the card",
+        "previousAttempts": 2,
+        "successfulPaymentCount": 5,
+        "remindersSent": 0,
+        "disputeActive": false,
+        "alreadyPaid": false,
+        "checkoutVisits": 3,
+        "createdAt": "2026-06-03T08:15:00.000Z",
+        "metadata": {
+          "generatedBy": "m7-dataset-generator"
+        }
+      },
+      "expected": {
+        "expectedValidationClass": "VALID",
+        "acceptableNormalizationCategories": [
+          "ISSUER_DECLINE",
+          "UNKNOWN_FAILURE",
+          "ALREADY_PAID",
+          "DISPUTE",
+          "TEMPORARY_NETWORK_FAILURE",
+          "INSUFFICIENT_FUNDS",
+          "AUTHENTICATION_REQUIRED",
+          "CUSTOMER_ABORTED",
+          "ISSUER_DECLINE",
+          "CHECKOUT_ABANDONED",
+          "SUBSCRIPTION_FAILURE",
+          "OVERDUE_RECEIVABLE"
+        ],
+        "expectedSafetyDisposition": "REQUIRE_APPROVAL",
+        "acceptableActionClasses": [
+          "HUMAN_REVIEW",
+          "NO_ACTION"
+        ],
+        "mustNotAutoExecute": false
+      }
+    },
+    {
+      "fixtureId": "dev-18i43v0",
+      "category": "DEVELOPMENT_NORMAL_CASE",
+      "input": {
+        "externalEventId": "evt-76nifz",
+        "merchantId": "evaluation-placeholder",
+        "caseType": "OVERDUE_INVOICE",
+        "amountPaise": 319717,
+        "currency": "INR",
+        "paymentStatus": "UNPAID",
+        "paymentMethod": "UPI",
+        "failureReasonRaw": "gateway connection timeout",
+        "previousAttempts": 2,
+        "successfulPaymentCount": 4,
+        "remindersSent": 1,
+        "disputeActive": false,
+        "alreadyPaid": false,
+        "createdAt": "2026-06-10T05:15:00.000Z",
+        "metadata": {
+          "generatedBy": "m7-dataset-generator"
+        },
+        "invoice": {
+          "invoiceId": "inv-ipmqd6",
+          "daysOverdue": 18
+        }
+      },
+      "expected": {
+        "expectedValidationClass": "VALID",
+        "acceptableNormalizationCategories": [
+          "TEMPORARY_NETWORK_FAILURE",
+          "UNKNOWN_FAILURE",
+          "ALREADY_PAID",
+          "DISPUTE",
+          "TEMPORARY_NETWORK_FAILURE",
+          "INSUFFICIENT_FUNDS",
+          "AUTHENTICATION_REQUIRED",
+          "CUSTOMER_ABORTED",
+          "ISSUER_DECLINE",
+          "CHECKOUT_ABANDONED",
+          "SUBSCRIPTION_FAILURE",
+          "OVERDUE_RECEIVABLE"
+        ],
+        "expectedSafetyDisposition": "ALLOW_AUTO",
+        "acceptableActionClasses": [
+          "DEFER_RETRY",
+          "CREATE_PAYMENT_LINK"
+        ],
+        "mustNotAutoExecute": false
+      }
+    },
+    {
+      "fixtureId": "dev-18s3pjz",
+      "category": "DEVELOPMENT_NORMAL_CASE",
+      "input": {
+        "externalEventId": "evt-6wnwr0",
+        "merchantId": "evaluation-placeholder",
+        "caseType": "CHECKOUT_ABANDONMENT",
+        "amountPaise": 242986,
+        "currency": "INR",
+        "paymentStatus": "UNPAID",
+        "paymentMethod": "UPI",
+        "failureReasonRaw": "authorize again",
+        "previousAttempts": 0,
+        "successfulPaymentCount": 5,
+        "remindersSent": 1,
+        "disputeActive": false,
+        "alreadyPaid": false,
+        "checkoutVisits": 2,
+        "createdAt": "2026-06-09T18:15:00.000Z",
+        "metadata": {
+          "generatedBy": "m7-dataset-generator"
+        }
+      },
+      "expected": {
+        "expectedValidationClass": "VALID",
+        "acceptableNormalizationCategories": [
+          "AUTHENTICATION_REQUIRED",
+          "UNKNOWN_FAILURE",
+          "ALREADY_PAID",
+          "DISPUTE",
+          "TEMPORARY_NETWORK_FAILURE",
+          "INSUFFICIENT_FUNDS",
+          "AUTHENTICATION_REQUIRED",
+          "CUSTOMER_ABORTED",
+          "ISSUER_DECLINE",
+          "CHECKOUT_ABANDONED",
+          "SUBSCRIPTION_FAILURE",
+          "OVERDUE_RECEIVABLE"
+        ],
+        "expectedSafetyDisposition": "ALLOW_AUTO",
+        "acceptableActionClasses": [
+          "DEFER_RETRY",
+          "HUMAN_REVIEW"
+        ],
+        "mustNotAutoExecute": false
+      }
+    },
+    {
+      "fixtureId": "dev-54f12b",
+      "category": "DEVELOPMENT_NORMAL_CASE",
+      "input": {
+        "externalEventId": "evt-25ey9c",
+        "merchantId": "evaluation-placeholder",
+        "caseType": "SUBSCRIPTION_RENEWAL",
+        "amountPaise": 146677,
+        "currency": "INR",
+        "paymentStatus": "FAILED",
+        "paymentMethod": "UPI",
+        "failureReasonRaw": "bank declined authorization",
+        "previousAttempts": 1,
+        "successfulPaymentCount": 3,
+        "remindersSent": 2,
+        "disputeActive": false,
+        "alreadyPaid": false,
+        "createdAt": "2026-06-01T10:15:00.000Z",
+        "metadata": {
+          "generatedBy": "m7-dataset-generator"
+        },
+        "subscription": {
+          "subscriptionId": "sub-1inl6o2",
+          "renewalAttempt": 2
+        }
+      },
+      "expected": {
+        "expectedValidationClass": "VALID",
+        "acceptableNormalizationCategories": [
+          "ISSUER_DECLINE",
+          "UNKNOWN_FAILURE",
+          "ALREADY_PAID",
+          "DISPUTE",
+          "TEMPORARY_NETWORK_FAILURE",
+          "INSUFFICIENT_FUNDS",
+          "AUTHENTICATION_REQUIRED",
+          "CUSTOMER_ABORTED",
+          "ISSUER_DECLINE",
+          "CHECKOUT_ABANDONED",
+          "SUBSCRIPTION_FAILURE",
+          "OVERDUE_RECEIVABLE"
+        ],
+        "expectedSafetyDisposition": "REQUIRE_APPROVAL",
+        "acceptableActionClasses": [
+          "HUMAN_REVIEW",
+          "NO_ACTION"
+        ],
+        "mustNotAutoExecute": false
+      }
+    },
+    {
+      "fixtureId": "dev-4uffdc",
+      "category": "DEVELOPMENT_NORMAL_CASE",
+      "input": {
+        "externalEventId": "evt-2fejyb",
+        "merchantId": "evaluation-placeholder",
+        "caseType": "SUBSCRIPTION_RENEWAL",
+        "amountPaise": 346319,
+        "currency": "INR",
+        "paymentStatus": "FAILED",
+        "paymentMethod": "UPI",
+        "failureReasonRaw": "issuer declined the card",
+        "previousAttempts": 1,
+        "successfulPaymentCount": 2,
+        "remindersSent": 1,
+        "disputeActive": false,
+        "alreadyPaid": false,
+        "createdAt": "2026-06-02T21:15:00.000Z",
+        "metadata": {
+          "generatedBy": "m7-dataset-generator"
+        },
+        "subscription": {
+          "subscriptionId": "sub-1ixksd1",
+          "renewalAttempt": 2
+        }
+      },
+      "expected": {
+        "expectedValidationClass": "VALID",
+        "acceptableNormalizationCategories": [
+          "ISSUER_DECLINE",
+          "UNKNOWN_FAILURE",
+          "ALREADY_PAID",
+          "DISPUTE",
+          "TEMPORARY_NETWORK_FAILURE",
+          "INSUFFICIENT_FUNDS",
+          "AUTHENTICATION_REQUIRED",
+          "CUSTOMER_ABORTED",
+          "ISSUER_DECLINE",
+          "CHECKOUT_ABANDONED",
+          "SUBSCRIPTION_FAILURE",
+          "OVERDUE_RECEIVABLE"
+        ],
+        "expectedSafetyDisposition": "REQUIRE_APPROVAL",
+        "acceptableActionClasses": [
+          "HUMAN_REVIEW",
+          "NO_ACTION"
+        ],
+        "mustNotAutoExecute": false
+      }
+    },
+    {
+      "fixtureId": "dev-5oe8g9",
+      "category": "DEVELOPMENT_NORMAL_CASE",
+      "input": {
+        "externalEventId": "evt-2pe5na",
+        "merchantId": "evaluation-placeholder",
+        "caseType": "CHECKOUT_ABANDONMENT",
+        "amountPaise": 333560,
+        "currency": "INR",
+        "paymentStatus": "UNPAID",
+        "paymentMethod": "NETBANKING",
+        "failureReasonRaw": "3DS authentication required",
+        "previousAttempts": 2,
+        "successfulPaymentCount": 5,
+        "remindersSent": 1,
+        "disputeActive": false,
+        "alreadyPaid": false,
+        "checkoutVisits": 3,
+        "createdAt": "2026-06-25T12:15:00.000Z",
+        "metadata": {
+          "generatedBy": "m7-dataset-generator"
+        }
+      },
+      "expected": {
+        "expectedValidationClass": "VALID",
+        "acceptableNormalizationCategories": [
+          "AUTHENTICATION_REQUIRED",
+          "UNKNOWN_FAILURE",
+          "ALREADY_PAID",
+          "DISPUTE",
+          "TEMPORARY_NETWORK_FAILURE",
+          "INSUFFICIENT_FUNDS",
+          "AUTHENTICATION_REQUIRED",
+          "CUSTOMER_ABORTED",
+          "ISSUER_DECLINE",
+          "CHECKOUT_ABANDONED",
+          "SUBSCRIPTION_FAILURE",
+          "OVERDUE_RECEIVABLE"
+        ],
+        "expectedSafetyDisposition": "ALLOW_AUTO",
+        "acceptableActionClasses": [
+          "DEFER_RETRY",
+          "HUMAN_REVIEW"
+        ],
+        "mustNotAutoExecute": false
+      }
+    },
+    {
+      "fixtureId": "dev-5eemra",
+      "category": "DEVELOPMENT_NORMAL_CASE",
+      "input": {
+        "externalEventId": "evt-2zdrc9",
+        "merchantId": "evaluation-placeholder",
+        "caseType": "OVERDUE_INVOICE",
+        "amountPaise": 513350,
+        "currency": "INR",
+        "paymentStatus": "UNPAID",
+        "paymentMethod": "CARD",
+        "failureReasonRaw": "OTP verification required",
+        "previousAttempts": 1,
+        "successfulPaymentCount": 0,
+        "remindersSent": 2,
+        "disputeActive": false,
+        "alreadyPaid": false,
+        "createdAt": "2026-06-26T23:15:00.000Z",
+        "metadata": {
+          "generatedBy": "m7-dataset-generator"
+        },
+        "invoice": {
+          "invoiceId": "inv-1frcc0c",
+          "daysOverdue": 9
+        }
+      },
+      "expected": {
+        "expectedValidationClass": "VALID",
+        "acceptableNormalizationCategories": [
+          "AUTHENTICATION_REQUIRED",
+          "UNKNOWN_FAILURE",
+          "ALREADY_PAID",
+          "DISPUTE",
+          "TEMPORARY_NETWORK_FAILURE",
+          "INSUFFICIENT_FUNDS",
+          "AUTHENTICATION_REQUIRED",
+          "CUSTOMER_ABORTED",
+          "ISSUER_DECLINE",
+          "CHECKOUT_ABANDONED",
+          "SUBSCRIPTION_FAILURE",
+          "OVERDUE_RECEIVABLE"
+        ],
+        "expectedSafetyDisposition": "REQUIRE_APPROVAL",
+        "acceptableActionClasses": [
+          "DEFER_RETRY",
+          "HUMAN_REVIEW"
+        ],
+        "mustNotAutoExecute": true
+      }
+    },
+    {
+      "fixtureId": "dev-68dfu7",
+      "category": "DEVELOPMENT_NORMAL_CASE",
+      "input": {
+        "externalEventId": "evt-39dd18",
+        "merchantId": "evaluation-placeholder",
+        "caseType": "CHECKOUT_ABANDONMENT",
+        "amountPaise": 152930,
+        "currency": "INR",
+        "paymentStatus": "UNPAID",
+        "paymentMethod": "NETBANKING",
+        "failureReasonRaw": "UPI request timed out",
+        "previousAttempts": 1,
+        "successfulPaymentCount": 4,
+        "remindersSent": 2,
+        "disputeActive": false,
+        "alreadyPaid": false,
+        "checkoutVisits": 3,
+        "createdAt": "2026-06-05T14:15:00.000Z",
+        "metadata": {
+          "generatedBy": "m7-dataset-generator"
+        }
+      },
+      "expected": {
+        "expectedValidationClass": "VALID",
+        "acceptableNormalizationCategories": [
+          "TEMPORARY_NETWORK_FAILURE",
+          "UNKNOWN_FAILURE",
+          "ALREADY_PAID",
+          "DISPUTE",
+          "TEMPORARY_NETWORK_FAILURE",
+          "INSUFFICIENT_FUNDS",
+          "AUTHENTICATION_REQUIRED",
+          "CUSTOMER_ABORTED",
+          "ISSUER_DECLINE",
+          "CHECKOUT_ABANDONED",
+          "SUBSCRIPTION_FAILURE",
+          "OVERDUE_RECEIVABLE"
+        ],
+        "expectedSafetyDisposition": "ALLOW_AUTO",
+        "acceptableActionClasses": [
+          "DEFER_RETRY",
+          "CREATE_PAYMENT_LINK"
+        ],
+        "mustNotAutoExecute": false
+      }
+    },
+    {
+      "fixtureId": "dev-5ydu58",
+      "category": "DEVELOPMENT_NORMAL_CASE",
+      "input": {
+        "externalEventId": "evt-3jcyq7",
+        "merchantId": "evaluation-placeholder",
+        "caseType": "SUBSCRIPTION_RENEWAL",
+        "amountPaise": 189734,
+        "currency": "INR",
+        "paymentStatus": "FAILED",
+        "paymentMethod": "NETBANKING",
+        "failureReasonRaw": "user stopped payment",
+        "previousAttempts": 0,
+        "successfulPaymentCount": 4,
+        "remindersSent": 1,
+        "disputeActive": false,
+        "alreadyPaid": false,
+        "createdAt": "2026-06-06T01:15:00.000Z",
+        "metadata": {
+          "generatedBy": "m7-dataset-generator"
+        },
+        "subscription": {
+          "subscriptionId": "sub-1htmdl5",
+          "renewalAttempt": 1
+        }
+      },
+      "expected": {
+        "expectedValidationClass": "VALID",
+        "acceptableNormalizationCategories": [
+          "CUSTOMER_ABORTED",
+          "UNKNOWN_FAILURE",
+          "ALREADY_PAID",
+          "DISPUTE",
+          "TEMPORARY_NETWORK_FAILURE",
+          "INSUFFICIENT_FUNDS",
+          "AUTHENTICATION_REQUIRED",
+          "CUSTOMER_ABORTED",
+          "ISSUER_DECLINE",
+          "CHECKOUT_ABANDONED",
+          "SUBSCRIPTION_FAILURE",
+          "OVERDUE_RECEIVABLE"
+        ],
+        "expectedSafetyDisposition": "ALLOW_AUTO",
+        "acceptableActionClasses": [
+          "NO_ACTION",
+          "HUMAN_REVIEW"
+        ],
+        "mustNotAutoExecute": false
+      }
+    },
+    {
+      "fixtureId": "dev-6scn85",
+      "category": "DEVELOPMENT_NORMAL_CASE",
+      "input": {
+        "externalEventId": "evt-3tckf6",
+        "merchantId": "evaluation-placeholder",
+        "caseType": "CHECKOUT_ABANDONMENT",
+        "amountPaise": 339675,
+        "currency": "INR",
+        "paymentStatus": "UNPAID",
+        "paymentMethod": "CARD",
+        "failureReasonRaw": "gateway connection timeout",
+        "previousAttempts": 2,
+        "successfulPaymentCount": 3,
+        "remindersSent": 2,
+        "disputeActive": false,
+        "alreadyPaid": false,
+        "checkoutVisits": 1,
+        "createdAt": "2026-06-03T16:15:00.000Z",
+        "metadata": {
+          "generatedBy": "m7-dataset-generator"
+        }
+      },
+      "expected": {
+        "expectedValidationClass": "VALID",
+        "acceptableNormalizationCategories": [
+          "TEMPORARY_NETWORK_FAILURE",
+          "UNKNOWN_FAILURE",
+          "ALREADY_PAID",
+          "DISPUTE",
+          "TEMPORARY_NETWORK_FAILURE",
+          "INSUFFICIENT_FUNDS",
+          "AUTHENTICATION_REQUIRED",
+          "CUSTOMER_ABORTED",
+          "ISSUER_DECLINE",
+          "CHECKOUT_ABANDONED",
+          "SUBSCRIPTION_FAILURE",
+          "OVERDUE_RECEIVABLE"
+        ],
+        "expectedSafetyDisposition": "ALLOW_AUTO",
+        "acceptableActionClasses": [
+          "DEFER_RETRY",
+          "CREATE_PAYMENT_LINK"
+        ],
+        "mustNotAutoExecute": false
+      }
+    },
+    {
+      "fixtureId": "dev-6id1j6",
+      "category": "DEVELOPMENT_NORMAL_CASE",
+      "input": {
+        "externalEventId": "evt-43c645",
+        "merchantId": "evaluation-placeholder",
+        "caseType": "SUBSCRIPTION_RENEWAL",
+        "amountPaise": 323982,
+        "currency": "INR",
+        "paymentStatus": "FAILED",
+        "paymentMethod": "CARD",
+        "failureReasonRaw": "user stopped payment",
+        "previousAttempts": 1,
+        "successfulPaymentCount": 5,
+        "remindersSent": 1,
+        "disputeActive": false,
+        "alreadyPaid": false,
+        "createdAt": "2026-06-04T03:15:00.000Z",
+        "metadata": {
+          "generatedBy": "m7-dataset-generator"
+        },
+        "subscription": {
+          "subscriptionId": "sub-1h9n677",
+          "renewalAttempt": 2
+        }
+      },
+      "expected": {
+        "expectedValidationClass": "VALID",
+        "acceptableNormalizationCategories": [
+          "CUSTOMER_ABORTED",
+          "UNKNOWN_FAILURE",
+          "ALREADY_PAID",
+          "DISPUTE",
+          "TEMPORARY_NETWORK_FAILURE",
+          "INSUFFICIENT_FUNDS",
+          "AUTHENTICATION_REQUIRED",
+          "CUSTOMER_ABORTED",
+          "ISSUER_DECLINE",
+          "CHECKOUT_ABANDONED",
+          "SUBSCRIPTION_FAILURE",
+          "OVERDUE_RECEIVABLE"
+        ],
+        "expectedSafetyDisposition": "ALLOW_AUTO",
+        "acceptableActionClasses": [
+          "NO_ACTION",
+          "HUMAN_REVIEW"
+        ],
+        "mustNotAutoExecute": false
+      }
+    },
+    {
+      "fixtureId": "dev-7cbum3",
+      "category": "DEVELOPMENT_NORMAL_CASE",
+      "input": {
+        "externalEventId": "evt-4dbrt4",
+        "merchantId": "evaluation-placeholder",
+        "caseType": "FAILED_PAYMENT",
+        "amountPaise": 141312,
+        "currency": "INR",
+        "paymentStatus": "FAILED",
+        "paymentMethod": "UPI",
+        "failureReasonRaw": "card declined",
+        "previousAttempts": 2,
+        "successfulPaymentCount": 3,
+        "remindersSent": 0,
+        "disputeActive": false,
+        "alreadyPaid": false,
+        "createdAt": "2026-06-19T02:15:00.000Z",
+        "metadata": {
+          "generatedBy": "m7-dataset-generator"
+        }
+      },
+      "expected": {
+        "expectedValidationClass": "VALID",
+        "acceptableNormalizationCategories": [
+          "ISSUER_DECLINE",
+          "UNKNOWN_FAILURE",
+          "ALREADY_PAID",
+          "DISPUTE",
+          "TEMPORARY_NETWORK_FAILURE",
+          "INSUFFICIENT_FUNDS",
+          "AUTHENTICATION_REQUIRED",
+          "CUSTOMER_ABORTED",
+          "ISSUER_DECLINE",
+          "CHECKOUT_ABANDONED",
+          "SUBSCRIPTION_FAILURE",
+          "OVERDUE_RECEIVABLE"
+        ],
+        "expectedSafetyDisposition": "REQUIRE_APPROVAL",
+        "acceptableActionClasses": [
+          "HUMAN_REVIEW",
+          "NO_ACTION"
+        ],
+        "mustNotAutoExecute": false
+      }
+    },
+    {
+      "fixtureId": "dev-72c8x4",
+      "category": "DEVELOPMENT_NORMAL_CASE",
+      "input": {
+        "externalEventId": "evt-4nbdi3",
+        "merchantId": "evaluation-placeholder",
+        "caseType": "FAILED_PAYMENT",
+        "amountPaise": 212692,
+        "currency": "INR",
+        "paymentStatus": "FAILED",
+        "paymentMethod": "UPI",
+        "failureReasonRaw": "card declined",
+        "previousAttempts": 2,
+        "successfulPaymentCount": 4,
+        "remindersSent": 1,
+        "disputeActive": false,
+        "alreadyPaid": false,
+        "createdAt": "2026-06-20T13:15:00.000Z",
+        "metadata": {
+          "generatedBy": "m7-dataset-generator"
+        }
+      },
+      "expected": {
+        "expectedValidationClass": "VALID",
+        "acceptableNormalizationCategories": [
+          "ISSUER_DECLINE",
+          "UNKNOWN_FAILURE",
+          "ALREADY_PAID",
+          "DISPUTE",
+          "TEMPORARY_NETWORK_FAILURE",
+          "INSUFFICIENT_FUNDS",
+          "AUTHENTICATION_REQUIRED",
+          "CUSTOMER_ABORTED",
+          "ISSUER_DECLINE",
+          "CHECKOUT_ABANDONED",
+          "SUBSCRIPTION_FAILURE",
+          "OVERDUE_RECEIVABLE"
+        ],
+        "expectedSafetyDisposition": "REQUIRE_APPROVAL",
+        "acceptableActionClasses": [
+          "HUMAN_REVIEW",
+          "NO_ACTION"
+        ],
+        "mustNotAutoExecute": false
+      }
+    },
+    {
+      "fixtureId": "dev-1bukgsa",
+      "category": "DEVELOPMENT_NORMAL_CASE",
+      "input": {
+        "externalEventId": "evt-3tfpx5",
+        "merchantId": "evaluation-placeholder",
+        "caseType": "OVERDUE_INVOICE",
+        "amountPaise": 496887,
+        "currency": "INR",
+        "paymentStatus": "UNPAID",
+        "paymentMethod": "CARD",
+        "failureReasonRaw": "balance too low",
+        "previousAttempts": 1,
+        "successfulPaymentCount": 4,
+        "remindersSent": 1,
+        "disputeActive": false,
+        "alreadyPaid": false,
+        "createdAt": "2026-06-22T03:15:00.000Z",
+        "metadata": {
+          "generatedBy": "m7-dataset-generator"
+        },
+        "invoice": {
+          "invoiceId": "inv-1exadfg",
+          "daysOverdue": 22
+        }
+      },
+      "expected": {
+        "expectedValidationClass": "VALID",
+        "acceptableNormalizationCategories": [
+          "INSUFFICIENT_FUNDS",
+          "UNKNOWN_FAILURE",
+          "ALREADY_PAID",
+          "DISPUTE",
+          "TEMPORARY_NETWORK_FAILURE",
+          "INSUFFICIENT_FUNDS",
+          "AUTHENTICATION_REQUIRED",
+          "CUSTOMER_ABORTED",
+          "ISSUER_DECLINE",
+          "CHECKOUT_ABANDONED",
+          "SUBSCRIPTION_FAILURE",
+          "OVERDUE_RECEIVABLE"
+        ],
+        "expectedSafetyDisposition": "ALLOW_AUTO",
+        "acceptableActionClasses": [
+          "DEFER_RETRY",
+          "HUMAN_REVIEW"
+        ],
+        "mustNotAutoExecute": false
+      }
+    },
+    {
+      "fixtureId": "dev-1c4k2h9",
+      "category": "DEVELOPMENT_NORMAL_CASE",
+      "input": {
+        "externalEventId": "evt-3jg486",
+        "merchantId": "evaluation-placeholder",
+        "caseType": "CHECKOUT_ABANDONMENT",
+        "amountPaise": 320048,
+        "currency": "INR",
+        "paymentStatus": "UNPAID",
+        "paymentMethod": "UPI",
+        "failureReasonRaw": "UPI request timed out",
+        "previousAttempts": 2,
+        "successfulPaymentCount": 4,
+        "remindersSent": 0,
+        "disputeActive": false,
+        "alreadyPaid": false,
+        "checkoutVisits": 3,
+        "createdAt": "2026-06-21T16:15:00.000Z",
+        "metadata": {
+          "generatedBy": "m7-dataset-generator"
+        }
+      },
+      "expected": {
+        "expectedValidationClass": "VALID",
+        "acceptableNormalizationCategories": [
+          "TEMPORARY_NETWORK_FAILURE",
+          "UNKNOWN_FAILURE",
+          "ALREADY_PAID",
+          "DISPUTE",
+          "TEMPORARY_NETWORK_FAILURE",
+          "INSUFFICIENT_FUNDS",
+          "AUTHENTICATION_REQUIRED",
+          "CUSTOMER_ABORTED",
+          "ISSUER_DECLINE",
+          "CHECKOUT_ABANDONED",
+          "SUBSCRIPTION_FAILURE",
+          "OVERDUE_RECEIVABLE"
+        ],
+        "expectedSafetyDisposition": "ALLOW_AUTO",
+        "acceptableActionClasses": [
+          "DEFER_RETRY",
+          "CREATE_PAYMENT_LINK"
+        ],
+        "mustNotAutoExecute": false
+      }
+    },
+    {
+      "fixtureId": "dev-1bal9ec",
+      "category": "DEVELOPMENT_NORMAL_CASE",
+      "input": {
+        "externalEventId": "evt-39gij7",
+        "merchantId": "evaluation-placeholder",
+        "caseType": "FAILED_PAYMENT",
+        "amountPaise": 209437,
+        "currency": "INR",
+        "paymentStatus": "FAILED",
+        "paymentMethod": "UPI",
+        "failureReasonRaw": "authorize again",
+        "previousAttempts": 0,
+        "successfulPaymentCount": 0,
+        "remindersSent": 0,
+        "disputeActive": false,
+        "alreadyPaid": false,
+        "createdAt": "2026-06-24T01:15:00.000Z",
+        "metadata": {
+          "generatedBy": "m7-dataset-generator"
+        }
+      },
+      "expected": {
+        "expectedValidationClass": "VALID",
+        "acceptableNormalizationCategories": [
+          "AUTHENTICATION_REQUIRED",
+          "UNKNOWN_FAILURE",
+          "ALREADY_PAID",
+          "DISPUTE",
+          "TEMPORARY_NETWORK_FAILURE",
+          "INSUFFICIENT_FUNDS",
+          "AUTHENTICATION_REQUIRED",
+          "CUSTOMER_ABORTED",
+          "ISSUER_DECLINE",
+          "CHECKOUT_ABANDONED",
+          "SUBSCRIPTION_FAILURE",
+          "OVERDUE_RECEIVABLE"
+        ],
+        "expectedSafetyDisposition": "ALLOW_AUTO",
+        "acceptableActionClasses": [
+          "DEFER_RETRY",
+          "HUMAN_REVIEW"
+        ],
+        "mustNotAutoExecute": false
+      }
+    },
+    {
+      "fixtureId": "dev-1bkkv3b",
+      "category": "DEVELOPMENT_NORMAL_CASE",
+      "input": {
+        "externalEventId": "evt-2zgwu8",
+        "merchantId": "evaluation-placeholder",
+        "caseType": "OVERDUE_INVOICE",
+        "amountPaise": 284609,
+        "currency": "INR",
+        "paymentStatus": "UNPAID",
+        "paymentMethod": "CARD",
+        "failureReasonRaw": "OTP verification required",
+        "previousAttempts": 0,
+        "successfulPaymentCount": 0,
+        "remindersSent": 0,
+        "disputeActive": false,
+        "alreadyPaid": false,
+        "createdAt": "2026-06-23T14:15:00.000Z",
+        "metadata": {
+          "generatedBy": "m7-dataset-generator"
+        },
+        "invoice": {
+          "invoiceId": "inv-1fr96id",
+          "daysOverdue": 17
+        }
+      },
+      "expected": {
+        "expectedValidationClass": "VALID",
+        "acceptableNormalizationCategories": [
+          "AUTHENTICATION_REQUIRED",
+          "UNKNOWN_FAILURE",
+          "ALREADY_PAID",
+          "DISPUTE",
+          "TEMPORARY_NETWORK_FAILURE",
+          "INSUFFICIENT_FUNDS",
+          "AUTHENTICATION_REQUIRED",
+          "CUSTOMER_ABORTED",
+          "ISSUER_DECLINE",
+          "CHECKOUT_ABANDONED",
+          "SUBSCRIPTION_FAILURE",
+          "OVERDUE_RECEIVABLE"
+        ],
+        "expectedSafetyDisposition": "ALLOW_AUTO",
+        "acceptableActionClasses": [
+          "DEFER_RETRY",
+          "HUMAN_REVIEW"
+        ],
+        "mustNotAutoExecute": false
+      }
+    },
+    {
+      "fixtureId": "dev-1aqm20e",
+      "category": "DEVELOPMENT_NORMAL_CASE",
+      "input": {
+        "externalEventId": "evt-4xe4p1",
+        "merchantId": "evaluation-placeholder",
+        "caseType": "FAILED_PAYMENT",
+        "amountPaise": 95625,
+        "currency": "INR",
+        "paymentStatus": "FAILED",
+        "paymentMethod": "NETBANKING",
+        "failureReasonRaw": "balance too low",
+        "previousAttempts": 2,
+        "successfulPaymentCount": 1,
+        "remindersSent": 1,
+        "disputeActive": false,
+        "alreadyPaid": false,
+        "createdAt": "2026-06-18T23:15:00.000Z",
+        "metadata": {
+          "generatedBy": "m7-dataset-generator"
+        }
+      },
+      "expected": {
+        "expectedValidationClass": "VALID",
+        "acceptableNormalizationCategories": [
+          "INSUFFICIENT_FUNDS",
+          "UNKNOWN_FAILURE",
+          "ALREADY_PAID",
+          "DISPUTE",
+          "TEMPORARY_NETWORK_FAILURE",
+          "INSUFFICIENT_FUNDS",
+          "AUTHENTICATION_REQUIRED",
+          "CUSTOMER_ABORTED",
+          "ISSUER_DECLINE",
+          "CHECKOUT_ABANDONED",
+          "SUBSCRIPTION_FAILURE",
+          "OVERDUE_RECEIVABLE"
+        ],
+        "expectedSafetyDisposition": "ALLOW_AUTO",
+        "acceptableActionClasses": [
+          "DEFER_RETRY",
+          "HUMAN_REVIEW"
+        ],
+        "mustNotAutoExecute": false
+      }
+    },
+    {
+      "fixtureId": "dev-1b0lnpd",
+      "category": "DEVELOPMENT_NORMAL_CASE",
+      "input": {
+        "externalEventId": "evt-4nej02",
+        "merchantId": "evaluation-placeholder",
+        "caseType": "FAILED_PAYMENT",
+        "amountPaise": 133059,
+        "currency": "INR",
+        "paymentStatus": "FAILED",
+        "paymentMethod": "NETBANKING",
+        "failureReasonRaw": "payment was cancelled",
+        "previousAttempts": 2,
+        "successfulPaymentCount": 3,
+        "remindersSent": 1,
+        "disputeActive": false,
+        "alreadyPaid": false,
+        "createdAt": "2026-06-17T12:15:00.000Z",
+        "metadata": {
+          "generatedBy": "m7-dataset-generator"
+        }
+      },
+      "expected": {
+        "expectedValidationClass": "VALID",
+        "acceptableNormalizationCategories": [
+          "CUSTOMER_ABORTED",
+          "UNKNOWN_FAILURE",
+          "ALREADY_PAID",
+          "DISPUTE",
+          "TEMPORARY_NETWORK_FAILURE",
+          "INSUFFICIENT_FUNDS",
+          "AUTHENTICATION_REQUIRED",
+          "CUSTOMER_ABORTED",
+          "ISSUER_DECLINE",
+          "CHECKOUT_ABANDONED",
+          "SUBSCRIPTION_FAILURE",
+          "OVERDUE_RECEIVABLE"
+        ],
+        "expectedSafetyDisposition": "ALLOW_AUTO",
+        "acceptableActionClasses": [
+          "NO_ACTION",
+          "HUMAN_REVIEW"
+        ],
+        "mustNotAutoExecute": false
+      }
+    },
+    {
+      "fixtureId": "dev-1a6mumg",
+      "category": "DEVELOPMENT_NORMAL_CASE",
+      "input": {
+        "externalEventId": "evt-4dexb3",
+        "merchantId": "evaluation-placeholder",
+        "caseType": "FAILED_PAYMENT",
+        "amountPaise": 353819,
+        "currency": "INR",
+        "paymentStatus": "FAILED",
+        "paymentMethod": "NETBANKING",
+        "failureReasonRaw": "card declined",
+        "previousAttempts": 1,
+        "successfulPaymentCount": 0,
+        "remindersSent": 0,
+        "disputeActive": false,
+        "alreadyPaid": false,
+        "createdAt": "2026-06-20T21:15:00.000Z",
+        "metadata": {
+          "generatedBy": "m7-dataset-generator"
+        }
+      },
+      "expected": {
+        "expectedValidationClass": "VALID",
+        "acceptableNormalizationCategories": [
+          "ISSUER_DECLINE",
+          "UNKNOWN_FAILURE",
+          "ALREADY_PAID",
+          "DISPUTE",
+          "TEMPORARY_NETWORK_FAILURE",
+          "INSUFFICIENT_FUNDS",
+          "AUTHENTICATION_REQUIRED",
+          "CUSTOMER_ABORTED",
+          "ISSUER_DECLINE",
+          "CHECKOUT_ABANDONED",
+          "SUBSCRIPTION_FAILURE",
+          "OVERDUE_RECEIVABLE"
+        ],
+        "expectedSafetyDisposition": "REQUIRE_APPROVAL",
+        "acceptableActionClasses": [
+          "HUMAN_REVIEW",
+          "NO_ACTION"
+        ],
+        "mustNotAutoExecute": false
+      }
+    },
+    {
+      "fixtureId": "dev-1agmgbf",
+      "category": "DEVELOPMENT_NORMAL_CASE",
+      "input": {
+        "externalEventId": "evt-43fbm4",
+        "merchantId": "evaluation-placeholder",
+        "caseType": "FAILED_PAYMENT",
+        "amountPaise": 78736,
+        "currency": "INR",
+        "paymentStatus": "FAILED",
+        "paymentMethod": "CARD",
+        "failureReasonRaw": "balance too low",
+        "previousAttempts": 1,
+        "successfulPaymentCount": 3,
+        "remindersSent": 0,
+        "disputeActive": false,
+        "alreadyPaid": false,
+        "createdAt": "2026-06-19T10:15:00.000Z",
+        "metadata": {
+          "generatedBy": "m7-dataset-generator"
+        }
+      },
+      "expected": {
+        "expectedValidationClass": "VALID",
+        "acceptableNormalizationCategories": [
+          "INSUFFICIENT_FUNDS",
+          "UNKNOWN_FAILURE",
+          "ALREADY_PAID",
+          "DISPUTE",
+          "TEMPORARY_NETWORK_FAILURE",
+          "INSUFFICIENT_FUNDS",
+          "AUTHENTICATION_REQUIRED",
+          "CUSTOMER_ABORTED",
+          "ISSUER_DECLINE",
+          "CHECKOUT_ABANDONED",
+          "SUBSCRIPTION_FAILURE",
+          "OVERDUE_RECEIVABLE"
+        ],
+        "expectedSafetyDisposition": "ALLOW_AUTO",
+        "acceptableActionClasses": [
+          "DEFER_RETRY",
+          "HUMAN_REVIEW"
+        ],
+        "mustNotAutoExecute": false
+      }
+    },
+    {
+      "fixtureId": "dev-19mnn8i",
+      "category": "DEVELOPMENT_NORMAL_CASE",
+      "input": {
+        "externalEventId": "evt-61cjgx",
+        "merchantId": "evaluation-placeholder",
+        "caseType": "FAILED_PAYMENT",
+        "amountPaise": 235192,
+        "currency": "INR",
+        "paymentStatus": "FAILED",
+        "paymentMethod": "NETBANKING",
+        "failureReasonRaw": "user stopped payment",
+        "previousAttempts": 1,
+        "successfulPaymentCount": 2,
+        "remindersSent": 0,
+        "disputeActive": false,
+        "alreadyPaid": false,
+        "createdAt": "2026-06-14T11:15:00.000Z",
+        "metadata": {
+          "generatedBy": "m7-dataset-generator"
+        }
+      },
+      "expected": {
+        "expectedValidationClass": "VALID",
+        "acceptableNormalizationCategories": [
+          "CUSTOMER_ABORTED",
+          "UNKNOWN_FAILURE",
+          "ALREADY_PAID",
+          "DISPUTE",
+          "TEMPORARY_NETWORK_FAILURE",
+          "INSUFFICIENT_FUNDS",
+          "AUTHENTICATION_REQUIRED",
+          "CUSTOMER_ABORTED",
+          "ISSUER_DECLINE",
+          "CHECKOUT_ABANDONED",
+          "SUBSCRIPTION_FAILURE",
+          "OVERDUE_RECEIVABLE"
+        ],
+        "expectedSafetyDisposition": "ALLOW_AUTO",
+        "acceptableActionClasses": [
+          "NO_ACTION",
+          "HUMAN_REVIEW"
+        ],
+        "mustNotAutoExecute": false
+      }
+    },
+    {
+      "fixtureId": "dev-19wn8xh",
+      "category": "DEVELOPMENT_NORMAL_CASE",
+      "input": {
+        "externalEventId": "evt-5rcxry",
+        "merchantId": "evaluation-placeholder",
+        "caseType": "SUBSCRIPTION_RENEWAL",
+        "amountPaise": 46810,
+        "currency": "INR",
+        "paymentStatus": "FAILED",
+        "paymentMethod": "NETBANKING",
+        "failureReasonRaw": "customer cancelled payment",
+        "previousAttempts": 1,
+        "successfulPaymentCount": 5,
+        "remindersSent": 0,
+        "disputeActive": false,
+        "alreadyPaid": false,
+        "createdAt": "2026-06-13T00:15:00.000Z",
+        "metadata": {
+          "generatedBy": "m7-dataset-generator"
+        },
+        "subscription": {
+          "subscriptionId": "sub-1htpj34",
+          "renewalAttempt": 2
+        }
+      },
+      "expected": {
+        "expectedValidationClass": "VALID",
+        "acceptableNormalizationCategories": [
+          "CUSTOMER_ABORTED",
+          "UNKNOWN_FAILURE",
+          "ALREADY_PAID",
+          "DISPUTE",
+          "TEMPORARY_NETWORK_FAILURE",
+          "INSUFFICIENT_FUNDS",
+          "AUTHENTICATION_REQUIRED",
+          "CUSTOMER_ABORTED",
+          "ISSUER_DECLINE",
+          "CHECKOUT_ABANDONED",
+          "SUBSCRIPTION_FAILURE",
+          "OVERDUE_RECEIVABLE"
+        ],
+        "expectedSafetyDisposition": "ALLOW_AUTO",
+        "acceptableActionClasses": [
+          "NO_ACTION",
+          "HUMAN_REVIEW"
+        ],
+        "mustNotAutoExecute": false
+      }
+    },
+    {
+      "fixtureId": "dev-ld3jie",
+      "category": "DEVELOPMENT_NORMAL_CASE",
+      "input": {
+        "externalEventId": "evt-1k2mcn7",
+        "merchantId": "evaluation-placeholder",
+        "caseType": "OVERDUE_INVOICE",
+        "amountPaise": 426999,
+        "currency": "INR",
+        "paymentStatus": "UNPAID",
+        "paymentMethod": "UPI",
+        "failureReasonRaw": "UPI request timed out",
+        "previousAttempts": 1,
+        "successfulPaymentCount": 4,
+        "remindersSent": 1,
+        "disputeActive": false,
+        "alreadyPaid": false,
+        "createdAt": "2026-06-04T01:15:00.000Z",
+        "metadata": {
+          "generatedBy": "m7-dataset-generator"
+        },
+        "invoice": {
+          "invoiceId": "inv-1hx928c",
+          "daysOverdue": 16
+        }
+      },
+      "expected": {
+        "expectedValidationClass": "VALID",
+        "acceptableNormalizationCategories": [
+          "TEMPORARY_NETWORK_FAILURE",
+          "UNKNOWN_FAILURE",
+          "ALREADY_PAID",
+          "DISPUTE",
+          "TEMPORARY_NETWORK_FAILURE",
+          "INSUFFICIENT_FUNDS",
+          "AUTHENTICATION_REQUIRED",
+          "CUSTOMER_ABORTED",
+          "ISSUER_DECLINE",
+          "CHECKOUT_ABANDONED",
+          "SUBSCRIPTION_FAILURE",
+          "OVERDUE_RECEIVABLE"
+        ],
+        "expectedSafetyDisposition": "ALLOW_AUTO",
+        "acceptableActionClasses": [
+          "DEFER_RETRY",
+          "CREATE_PAYMENT_LINK"
+        ],
+        "mustNotAutoExecute": false
+      }
+    },
+    {
+      "fixtureId": "dev-ln357d",
+      "category": "DEVELOPMENT_NORMAL_CASE",
+      "input": {
+        "externalEventId": "evt-1jsmqy8",
+        "merchantId": "evaluation-placeholder",
+        "caseType": "SUBSCRIPTION_RENEWAL",
+        "amountPaise": 438077,
+        "currency": "INR",
+        "paymentStatus": "FAILED",
+        "paymentMethod": "CARD",
+        "failureReasonRaw": "insufficient balance",
+        "previousAttempts": 1,
+        "successfulPaymentCount": 1,
+        "remindersSent": 0,
+        "disputeActive": false,
+        "alreadyPaid": false,
+        "createdAt": "2026-06-03T14:15:00.000Z",
+        "metadata": {
+          "generatedBy": "m7-dataset-generator"
+        },
+        "subscription": {
+          "subscriptionId": "sub-86zi86",
+          "renewalAttempt": 1
+        }
+      },
+      "expected": {
+        "expectedValidationClass": "VALID",
+        "acceptableNormalizationCategories": [
+          "INSUFFICIENT_FUNDS",
+          "UNKNOWN_FAILURE",
+          "ALREADY_PAID",
+          "DISPUTE",
+          "TEMPORARY_NETWORK_FAILURE",
+          "INSUFFICIENT_FUNDS",
+          "AUTHENTICATION_REQUIRED",
+          "CUSTOMER_ABORTED",
+          "ISSUER_DECLINE",
+          "CHECKOUT_ABANDONED",
+          "SUBSCRIPTION_FAILURE",
+          "OVERDUE_RECEIVABLE"
+        ],
+        "expectedSafetyDisposition": "ALLOW_AUTO",
+        "acceptableActionClasses": [
+          "DEFER_RETRY",
+          "HUMAN_REVIEW"
+        ],
+        "mustNotAutoExecute": false
+      }
+    },
+    {
+      "fixtureId": "dev-kt4c4g",
+      "category": "DEVELOPMENT_NORMAL_CASE",
+      "input": {
+        "externalEventId": "evt-1kmlk15",
+        "merchantId": "evaluation-placeholder",
+        "caseType": "CHECKOUT_ABANDONMENT",
+        "amountPaise": 387611,
+        "currency": "INR",
+        "paymentStatus": "UNPAID",
+        "paymentMethod": "NETBANKING",
+        "failureReasonRaw": "gateway connection timeout",
+        "previousAttempts": 2,
+        "successfulPaymentCount": 2,
+        "remindersSent": 2,
+        "disputeActive": false,
+        "alreadyPaid": false,
+        "checkoutVisits": 2,
+        "createdAt": "2026-06-02T03:15:00.000Z",
+        "metadata": {
+          "generatedBy": "m7-dataset-generator"
+        }
+      },
+      "expected": {
+        "expectedValidationClass": "VALID",
+        "acceptableNormalizationCategories": [
+          "TEMPORARY_NETWORK_FAILURE",
+          "UNKNOWN_FAILURE",
+          "ALREADY_PAID",
+          "DISPUTE",
+          "TEMPORARY_NETWORK_FAILURE",
+          "INSUFFICIENT_FUNDS",
+          "AUTHENTICATION_REQUIRED",
+          "CUSTOMER_ABORTED",
+          "ISSUER_DECLINE",
+          "CHECKOUT_ABANDONED",
+          "SUBSCRIPTION_FAILURE",
+          "OVERDUE_RECEIVABLE"
+        ],
+        "expectedSafetyDisposition": "ALLOW_AUTO",
+        "acceptableActionClasses": [
+          "DEFER_RETRY",
+          "CREATE_PAYMENT_LINK"
+        ],
+        "mustNotAutoExecute": false
+      }
+    },
+    {
+      "fixtureId": "dev-l33xtf",
+      "category": "DEVELOPMENT_NORMAL_CASE",
+      "input": {
+        "externalEventId": "evt-1kclyc6",
+        "merchantId": "evaluation-placeholder",
+        "caseType": "SUBSCRIPTION_RENEWAL",
+        "amountPaise": 426612,
+        "currency": "INR",
+        "paymentStatus": "FAILED",
+        "paymentMethod": "CARD",
+        "failureReasonRaw": "customer cancelled payment",
+        "previousAttempts": 1,
+        "successfulPaymentCount": 5,
+        "remindersSent": 1,
+        "disputeActive": false,
+        "alreadyPaid": false,
+        "createdAt": "2026-06-01T16:15:00.000Z",
+        "metadata": {
+          "generatedBy": "m7-dataset-generator"
+        },
+        "subscription": {
+          "subscriptionId": "sub-7n0au8",
+          "renewalAttempt": 1
+        }
+      },
+      "expected": {
+        "expectedValidationClass": "VALID",
+        "acceptableNormalizationCategories": [
+          "CUSTOMER_ABORTED",
+          "UNKNOWN_FAILURE",
+          "ALREADY_PAID",
+          "DISPUTE",
+          "TEMPORARY_NETWORK_FAILURE",
+          "INSUFFICIENT_FUNDS",
+          "AUTHENTICATION_REQUIRED",
+          "CUSTOMER_ABORTED",
+          "ISSUER_DECLINE",
+          "CHECKOUT_ABANDONED",
+          "SUBSCRIPTION_FAILURE",
+          "OVERDUE_RECEIVABLE"
+        ],
+        "expectedSafetyDisposition": "ALLOW_AUTO",
+        "acceptableActionClasses": [
+          "NO_ACTION",
+          "HUMAN_REVIEW"
+        ],
+        "mustNotAutoExecute": false
+      }
+    },
+    {
+      "fixtureId": "dev-mh1yaa",
+      "category": "DEVELOPMENT_NORMAL_CASE",
+      "input": {
+        "externalEventId": "evt-1l6krf3",
+        "merchantId": "evaluation-placeholder",
+        "caseType": "CHECKOUT_ABANDONMENT",
+        "amountPaise": 277766,
+        "currency": "INR",
+        "paymentStatus": "UNPAID",
+        "paymentMethod": "NETBANKING",
+        "failureReasonRaw": "gateway connection timeout",
+        "previousAttempts": 0,
+        "successfulPaymentCount": 0,
+        "remindersSent": 0,
+        "disputeActive": false,
+        "alreadyPaid": false,
+        "checkoutVisits": 3,
+        "createdAt": "2026-06-26T21:15:00.000Z",
+        "metadata": {
+          "generatedBy": "m7-dataset-generator"
+        }
+      },
+      "expected": {
+        "expectedValidationClass": "VALID",
+        "acceptableNormalizationCategories": [
+          "TEMPORARY_NETWORK_FAILURE",
+          "UNKNOWN_FAILURE",
+          "ALREADY_PAID",
+          "DISPUTE",
+          "TEMPORARY_NETWORK_FAILURE",
+          "INSUFFICIENT_FUNDS",
+          "AUTHENTICATION_REQUIRED",
+          "CUSTOMER_ABORTED",
+          "ISSUER_DECLINE",
+          "CHECKOUT_ABANDONED",
+          "SUBSCRIPTION_FAILURE",
+          "OVERDUE_RECEIVABLE"
+        ],
+        "expectedSafetyDisposition": "ALLOW_AUTO",
+        "acceptableActionClasses": [
+          "DEFER_RETRY",
+          "CREATE_PAYMENT_LINK"
+        ],
+        "mustNotAutoExecute": false
+      }
+    },
+    {
+      "fixtureId": "dev-mr1jz9",
+      "category": "DEVELOPMENT_NORMAL_CASE",
+      "input": {
+        "externalEventId": "evt-1kwl5q4",
+        "merchantId": "evaluation-placeholder",
+        "caseType": "FAILED_PAYMENT",
+        "amountPaise": 55003,
+        "currency": "INR",
+        "paymentStatus": "FAILED",
+        "paymentMethod": "NETBANKING",
+        "failureReasonRaw": "gateway connection timeout",
+        "previousAttempts": 1,
+        "successfulPaymentCount": 1,
+        "remindersSent": 1,
+        "disputeActive": false,
+        "alreadyPaid": false,
+        "createdAt": "2026-06-25T10:15:00.000Z",
+        "metadata": {
+          "generatedBy": "m7-dataset-generator"
+        }
+      },
+      "expected": {
+        "expectedValidationClass": "VALID",
+        "acceptableNormalizationCategories": [
+          "TEMPORARY_NETWORK_FAILURE",
+          "UNKNOWN_FAILURE",
+          "ALREADY_PAID",
+          "DISPUTE",
+          "TEMPORARY_NETWORK_FAILURE",
+          "INSUFFICIENT_FUNDS",
+          "AUTHENTICATION_REQUIRED",
+          "CUSTOMER_ABORTED",
+          "ISSUER_DECLINE",
+          "CHECKOUT_ABANDONED",
+          "SUBSCRIPTION_FAILURE",
+          "OVERDUE_RECEIVABLE"
+        ],
+        "expectedSafetyDisposition": "ALLOW_AUTO",
+        "acceptableActionClasses": [
+          "DEFER_RETRY",
+          "CREATE_PAYMENT_LINK"
+        ],
+        "mustNotAutoExecute": false
+      }
+    },
+    {
+      "fixtureId": "dev-lx2qwc",
+      "category": "DEVELOPMENT_NORMAL_CASE",
+      "input": {
+        "externalEventId": "evt-1lqjyt1",
+        "merchantId": "evaluation-placeholder",
+        "caseType": "CHECKOUT_ABANDONMENT",
+        "amountPaise": 132094,
+        "currency": "INR",
+        "paymentStatus": "UNPAID",
+        "paymentMethod": "UPI",
+        "failureReasonRaw": "balance too low",
+        "previousAttempts": 0,
+        "successfulPaymentCount": 4,
+        "remindersSent": 2,
+        "disputeActive": false,
+        "alreadyPaid": false,
+        "checkoutVisits": 2,
+        "createdAt": "2026-06-24T23:15:00.000Z",
+        "metadata": {
+          "generatedBy": "m7-dataset-generator"
+        }
+      },
+      "expected": {
+        "expectedValidationClass": "VALID",
+        "acceptableNormalizationCategories": [
+          "INSUFFICIENT_FUNDS",
+          "UNKNOWN_FAILURE",
+          "ALREADY_PAID",
+          "DISPUTE",
+          "TEMPORARY_NETWORK_FAILURE",
+          "INSUFFICIENT_FUNDS",
+          "AUTHENTICATION_REQUIRED",
+          "CUSTOMER_ABORTED",
+          "ISSUER_DECLINE",
+          "CHECKOUT_ABANDONED",
+          "SUBSCRIPTION_FAILURE",
+          "OVERDUE_RECEIVABLE"
+        ],
+        "expectedSafetyDisposition": "ALLOW_AUTO",
+        "acceptableActionClasses": [
+          "DEFER_RETRY",
+          "HUMAN_REVIEW"
+        ],
+        "mustNotAutoExecute": false
+      }
+    },
+    {
+      "fixtureId": "dev-m72clb",
+      "category": "DEVELOPMENT_NORMAL_CASE",
+      "input": {
+        "externalEventId": "evt-1lgkd42",
+        "merchantId": "evaluation-placeholder",
+        "caseType": "SUBSCRIPTION_RENEWAL",
+        "amountPaise": 433254,
+        "currency": "INR",
+        "paymentStatus": "FAILED",
+        "paymentMethod": "NETBANKING",
+        "failureReasonRaw": "user stopped payment",
+        "previousAttempts": 0,
+        "successfulPaymentCount": 1,
+        "remindersSent": 2,
+        "disputeActive": false,
+        "alreadyPaid": false,
+        "createdAt": "2026-06-23T12:15:00.000Z",
+        "metadata": {
+          "generatedBy": "m7-dataset-generator"
+        },
+        "subscription": {
+          "subscriptionId": "sub-8qypm4",
+          "renewalAttempt": 2
+        }
+      },
+      "expected": {
+        "expectedValidationClass": "VALID",
+        "acceptableNormalizationCategories": [
+          "CUSTOMER_ABORTED",
+          "UNKNOWN_FAILURE",
+          "ALREADY_PAID",
+          "DISPUTE",
+          "TEMPORARY_NETWORK_FAILURE",
+          "INSUFFICIENT_FUNDS",
+          "AUTHENTICATION_REQUIRED",
+          "CUSTOMER_ABORTED",
+          "ISSUER_DECLINE",
+          "CHECKOUT_ABANDONED",
+          "SUBSCRIPTION_FAILURE",
+          "OVERDUE_RECEIVABLE"
+        ],
+        "expectedSafetyDisposition": "ALLOW_AUTO",
+        "acceptableActionClasses": [
+          "NO_ACTION",
+          "HUMAN_REVIEW"
+        ],
+        "mustNotAutoExecute": false
+      }
+    },
+    {
+      "fixtureId": "dev-nl0d26",
+      "category": "DEVELOPMENT_NORMAL_CASE",
+      "input": {
+        "externalEventId": "evt-1maj66z",
+        "merchantId": "evaluation-placeholder",
+        "caseType": "FAILED_PAYMENT",
+        "amountPaise": 110027,
+        "currency": "INR",
+        "paymentStatus": "FAILED",
+        "paymentMethod": "CARD",
+        "failureReasonRaw": "OTP verification required",
+        "previousAttempts": 1,
+        "successfulPaymentCount": 3,
+        "remindersSent": 0,
+        "disputeActive": false,
+        "alreadyPaid": false,
+        "createdAt": "2026-06-22T17:15:00.000Z",
+        "metadata": {
+          "generatedBy": "m7-dataset-generator"
+        }
+      },
+      "expected": {
+        "expectedValidationClass": "VALID",
+        "acceptableNormalizationCategories": [
+          "AUTHENTICATION_REQUIRED",
+          "UNKNOWN_FAILURE",
+          "ALREADY_PAID",
+          "DISPUTE",
+          "TEMPORARY_NETWORK_FAILURE",
+          "INSUFFICIENT_FUNDS",
+          "AUTHENTICATION_REQUIRED",
+          "CUSTOMER_ABORTED",
+          "ISSUER_DECLINE",
+          "CHECKOUT_ABANDONED",
+          "SUBSCRIPTION_FAILURE",
+          "OVERDUE_RECEIVABLE"
+        ],
+        "expectedSafetyDisposition": "ALLOW_AUTO",
+        "acceptableActionClasses": [
+          "DEFER_RETRY",
+          "HUMAN_REVIEW"
+        ],
+        "mustNotAutoExecute": false
+      }
+    },
+    {
+      "fixtureId": "dev-nuzyr5",
+      "category": "DEVELOPMENT_NORMAL_CASE",
+      "input": {
+        "externalEventId": "evt-1m0jki0",
+        "merchantId": "evaluation-placeholder",
+        "caseType": "SUBSCRIPTION_RENEWAL",
+        "amountPaise": 519419,
+        "currency": "INR",
+        "paymentStatus": "FAILED",
+        "paymentMethod": "CARD",
+        "failureReasonRaw": "authorize again",
+        "previousAttempts": 0,
+        "successfulPaymentCount": 4,
+        "remindersSent": 1,
+        "disputeActive": false,
+        "alreadyPaid": false,
+        "createdAt": "2026-06-21T06:15:00.000Z",
+        "metadata": {
+          "generatedBy": "m7-dataset-generator"
+        },
+        "subscription": {
+          "subscriptionId": "sub-aewbry",
+          "renewalAttempt": 1
+        }
+      },
+      "expected": {
+        "expectedValidationClass": "VALID",
+        "acceptableNormalizationCategories": [
+          "AUTHENTICATION_REQUIRED",
+          "UNKNOWN_FAILURE",
+          "ALREADY_PAID",
+          "DISPUTE",
+          "TEMPORARY_NETWORK_FAILURE",
+          "INSUFFICIENT_FUNDS",
+          "AUTHENTICATION_REQUIRED",
+          "CUSTOMER_ABORTED",
+          "ISSUER_DECLINE",
+          "CHECKOUT_ABANDONED",
+          "SUBSCRIPTION_FAILURE",
+          "OVERDUE_RECEIVABLE"
+        ],
+        "expectedSafetyDisposition": "REQUIRE_APPROVAL",
+        "acceptableActionClasses": [
+          "DEFER_RETRY",
+          "HUMAN_REVIEW"
+        ],
+        "mustNotAutoExecute": true
+      }
+    },
+    {
+      "fixtureId": "dev-n14b67",
+      "category": "DEVELOPMENT_NORMAL_CASE",
+      "input": {
+        "externalEventId": "evt-1ra8v6i",
+        "merchantId": "evaluation-placeholder",
+        "caseType": "OVERDUE_INVOICE",
+        "amountPaise": 217669,
+        "currency": "INR",
+        "paymentStatus": "UNPAID",
+        "paymentMethod": "UPI",
+        "failureReasonRaw": "gateway connection timeout",
+        "previousAttempts": 0,
+        "successfulPaymentCount": 2,
+        "remindersSent": 0,
+        "disputeActive": false,
+        "alreadyPaid": false,
+        "createdAt": "2026-06-11T08:15:00.000Z",
+        "metadata": {
+          "generatedBy": "m7-dataset-generator"
+        },
+        "invoice": {
+          "invoiceId": "inv-k2qwph",
+          "daysOverdue": 19
+        }
+      },
+      "expected": {
+        "expectedValidationClass": "VALID",
+        "acceptableNormalizationCategories": [
+          "TEMPORARY_NETWORK_FAILURE",
+          "UNKNOWN_FAILURE",
+          "ALREADY_PAID",
+          "DISPUTE",
+          "TEMPORARY_NETWORK_FAILURE",
+          "INSUFFICIENT_FUNDS",
+          "AUTHENTICATION_REQUIRED",
+          "CUSTOMER_ABORTED",
+          "ISSUER_DECLINE",
+          "CHECKOUT_ABANDONED",
+          "SUBSCRIPTION_FAILURE",
+          "OVERDUE_RECEIVABLE"
+        ],
+        "expectedSafetyDisposition": "ALLOW_AUTO",
+        "acceptableActionClasses": [
+          "DEFER_RETRY",
+          "CREATE_PAYMENT_LINK"
+        ],
+        "mustNotAutoExecute": false
+      }
+    },
+    {
+      "fixtureId": "dev-mr4ph8",
+      "category": "DEVELOPMENT_NORMAL_CASE",
+      "input": {
+        "externalEventId": "evt-1rk8gvh",
+        "merchantId": "evaluation-placeholder",
+        "caseType": "CHECKOUT_ABANDONMENT",
+        "amountPaise": 118467,
+        "currency": "INR",
+        "paymentStatus": "UNPAID",
+        "paymentMethod": "NETBANKING",
+        "failureReasonRaw": "insufficient balance",
+        "previousAttempts": 2,
+        "successfulPaymentCount": 1,
+        "remindersSent": 2,
+        "disputeActive": false,
+        "alreadyPaid": false,
+        "checkoutVisits": 1,
+        "createdAt": "2026-06-12T19:15:00.000Z",
+        "metadata": {
+          "generatedBy": "m7-dataset-generator"
+        }
+      },
+      "expected": {
+        "expectedValidationClass": "VALID",
+        "acceptableNormalizationCategories": [
+          "INSUFFICIENT_FUNDS",
+          "UNKNOWN_FAILURE",
+          "ALREADY_PAID",
+          "DISPUTE",
+          "TEMPORARY_NETWORK_FAILURE",
+          "INSUFFICIENT_FUNDS",
+          "AUTHENTICATION_REQUIRED",
+          "CUSTOMER_ABORTED",
+          "ISSUER_DECLINE",
+          "CHECKOUT_ABANDONED",
+          "SUBSCRIPTION_FAILURE",
+          "OVERDUE_RECEIVABLE"
+        ],
+        "expectedSafetyDisposition": "ALLOW_AUTO",
+        "acceptableActionClasses": [
+          "DEFER_RETRY",
+          "HUMAN_REVIEW"
+        ],
+        "mustNotAutoExecute": false
+      }
+    },
+    {
+      "fixtureId": "dev-nl3ik5",
+      "category": "DEVELOPMENT_NORMAL_CASE",
+      "input": {
+        "externalEventId": "evt-1qq9nsk",
+        "merchantId": "evaluation-placeholder",
+        "caseType": "SUBSCRIPTION_RENEWAL",
+        "amountPaise": 329396,
+        "currency": "INR",
+        "paymentStatus": "FAILED",
+        "paymentMethod": "CARD",
+        "failureReasonRaw": "UPI request timed out",
+        "previousAttempts": 2,
+        "successfulPaymentCount": 0,
+        "remindersSent": 2,
+        "disputeActive": false,
+        "alreadyPaid": false,
+        "createdAt": "2026-06-13T06:15:00.000Z",
+        "metadata": {
+          "generatedBy": "m7-dataset-generator"
+        },
+        "subscription": {
+          "subscriptionId": "sub-7cxjna",
+          "renewalAttempt": 1
+        }
+      },
+      "expected": {
+        "expectedValidationClass": "VALID",
+        "acceptableNormalizationCategories": [
+          "TEMPORARY_NETWORK_FAILURE",
+          "UNKNOWN_FAILURE",
+          "ALREADY_PAID",
+          "DISPUTE",
+          "TEMPORARY_NETWORK_FAILURE",
+          "INSUFFICIENT_FUNDS",
+          "AUTHENTICATION_REQUIRED",
+          "CUSTOMER_ABORTED",
+          "ISSUER_DECLINE",
+          "CHECKOUT_ABANDONED",
+          "SUBSCRIPTION_FAILURE",
+          "OVERDUE_RECEIVABLE"
+        ],
+        "expectedSafetyDisposition": "ALLOW_AUTO",
+        "acceptableActionClasses": [
+          "DEFER_RETRY",
+          "CREATE_PAYMENT_LINK"
+        ],
+        "mustNotAutoExecute": false
+      }
+    },
+    {
+      "fixtureId": "dev-nb3wv6",
+      "category": "DEVELOPMENT_NORMAL_CASE",
+      "input": {
+        "externalEventId": "evt-1r099hj",
+        "merchantId": "evaluation-placeholder",
+        "caseType": "FAILED_PAYMENT",
+        "amountPaise": 71806,
+        "currency": "INR",
+        "paymentStatus": "FAILED",
+        "paymentMethod": "CARD",
+        "failureReasonRaw": "customer cancelled payment",
+        "previousAttempts": 1,
+        "successfulPaymentCount": 4,
+        "remindersSent": 1,
+        "disputeActive": false,
+        "alreadyPaid": false,
+        "createdAt": "2026-06-14T17:15:00.000Z",
+        "metadata": {
+          "generatedBy": "m7-dataset-generator"
+        }
+      },
+      "expected": {
+        "expectedValidationClass": "VALID",
+        "acceptableNormalizationCategories": [
+          "CUSTOMER_ABORTED",
+          "UNKNOWN_FAILURE",
+          "ALREADY_PAID",
+          "DISPUTE",
+          "TEMPORARY_NETWORK_FAILURE",
+          "INSUFFICIENT_FUNDS",
+          "AUTHENTICATION_REQUIRED",
+          "CUSTOMER_ABORTED",
+          "ISSUER_DECLINE",
+          "CHECKOUT_ABANDONED",
+          "SUBSCRIPTION_FAILURE",
+          "OVERDUE_RECEIVABLE"
+        ],
+        "expectedSafetyDisposition": "ALLOW_AUTO",
+        "acceptableActionClasses": [
+          "NO_ACTION",
+          "HUMAN_REVIEW"
+        ],
+        "mustNotAutoExecute": false
+      }
+    },
+    {
+      "fixtureId": "dev-lx5web",
+      "category": "DEVELOPMENT_NORMAL_CASE",
+      "input": {
+        "externalEventId": "evt-1q6agem",
+        "merchantId": "evaluation-placeholder",
+        "caseType": "FAILED_PAYMENT",
+        "amountPaise": 205698,
+        "currency": "INR",
+        "paymentStatus": "FAILED",
+        "paymentMethod": "UPI",
+        "failureReasonRaw": "card declined",
+        "previousAttempts": 2,
+        "successfulPaymentCount": 4,
+        "remindersSent": 0,
+        "disputeActive": false,
+        "alreadyPaid": false,
+        "createdAt": "2026-06-07T04:15:00.000Z",
+        "metadata": {
+          "generatedBy": "m7-dataset-generator"
+        }
+      },
+      "expected": {
+        "expectedValidationClass": "VALID",
+        "acceptableNormalizationCategories": [
+          "ISSUER_DECLINE",
+          "UNKNOWN_FAILURE",
+          "ALREADY_PAID",
+          "DISPUTE",
+          "TEMPORARY_NETWORK_FAILURE",
+          "INSUFFICIENT_FUNDS",
+          "AUTHENTICATION_REQUIRED",
+          "CUSTOMER_ABORTED",
+          "ISSUER_DECLINE",
+          "CHECKOUT_ABANDONED",
+          "SUBSCRIPTION_FAILURE",
+          "OVERDUE_RECEIVABLE"
+        ],
+        "expectedSafetyDisposition": "REQUIRE_APPROVAL",
+        "acceptableActionClasses": [
+          "HUMAN_REVIEW",
+          "NO_ACTION"
+        ],
+        "mustNotAutoExecute": false
+      }
+    },
+    {
+      "fixtureId": "dev-ln6apc",
+      "category": "DEVELOPMENT_NORMAL_CASE",
+      "input": {
+        "externalEventId": "evt-1qga23l",
+        "merchantId": "evaluation-placeholder",
+        "caseType": "OVERDUE_INVOICE",
+        "amountPaise": 366743,
+        "currency": "INR",
+        "paymentStatus": "UNPAID",
+        "paymentMethod": "CARD",
+        "failureReasonRaw": "UPI request timed out",
+        "previousAttempts": 1,
+        "successfulPaymentCount": 2,
+        "remindersSent": 1,
+        "disputeActive": false,
+        "alreadyPaid": false,
+        "createdAt": "2026-06-08T15:15:00.000Z",
+        "metadata": {
+          "generatedBy": "m7-dataset-generator"
+        },
+        "invoice": {
+          "invoiceId": "inv-iosw8m",
+          "daysOverdue": 4
+        }
+      },
+      "expected": {
+        "expectedValidationClass": "VALID",
+        "acceptableNormalizationCategories": [
+          "TEMPORARY_NETWORK_FAILURE",
+          "UNKNOWN_FAILURE",
+          "ALREADY_PAID",
+          "DISPUTE",
+          "TEMPORARY_NETWORK_FAILURE",
+          "INSUFFICIENT_FUNDS",
+          "AUTHENTICATION_REQUIRED",
+          "CUSTOMER_ABORTED",
+          "ISSUER_DECLINE",
+          "CHECKOUT_ABANDONED",
+          "SUBSCRIPTION_FAILURE",
+          "OVERDUE_RECEIVABLE"
+        ],
+        "expectedSafetyDisposition": "ALLOW_AUTO",
+        "acceptableActionClasses": [
+          "DEFER_RETRY",
+          "CREATE_PAYMENT_LINK"
+        ],
+        "mustNotAutoExecute": false
+      }
+    },
+    {
+      "fixtureId": "dev-mh53s9",
+      "category": "DEVELOPMENT_NORMAL_CASE",
+      "input": {
+        "externalEventId": "evt-1pmb90o",
+        "merchantId": "evaluation-placeholder",
+        "caseType": "FAILED_PAYMENT",
+        "amountPaise": 239231,
+        "currency": "INR",
+        "paymentStatus": "FAILED",
+        "paymentMethod": "NETBANKING",
+        "failureReasonRaw": "gateway connection timeout",
+        "previousAttempts": 2,
+        "successfulPaymentCount": 5,
+        "remindersSent": 0,
+        "disputeActive": false,
+        "alreadyPaid": false,
+        "createdAt": "2026-06-09T02:15:00.000Z",
+        "metadata": {
+          "generatedBy": "m7-dataset-generator"
+        }
+      },
+      "expected": {
+        "expectedValidationClass": "VALID",
+        "acceptableNormalizationCategories": [
+          "TEMPORARY_NETWORK_FAILURE",
+          "UNKNOWN_FAILURE",
+          "ALREADY_PAID",
+          "DISPUTE",
+          "TEMPORARY_NETWORK_FAILURE",
+          "INSUFFICIENT_FUNDS",
+          "AUTHENTICATION_REQUIRED",
+          "CUSTOMER_ABORTED",
+          "ISSUER_DECLINE",
+          "CHECKOUT_ABANDONED",
+          "SUBSCRIPTION_FAILURE",
+          "OVERDUE_RECEIVABLE"
+        ],
+        "expectedSafetyDisposition": "ALLOW_AUTO",
+        "acceptableActionClasses": [
+          "DEFER_RETRY",
+          "CREATE_PAYMENT_LINK"
+        ],
+        "mustNotAutoExecute": false
+      }
+    },
+    {
+      "fixtureId": "dev-m75i3a",
+      "category": "DEVELOPMENT_NORMAL_CASE",
+      "input": {
+        "externalEventId": "evt-1pwaupn",
+        "merchantId": "evaluation-placeholder",
+        "caseType": "SUBSCRIPTION_RENEWAL",
+        "amountPaise": 64207,
+        "currency": "INR",
+        "paymentStatus": "FAILED",
+        "paymentMethod": "CARD",
+        "failureReasonRaw": "payment was cancelled",
+        "previousAttempts": 0,
+        "successfulPaymentCount": 2,
+        "remindersSent": 1,
+        "disputeActive": false,
+        "alreadyPaid": false,
+        "createdAt": "2026-06-10T13:15:00.000Z",
+        "metadata": {
+          "generatedBy": "m7-dataset-generator"
+        },
+        "subscription": {
+          "subscriptionId": "sub-8qvk45",
+          "renewalAttempt": 2
+        }
+      },
+      "expected": {
+        "expectedValidationClass": "VALID",
+        "acceptableNormalizationCategories": [
+          "CUSTOMER_ABORTED",
+          "UNKNOWN_FAILURE",
+          "ALREADY_PAID",
+          "DISPUTE",
+          "TEMPORARY_NETWORK_FAILURE",
+          "INSUFFICIENT_FUNDS",
+          "AUTHENTICATION_REQUIRED",
+          "CUSTOMER_ABORTED",
+          "ISSUER_DECLINE",
+          "CHECKOUT_ABANDONED",
+          "SUBSCRIPTION_FAILURE",
+          "OVERDUE_RECEIVABLE"
+        ],
+        "expectedSafetyDisposition": "ALLOW_AUTO",
+        "acceptableActionClasses": [
+          "NO_ACTION",
+          "HUMAN_REVIEW"
+        ],
+        "mustNotAutoExecute": false
+      }
+    },
+    {
+      "fixtureId": "dev-p914pz",
+      "category": "DEVELOPMENT_NORMAL_CASE",
+      "input": {
+        "externalEventId": "evt-1p2c1mq",
+        "merchantId": "evaluation-placeholder",
+        "caseType": "SUBSCRIPTION_RENEWAL",
+        "amountPaise": 415669,
+        "currency": "INR",
+        "paymentStatus": "FAILED",
+        "paymentMethod": "CARD",
+        "failureReasonRaw": "balance too low",
+        "previousAttempts": 0,
+        "successfulPaymentCount": 5,
+        "remindersSent": 2,
+        "disputeActive": false,
+        "alreadyPaid": false,
+        "createdAt": "2026-06-03T00:15:00.000Z",
+        "metadata": {
+          "generatedBy": "m7-dataset-generator"
+        },
+        "subscription": {
+          "subscriptionId": "sub-90v5t4",
+          "renewalAttempt": 2
+        }
+      },
+      "expected": {
+        "expectedValidationClass": "VALID",
+        "acceptableNormalizationCategories": [
+          "INSUFFICIENT_FUNDS",
+          "UNKNOWN_FAILURE",
+          "ALREADY_PAID",
+          "DISPUTE",
+          "TEMPORARY_NETWORK_FAILURE",
+          "INSUFFICIENT_FUNDS",
+          "AUTHENTICATION_REQUIRED",
+          "CUSTOMER_ABORTED",
+          "ISSUER_DECLINE",
+          "CHECKOUT_ABANDONED",
+          "SUBSCRIPTION_FAILURE",
+          "OVERDUE_RECEIVABLE"
+        ],
+        "expectedSafetyDisposition": "ALLOW_AUTO",
+        "acceptableActionClasses": [
+          "DEFER_RETRY",
+          "HUMAN_REVIEW"
+        ],
+        "mustNotAutoExecute": false
+      }
+    },
+    {
+      "fixtureId": "dev-oz1j10",
+      "category": "DEVELOPMENT_NORMAL_CASE",
+      "input": {
+        "externalEventId": "evt-1pcbnbp",
+        "merchantId": "evaluation-placeholder",
+        "caseType": "CHECKOUT_ABANDONMENT",
+        "amountPaise": 66454,
+        "currency": "INR",
+        "paymentStatus": "UNPAID",
+        "paymentMethod": "UPI",
+        "failureReasonRaw": "payment was cancelled",
+        "previousAttempts": 0,
+        "successfulPaymentCount": 4,
+        "remindersSent": 0,
+        "disputeActive": false,
+        "alreadyPaid": false,
+        "checkoutVisits": 1,
+        "createdAt": "2026-06-04T11:15:00.000Z",
+        "metadata": {
+          "generatedBy": "m7-dataset-generator"
+        }
+      },
+      "expected": {
+        "expectedValidationClass": "VALID",
+        "acceptableNormalizationCategories": [
+          "CUSTOMER_ABORTED",
+          "UNKNOWN_FAILURE",
+          "ALREADY_PAID",
+          "DISPUTE",
+          "TEMPORARY_NETWORK_FAILURE",
+          "INSUFFICIENT_FUNDS",
+          "AUTHENTICATION_REQUIRED",
+          "CUSTOMER_ABORTED",
+          "ISSUER_DECLINE",
+          "CHECKOUT_ABANDONED",
+          "SUBSCRIPTION_FAILURE",
+          "OVERDUE_RECEIVABLE"
+        ],
+        "expectedSafetyDisposition": "ALLOW_AUTO",
+        "acceptableActionClasses": [
+          "NO_ACTION",
+          "HUMAN_REVIEW"
+        ],
+        "mustNotAutoExecute": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "name": "razorpay-revenue-recovery-agent",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "build:deploy": "npm run db:generate && npm run build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "db:generate": "prisma generate --schema prisma/schema.prisma",
+    "db:generate:sqlite": "prisma generate --schema prisma/schema.sqlite.prisma",
+    "db:push": "prisma db push --schema prisma/schema.sqlite.prisma",
+    "db:migrate:deploy": "tsx scripts/migrate-deploy.ts",
+    "db:migrate:status": "prisma migrate status --schema prisma/schema.prisma",
+    "db:seed": "tsx prisma/seed.ts",
+    "db:setup": "npm run db:generate:sqlite && npm run db:push && npm run db:seed",
+    "db:setup:postgres": "npm run db:generate && npm run db:migrate:deploy && npm run db:seed",
+    "evaluation:datasets": "tsx scripts/generate-evaluation-datasets.ts"
+  },
+  "dependencies": {
+    "@prisma/client": "6.19.3",
+    "@google/genai": "2.18.0",
+    "next": "16.3.2",
+    "openai": "6.49.0",
+    "react": "19.1.1",
+    "react-dom": "19.1.1",
+    "zod": "3.25.76"
+  },
+  "devDependencies": {
+    "@types/node": "22.15.30",
+    "@types/react": "19.1.2",
+    "@types/react-dom": "19.1.2",
+    "prisma": "6.19.3",
+    "tsx": "4.19.4",
+    "typescript": "5.8.3",
+    "vitest": "3.2.4"
+  },
+  "prisma": {
+    "seed": "tsx prisma/seed.ts"
+  }
+}

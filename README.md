@@ -6,6 +6,8 @@ The project detects revenue at risk, normalizes payment context, generates a bou
 
 This is a Buildathon prototype, not a production-ready payment or collections system.
 
+Live demo: [RecoverAI production console](https://recoverai-revenue-recovery.vercel.app/)
+
 ## Product Story
 
 ```text
@@ -90,6 +92,20 @@ The PostgreSQL integration file is intentionally skipped when `POSTGRES_TEST_DAT
 
 Vercel uses `npm ci` followed by `npm run build:deploy`. Run `npm run db:migrate:deploy` as an explicit deployment/CI step before the application starts. Do not run migrations from a request handler.
 
+### Deployed Verification
+
+M8 was verified on the live Vercel deployment using Neon PostgreSQL production storage. The deployed checks covered:
+
+- Bounded Gemini requests with deterministic fail-closed fallback behavior.
+- Operator-selected `CREATE_PAYMENT_LINK` action flow with explicit provenance.
+- Deterministic policy evaluation, `GR-05`, and approval-gated Razorpay Test Mode execution.
+- Exactly one deployed Test Mode Payment Link created; repeated execution did not create a second provider resource.
+- Provider reconciliation verified and local/provider state remained consistent.
+- Public provider execution disabled again after verification.
+- Safety Lab and Evaluation Runs remained populated from persisted synthetic evidence.
+
+This verification used synthetic evaluation data, simulated recovered revenue, and Razorpay Test Mode only. No real merchant money was recovered, and the system is not production-ready.
+
 ## Environment
 
 Copy the fields from `.env.example` into the ignored `.env.local` file as needed.
@@ -143,4 +159,4 @@ Simulated recovered revenue is a deterministic prototype estimate. It is not rea
 
 ## Status
 
-M0 through M8 implementation and PostgreSQL verification are complete locally. Neon production/test migrations, idempotent seed, PostgreSQL concurrency tests, reports, health/readiness, Gemini smoke, and production build verification passed. Vercel deployment and deployed Razorpay Test Mode smoke remain intentionally pending.
+M0 through M8 implementation and PostgreSQL verification are complete. Neon production/test migrations, idempotent seed, PostgreSQL concurrency tests, reports, health/readiness, Gemini smoke, production deployment, and the controlled Razorpay Test Mode smoke all passed. Provider execution is disabled after verification. M9 has not started.

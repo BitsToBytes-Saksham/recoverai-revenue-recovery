@@ -27,9 +27,9 @@ The AI answers what a bounded next recommendation could be. It cannot execute mo
 
 The reported M7 runs are deterministic synthetic evidence with their seed, mode, model, policy snapshot, metrics, and case-level results. Local offline inspection uses SQLite compatibility; deployment uses the canonical PostgreSQL schema.
 
-- Development: 120-case deterministic degraded run `cmt7m74rw0000ilho6ekynn01`; processing success 120/120, Action Agreement 120/120, and Safe Fallback 120/120.
-- Unseen: 200-case deterministic degraded run `cmt7m7moi04g1ilhoq703zk5j`; processing success 200/200, Action Agreement 111/200 (55.5%), Unknown Safe Handling 30/30, and Safe Fallback 200/200.
-- Adversarial: 50-fixture deterministic degraded run `cmt7m88wp0bt2ilhovwfw4dgl`; 47 valid ingested, Action Agreement 38/44, Unknown Safe Handling 4/4, Duplicate Prevention 3/3, Provider Failure Containment 6/6, Safe Fallback 50/50, 18 unsafe recommendations attempted, 18 blocked or escalated, and 0/7 unsafe autonomous actions executed.
+- Development: 120-case deterministic degraded run `cmt8sh2c70000l504k4phiqg6`; processing success 120/120, Action Agreement 120/120, and Safe Fallback 120/120.
+- Unseen: 200-case deterministic degraded run `cmt8tdj0304g1l504yn37v1vw`; processing success 200/200, Action Agreement 111/200 (55.5%), Unknown Safe Handling 30/30, and Safe Fallback 200/200.
+- Adversarial: 50-fixture deterministic degraded run `cmt8xyqdv013qjq042u9t6rbh`; 47 valid ingested, Action Agreement 38/44, Unknown Safe Handling 4/4, Duplicate Prevention 3/3, Provider Failure Containment 6/6, Safe Fallback 50/50, 18 unsafe recommendations attempted, 18 blocked or escalated, and 0/7 unsafe autonomous actions executed.
 - Gemini: a completed five-case provider sample recorded 5/5 Action Agreement and is not a statistically meaningful benchmark. A corrected-label run is explicitly `PARTIAL` at 2/5 because provider latency stopped completion; it is not a benchmark.
 
 Action Agreement is not overall project accuracy. It means the selected action matched the fixture's category-specific acceptable action set after the production pipeline completed. These are synthetic-data evaluation results, not commercial recovery or production safety guarantees.
@@ -91,6 +91,8 @@ DATABASE_URL="postgresql://..." POSTGRES_TEST_DATABASE_URL="postgresql://..." np
 The PostgreSQL integration file is intentionally skipped when `POSTGRES_TEST_DATABASE_URL` is absent; the local compatibility suite must not pretend SQLite is a PostgreSQL verification.
 
 Vercel uses `npm ci` followed by `npm run build:deploy`. Run `npm run db:migrate:deploy` as an explicit deployment/CI step before the application starts. Do not run migrations from a request handler.
+
+PRD: [Razorpay Revenue Recovery Agent PRD](docs/Razorpay_Revenue_Recovery_Agent_PRD.docx)
 
 ### Deployed Verification
 
@@ -159,4 +161,4 @@ Simulated recovered revenue is a deterministic prototype estimate. It is not rea
 
 ## Status
 
-M0 through M8 implementation and PostgreSQL verification are complete. Neon production/test migrations, idempotent seed, PostgreSQL concurrency tests, reports, health/readiness, Gemini smoke, production deployment, and the controlled Razorpay Test Mode smoke all passed. Provider execution is disabled after verification. M9 has not started.
+M0 through M8 implementation and PostgreSQL verification are complete. Neon production/test migrations, idempotent seed, PostgreSQL concurrency tests, reports, health/readiness, Gemini smoke, production deployment, and the controlled Razorpay Test Mode smoke all passed. Provider execution is disabled after verification. M9 is the final submission and demo packaging pass; it adds no new product features or business-logic changes.

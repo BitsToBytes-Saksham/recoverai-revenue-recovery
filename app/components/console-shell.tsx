@@ -290,19 +290,22 @@ export default function ConsoleShell({ initialSnapshot }: { initialSnapshot: Con
       setEvaluationRuns(data.runs); setEvaluationIntegrity(data.integrity);
     } catch (loadError) { setError(loadError instanceof Error ? loadError.message : "Evaluation data is unavailable."); } finally { setEvaluationLoading(false); }
   };
-  const openEvaluation = async (runId: string) => {
-    setView("evaluation-detail"); setEvaluationDetail(null); setEvaluationLoading(true); window.history.pushState({}, "", `/?view=evaluation-detail&run=${encodeURIComponent(runId)}`);
+  const loadEvaluationDetail = async (runId: string) => {
+    setEvaluationDetail(null); setEvaluationLoading(true);
     try {
       const response = await fetch(`/api/evaluations/${encodeURIComponent(runId)}`, { cache: "no-store" });
       if (!response.ok) throw new Error("Evaluation run is unavailable.");
       setEvaluationDetail(await response.json() as { run: EvaluationRunView; results: EvaluationCaseResultView[] });
     } catch (loadError) { setError(loadError instanceof Error ? loadError.message : "Evaluation run is unavailable."); } finally { setEvaluationLoading(false); }
   };
-  useEffect(() => { const params = new URLSearchParams(window.location.search); const requested = params.get("view") as View | null; const id = params.get("case"); if (requested && ["overview", "cases", "approvals", "policy", "safety", "evaluations", "evaluation-detail", "case-detail"].includes(requested)) setView(requested); if (id) { setSelectedCaseId(id); setView("case-detail"); void loadDetail(id); } const openCase = (event: Event) => { const custom = event as CustomEvent<string>; if (custom.detail) { setSelectedCaseId(custom.detail); setView("case-detail"); void loadDetail(custom.detail); } }; window.addEventListener("open-case", openCase); return () => window.removeEventListener("open-case", openCase); }, []);
+  const openEvaluation = async (runId: string) => {
+    setView("evaluation-detail"); window.history.pushState({}, "", `/?view=evaluation-detail&run=${encodeURIComponent(runId)}`); await loadEvaluationDetail(runId);
+  };
+  useEffect(() => { const params = new URLSearchParams(window.location.search); const requested = params.get("view") as View | null; const id = params.get("case"); const runId = params.get("run"); if (requested && ["overview", "cases", "approvals", "policy", "safety", "evaluations", "evaluation-detail", "case-detail"].includes(requested)) setView(requested); if (id) { setSelectedCaseId(id); setView("case-detail"); void loadDetail(id); } if (requested === "evaluation-detail" && runId) void loadEvaluationDetail(runId); const openCase = (event: Event) => { const custom = event as CustomEvent<string>; if (custom.detail) { setSelectedCaseId(custom.detail); setView("case-detail"); void loadDetail(custom.detail); } }; window.addEventListener("open-case", openCase); return () => window.removeEventListener("open-case", openCase); }, []);
   useEffect(() => { if (["safety", "evaluations", "evaluation-detail"].includes(view)) void loadEvaluations(); }, [view]);
   const navigate = (nextView: Exclude<View, "case-detail" | "evaluation-detail">) => { setView(nextView); setSelectedCaseId(null); setDetail(null); window.history.pushState({}, "", nextView === "overview" ? "/" : `/?view=${nextView}`); };
   const openCase = (caseId: string) => { setSelectedCaseId(caseId); setView("case-detail"); window.history.pushState({}, "", `/?view=case-detail&case=${encodeURIComponent(caseId)}`); void loadDetail(caseId); };
-  const refresh = async () => { await loadSnapshot(); if (selectedCaseId) await loadDetail(selectedCaseId); if (["safety", "evaluations", "evaluation-detail"].includes(view)) await loadEvaluations(); };
+  const refresh = async () => { await loadSnapshot(); if (selectedCaseId) await loadDetail(selectedCaseId); if (view === "evaluation-detail") { const runId = new URLSearchParams(window.location.search).get("run"); if (runId) await loadEvaluationDetail(runId); } else if (["safety", "evaluations"].includes(view)) await loadEvaluations(); };
   const runSimulation = async () => { if (!selectedCaseId) return; setSimulationLoading(true); await loadDetail(selectedCaseId, seed || "m6-default"); setSimulationLoading(false); };
 
   useEffect(() => { void loadSnapshot(); }, []);

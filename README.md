@@ -1,10 +1,10 @@
-# RecoverAI — Guardrailed Revenue Recovery for Razorpay Merchants
+# RecoverAI — Guardrailed Revenue Recovery Engine
 
-Razorpay Buildathon Track 03 prototype for AI Revenue Recovery.
+Built for Razorpay Buildathon Track 03 — AI Revenue Recovery.
 
 The project detects revenue at risk, normalizes payment context, generates a bounded recommendation, applies deterministic merchant policy, routes uncertain cases to human review, executes only a bounded Razorpay Standard Payment Link action in Test Mode, and measures behavior on synthetic evaluation datasets.
 
-This is a local prototype, not a production-ready payment or collections system.
+This is a Buildathon prototype, not a production-ready payment or collections system.
 
 ## Product Story
 

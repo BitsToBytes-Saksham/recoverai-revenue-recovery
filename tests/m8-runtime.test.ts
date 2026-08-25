@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { assertProviderExecutionAllowed, getReadiness, getRuntimeConfig } from "@/lib/config/runtime";
+import { withGeminiTimeout } from "@/lib/ai/gemini-client";
 
 const original = { ...process.env };
 
@@ -48,5 +49,9 @@ describe("M8 runtime controls", () => {
     process.env.RAZORPAY_MODE = "live";
     process.env.RAZORPAY_KEY_ID = "rzp_live_example";
     expect(getReadiness().errors).toEqual(expect.arrayContaining(["RAZORPAY_MODE_MUST_BE_TEST", "RAZORPAY_KEY_ID_MUST_START_WITH_RZP_TEST"]));
+  });
+
+  it("fails fast when a Gemini request exceeds its deployment deadline", async () => {
+    await expect(withGeminiTimeout(new Promise<never>(() => undefined), 5)).rejects.toThrow("GEMINI_REQUEST_TIMEOUT");
   });
 });

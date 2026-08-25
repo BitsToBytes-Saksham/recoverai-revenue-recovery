@@ -1,4 +1,4 @@
-import { getGeminiClient, getGeminiModel } from "@/lib/ai/gemini-client";
+import { getGeminiClient, getGeminiModel, withGeminiTimeout } from "@/lib/ai/gemini-client";
 import { agentDecisionJsonSchema, agentDecisionSchema } from "@/lib/schemas/agent-decision";
 import type { DecisionContext } from "@/lib/agent/decision-engine";
 import type { OpenAIDecisionResult } from "@/lib/agent/openai-decision";
@@ -10,7 +10,7 @@ export async function requestGeminiDecision(context: DecisionContext): Promise<O
   if (!client) return { status: "UNAVAILABLE", issues: ["GEMINI_API_KEY is unavailable"], model, provider: "gemini" };
 
   try {
-    const interaction = await client.interactions.create({
+    const interaction = await withGeminiTimeout(client.interactions.create({
       model,
       input: [
         "You are a bounded revenue-recovery decision analyst.",
@@ -25,7 +25,7 @@ export async function requestGeminiDecision(context: DecisionContext): Promise<O
         mime_type: "application/json",
         schema: agentDecisionJsonSchema
       }
-    });
+    }));
 
     if (!interaction.output_text) return { status: "INVALID", issues: ["Gemini returned no structured decision output"], model, provider: "gemini" };
     const parsedJson: unknown = JSON.parse(interaction.output_text);

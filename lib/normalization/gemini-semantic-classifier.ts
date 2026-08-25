@@ -1,4 +1,4 @@
-import { getGeminiClient, getGeminiModel } from "@/lib/ai/gemini-client";
+import { getGeminiClient, getGeminiModel, withGeminiTimeout } from "@/lib/ai/gemini-client";
 import { semanticNormalizationJsonSchema, semanticNormalizationSchema, SEMANTIC_NORMALIZATION_THRESHOLD } from "@/lib/schemas/semantic-normalization";
 import type { SemanticClassificationInput, SemanticClassificationResult } from "@/lib/normalization/semantic-classifier";
 
@@ -11,7 +11,7 @@ export async function classifyFailureWithGemini(input: SemanticClassificationInp
   }
 
   try {
-    const interaction = await client.interactions.create({
+    const interaction = await withGeminiTimeout(client.interactions.create({
       model,
       input: [
         "Classify only the meaning of this payment failure wording.",
@@ -25,7 +25,7 @@ export async function classifyFailureWithGemini(input: SemanticClassificationInp
         mime_type: "application/json",
         schema: semanticNormalizationJsonSchema
       }
-    });
+    }));
 
     if (!interaction.output_text) {
       return { status: "MALFORMED", evidence: ["Gemini returned no structured output"], model };
